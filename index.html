@@ -7,7 +7,7 @@
 <meta name="description" content="Le Bambois – Chez Georgette : bistronomie de terroir au bord du lac de Bambois, à Fosses-la-Ville, depuis 1967. Salons privés et salle de réception jusqu'à 30 personnes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://lebambois.be/images/logo-noir.webp">
 </head>
@@ -74,13 +74,13 @@
     <div class="reveal">
       <p class="label">À table</p>
       <h2>La carte <em>du moment</em></h2>
-      <p class="desc">Elle change au fil des saisons et des arrivages. Voici quelques assiettes qui font la réputation de la maison.</p>
+      <p class="desc">Elle change au fil des saisons et des arrivages. Voici quelques assiettes qui font la réputation de la maison. Cliquez sur le crayon pour découvrir le croquis du chef.</p>
       <div class="sig">
-        <div class="plat"><span class="nom">Ravioles de homard</span><span class="d">Sauce bisquée et gambas</span><span class="prix">29</span></div>
+        <div class="plat" data-croquis="homard"><span class="nom">Ravioles de homard<span class="crayon"></span></span><span class="d">Sauce bisquée et gambas</span><span class="prix">29</span></div>
         <div class="plat"><span class="nom">Tartare de bœuf Périgourdin</span><span class="d">Foie gras poêlé</span><span class="prix">27</span></div>
+        <div class="plat" data-croquis="entrecote"><span class="nom">Entrecôte sélection du jour<span class="crayon"></span></span><span class="d">350 g, salade et frites</span><span class="prix">39</span></div>
         <div class="plat"><span class="nom">Souris d'agneau, jus au thym</span><span class="d">Ratatouille niçoise, gratin dauphinois</span><span class="prix">35</span></div>
-        <div class="plat"><span class="nom">Cœur de cabillaud Florentine</span><span class="d">Épinards, purée gratinée</span><span class="prix">34</span></div>
-        <div class="plat"><span class="nom">Brioche perdue à l'ananas confit</span><span class="d">Caramel beurre salé, la glace préférée de Laure</span><span class="prix">12</span></div>
+        <div class="plat" data-croquis="brioche"><span class="nom">Brioche perdue à l'ananas confit<span class="crayon"></span></span><span class="d">Caramel beurre salé, la glace préférée de Laure</span><span class="prix">12</span></div>
       </div>
       <a href="carte.html" class="btn btn-ligne">Voir toute la carte</a>
     </div>
@@ -194,5 +194,6 @@
 </div>
 
 <script src="site.js"></script>
+<script src="croquis.js"></script>
 </body>
 </html>
