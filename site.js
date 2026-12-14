@@ -93,3 +93,6 @@ if(catLinks.length){
 // ---------- Apparition douce ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// La croix du module Barestho ferme aussi notre panneau
+addEventListener('message',e=>{if(e.origin.includes('barestho.com')&&e.data&&e.data.type==='popup')closeResa();});
