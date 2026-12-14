@@ -435,3 +435,36 @@ button.btn{font-family:inherit}
 .art-card .ex{color:var(--gris);font-size:.92rem}
 footer address{font-style:normal}
 @media (max-width:800px){.art-grid,.art-grid.two{grid-template-columns:1fr}}
+
+/* =========== Carnet du chef, journal, correctifs =========== */
+footer img{width:auto;height:110px;object-fit:contain}
+header .logo img{object-fit:contain}
+.croquis-btn{display:inline-flex;align-items:center;gap:.35em;margin-left:.7rem;vertical-align:middle;background:none;border:1px solid var(--filet);color:var(--or-fonce);font-family:Jost,sans-serif;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:.3em .7em;cursor:pointer;transition:all .25s;border-radius:2px}
+.croquis-btn::before{content:"";width:11px;height:11px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16z'/%3E%3C/svg%3E") center/contain no-repeat}
+.croquis-btn:hover{background:var(--or-fonce);border-color:var(--or-fonce);color:#fff}
+.croquis-btn.demo{cursor:default;margin:0 .2rem}
+.carnet-intro{text-align:center;color:var(--gris);margin-bottom:3.5rem}
+.carnet-intro a{color:var(--or-fonce)}
+.carnet-panel{position:fixed;inset:0;z-index:210;background:rgba(14,12,10,.88);display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.carnet-panel.open{display:flex;animation:fade .35s ease}
+.carnet-box{position:relative;width:min(1200px,100%);height:min(780px,95vh);background:var(--nuit);border:1px solid rgba(197,157,95,.3)}
+.carnet-box iframe{width:100%;height:100%;border:0;display:block}
+.carnet-x{position:absolute;top:-.2rem;right:.2rem;z-index:2;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1;padding:.4rem .6rem}
+.carnet-nav{position:absolute;left:0;right:0;bottom:-3rem;display:flex;justify-content:space-between;color:#d8cfc3;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+.carnet-nav button,.carnet-nav a{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:none}
+.carnet-nav button:hover,.carnet-nav a:hover{color:var(--or)}
+.carte2 .photo.sketch{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.carte2 .photo.sketch::before{display:none}
+.carte2 .photo.sketch iframe{width:100%;aspect-ratio:1200/840;border:0;background:transparent}
+.carte2 .photo.sketch .lien{color:var(--ivoire)}
+.page-head{padding:11rem 0 3.5rem;text-align:center;border-bottom:1px solid var(--filet)}
+.page-head h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-style:italic;font-weight:400;margin-top:.8rem}
+body:has(.page-head) header:not(.solid){color:var(--texte)}
+body:has(.page-head) header:not(.solid) .logo img{filter:none}
+.art-fig{margin:2rem auto 2.6rem;max-width:560px}
+.art-fig img{width:100%;height:auto;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.art-card{border-top:1px solid var(--or);padding-top:1.6rem}
+.art-card .serif{font-size:1.9rem}
+@media (max-width:700px){.carnet-box{height:88vh}.carnet-nav{bottom:-2.6rem}.page-head{padding:8rem 0 2.6rem}}
+.item[data-carnet]{cursor:pointer}
+.item[data-carnet]:hover .n{color:var(--or-fonce)}

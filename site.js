@@ -101,3 +101,22 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // La croix du module Barestho ferme aussi notre panneau
 addEventListener('message',e=>{if(e.origin.includes('barestho.com')&&e.data&&e.data.type==='popup')closeResa();});
+
+// ---------- Carnet du chef : le croquis du plat se dessine dans un panneau ----------
+(function(){
+  const btns=[...document.querySelectorAll('[data-carnet-open]')];if(!btns.length)return;
+  const ids=btns.map(b=>b.dataset.carnetOpen);
+  const p=document.createElement('div');p.className='carnet-panel';
+  p.innerHTML=`<div class="carnet-box" role="dialog" aria-modal="true" aria-label="Croquis du plat"><button class="carnet-x" aria-label="Fermer">×</button><iframe title="Croquis du plat"></iframe>
+  <div class="carnet-nav"><button class="cp">← Plat précédent</button><a href="/carnet/">Ouvrir le carnet du chef</a><button class="cn">Plat suivant →</button></div></div>`;
+  document.body.appendChild(p);
+  const f=p.querySelector('iframe');let i=0;
+  const go=k=>{i=(k+ids.length)%ids.length;f.src='/carnet/?embed#'+ids[i];};
+  const open=id=>{go(ids.indexOf(id));p.classList.add('open');document.body.style.overflow='hidden';p.querySelector('.carnet-x').focus();};
+  const close=()=>{p.classList.remove('open');document.body.style.overflow='';f.src='about:blank';};
+  btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b.dataset.carnetOpen);}));
+  document.querySelectorAll('[data-carnet]').forEach(r=>r.addEventListener('click',()=>open(r.dataset.carnet)));
+  p.querySelector('.carnet-x').onclick=close;p.querySelector('.cp').onclick=()=>go(i-1);p.querySelector('.cn').onclick=()=>go(i+1);
+  p.addEventListener('click',e=>{if(e.target===p)close();});
+  addEventListener('keydown',e=>{if(!p.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+})();

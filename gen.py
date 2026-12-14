@@ -66,6 +66,7 @@ def header(active):
   <button class="x" aria-label="Fermer le menu">×</button>
   <a href="/">Accueil</a>
   {mob}
+  <a href="/carnet/">Le carnet du chef</a>
   <a href="/articles/">Le journal</a>
   <button class="btn btn-or" data-resa>Réserver une table</button>
 </div>
@@ -76,7 +77,7 @@ FOOTER = '''<footer>
     <img loading="lazy" width="640" height="640" src="/img/logo.webp" alt="Le Bambois – Chez Georgette">
     <address>Le Bambois – Chez Georgette · Rue de la Plage 97, 5070 Fosses-la-Ville · <a href="tel:+3271186982">071 18 69 82</a> · <a href="mailto:info@lebambois.be">info@lebambois.be</a></address>
     <div class="links">
-      <a href="/carte/">La carte</a><a href="/lieu/">Les salons</a><a href="/histoire/">Notre histoire</a><a href="/logements/">Séjourner</a><a href="/articles/">Le journal</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
+      <a href="/carte/">La carte</a><a href="/carnet/">Le carnet du chef</a><a href="/lieu/">Les salons</a><a href="/histoire/">Notre histoire</a><a href="/logements/">Séjourner</a><a href="/articles/">Le journal</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="legal"><span>© 2026 Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville, province de Namur</span><span>Photographies : Lalydosogne Photography</span></div>
   </div>
@@ -208,7 +209,6 @@ ARTICLES = [
 
 def article_cards(arts):
     return "".join(f'''<a class="art-card reveal" href="/articles/{a["slug"]}/">
-  <img loading="lazy" decoding="async" width="1920" height="1280" src="/img/sm/{a["img"]}.webp" alt="">
   <span class="label">{a["cat"]} · <time datetime="{a["date"]}">{a["date_fr"]}</time></span>
   <span class="serif">{a["title"]}</span>
   <span class="ex">{a["desc"]}</span>
@@ -229,6 +229,8 @@ home = (home.replace('href="#histoire" class="lien">Notre histoire', 'href="/his
             .replace('href="carte.html"', 'href="/carte/"')
             .replace('<a href="#sejour" class="btn btn-or" title="Lien vers le nouveau site du Pré Mathy à ajouter">Découvrir le domaine</a>', '<a href="/logements/" class="btn btn-or">Voir les logements</a>')
             .replace('<a href="mailto:info@lebambois.be?subject=Demande%20de%20privatisation" class="btn btn-or">Demander une offre</a>', '<a href="/lieu/" class="btn btn-or">Organiser un événement</a>'))
+home = re.sub(r'<div class="photo reveal"><img[^>]*deuxieme_petite_salle2[^>]*></div>',
+  '<div class="photo reveal sketch"><iframe src="/carnet/?embed=mini#vol-au-vent" title="Croquis animé du vol-au-vent" loading="lazy"></iframe><a href="/carnet/" class="lien">Ouvrir le carnet du chef</a></div>', home)
 home = home.replace('<ol class="timeline">', '<p><a href="/histoire/" class="lien">Lire toute l\'histoire</a></p>\n      <ol class="timeline">')
 home = home.replace('Une vieille maison de pierres au bord du lac', 'Une vieille maison de pierres au bord du lac, sa terrasse les pieds presque dans l\'eau')
 pages.append(page("/", "Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville",
@@ -238,6 +240,17 @@ pages.append(page("/", "Le Bambois – Chez Georgette · Restaurant à Fosses-la
 # --- carte
 menu = json.loads(src("menu.json")); menu["url"] = SITE + "/carte/"; menu["isPartOf"] = ORG_REF
 carte = src("carte-body.html")
+CARNET_IDS = ['planche-mixte','crevettes-nobashi','chinoiseries','bruschetta','saumon-fume','carpaccio-boeuf','carpaccio-holstein','foie-gras-maison','fondus-fromage','croquettes-crevettes','duo-croquettes','scampis-ail-creme','ravioles-homard','croquette-chou-fleur','tartare','vol-au-vent','souris-agneau','lapin-pruneaux','jambonneau','americain','joues-boeuf','hamburger-mer','hamburger-angus','ris-de-veau','entrecote','filet-rossini','piece-angus','boulettes-tomates','pate-crudaiola','pate-volaille-wok','spaghetti-bolognaise','filet-saumon','cassolette-mer','cabillaud-florentine','thon-rouge','croquettes-chou-fleur-risotto','palet-celeri','salade-mer','salade-caesar','salade-chevre','salade-butternut','dame-blanche','mousse-chocolat','brioche-perdue','creme-brulee','tartelette-pommes','craquant-meringue','moelleux-chocolat','cafe-gourmand','assiette-fromages','dessert-du-jour','enfant-poulet','enfant-boulette','enfant-vol-au-vent','enfant-tagliatelle']
+_ext = carte.index('<section id="extras"')
+_head, _tail = carte[:_ext], carte[_ext:]
+_it = iter(CARNET_IDS)
+def _mark(m):
+    cid = next(_it)
+    return f'<div class="item" data-carnet="{cid}"><span class="n">{m.group(1)}<button class="croquis-btn" data-carnet-open="{cid}" aria-label="Voir le croquis du plat">Croquis</button>'
+_head = re.sub(r'<div class="item"><span class="n">(.*?)(?=<small>|</span>)', _mark, _head)
+assert next(_it, None) is None, "correspondance carte/carnet incomplète"
+carte = _head + _tail
+carte = carte.replace('<div class="menu-full"><div class="wrap-s">', '<div class="menu-full"><div class="wrap-s">\n<p class="carnet-intro reveal">Chaque plat a son croquis : touchez <span class="croquis-btn demo">Croquis</span> pour le voir se dessiner, ou <a href="/carnet/">ouvrez le carnet du chef</a>.</p>', 1)
 _i = carte.index("</section>") + 10
 carte = carte[:_i] + "\n" + fil([("Accueil", "/"), ("La carte", None)]) + carte[_i:]
 pages.append(page("/carte/", "La carte · Le Bambois, restaurant à Fosses-la-Ville",
@@ -333,7 +346,7 @@ pages.append(page("/contact/", "Contact, horaires et accès · Le Bambois à Fos
     contact, "/contact/", [contact_ld, crumbs([("Accueil", "/"), ("Contact", "/contact/")])], image="/img/lg/salle_principale2.webp"))
 
 # --- journal
-jl = (page_hero("salle_principale", "Récits, saisons & producteurs", "Le journal")
+jl = ('<section class="page-head"><div class="wrap-s"><p class="label">Récits, saisons &amp; producteurs</p><h1>Le journal</h1></div></section>\n'
       + fil([("Accueil", "/"), ("Le journal", None)])
       + f'<section class="journal"><div class="wrap"><div class="art-grid">{article_cards(ARTICLES)}</div></div></section>\n')
 blog = {"@context": "https://schema.org", "@type": "Blog", "name": "Le journal du Bambois", "url": SITE + "/articles/", "publisher": ORG_REF,
@@ -343,9 +356,10 @@ pages.append(page("/articles/", "Le journal du Bambois · Restaurant à Fosses-l
     jl, "/articles/", [blog, crumbs([("Accueil", "/"), ("Le journal", "/articles/")])]))
 for a in ARTICLES:
     others = [x for x in ARTICLES if x is not a]
-    body = (page_hero(a["img"], f'{a["cat"]} · {a["date_fr"]}', a["title"])
+    fig = f'<figure class="art-fig"><img src="/img/lg/{a["img"]}.webp" alt="" loading="lazy" decoding="async"></figure>\n' if a["img"].startswith("article-") else ""
+    body = (f'<section class="page-head"><div class="wrap-s"><p class="label">{a["cat"]} · {a["date_fr"]}</p><h1>{a["title"]}</h1></div></section>\n' 
         + fil([("Accueil", "/"), ("Le journal", "/articles/"), (a["title"], None)])
-        + f'<article class="article-body"><div class="wrap-s"><p class="big serif">{a["desc"]}</p>\n{a["body"]}\n'
+        + f'<article class="article-body"><div class="wrap-s"><p class="big serif">{a["desc"]}</p>\n{fig}{a["body"]}\n'
         + f'<p class="meta">Publié le <time datetime="{a["date"]}">{a["date_fr"]}</time> par l\'équipe du Bambois</p></div></article>\n'
         + f'<section class="journal"><div class="wrap"><div class="head-c"><p class="label">À lire aussi</p></div><div class="art-grid two">{article_cards(others)}</div></div></section>\n')
     bp = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"],
@@ -361,6 +375,7 @@ page("/404.html", "Page introuvable · Le Bambois – Chez Georgette", "Cette pa
 
 # --- sitemap
 today = "2026-12-14"
+pages.append("/carnet/")
 urls = "".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>\n' for p in pages)
 open("sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 print("pages :", len(pages))
