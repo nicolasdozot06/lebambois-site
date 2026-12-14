@@ -381,3 +381,5 @@ button.btn{font-family:inherit}
   .tabs{gap:1.2rem;overflow-x:auto}
   .tabs button{white-space:nowrap}
 }
+.infos2 .hours td{white-space:nowrap}
+@media (max-width:1250px){.infos2 .cols{grid-template-columns:1fr;gap:1.6rem}.infos2 .card{padding:3rem}}
