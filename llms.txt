@@ -7,15 +7,22 @@
 - Téléphone : +32 71 18 69 82
 - E-mail : info@lebambois.be
 - Horaires : mardi, jeudi, vendredi 11h–15h et 18h–23h ; mercredi, samedi, dimanche 11h–23h ; fermé le lundi
+- Terrasse au bord du lac de Bambois
 - Réservation : en ligne sur le site (bouton « Réserver une table ») ou par téléphone
 - Gamme de prix : entrées 15–30 €, plats 20–41 €, desserts 10–15 €, plats enfants 12 €
 
 ## Pages
 - [Accueil](https://lebambois.be/): présentation, salons, histoire, accès, questions fréquentes
-- [La carte](https://lebambois.be/carte.html): carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, enfants, desserts)
+- [La carte](https://lebambois.be/carte/): carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, enfants, desserts)
+
+- [Les salons](https://lebambois.be/lieu/): privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)
+- [Notre histoire](https://lebambois.be/histoire/): de Georgette (1967) à Laurence (2007) puis Manu (2026)
+- [Séjourner](https://lebambois.be/logements/): logements au Domaine du Pré Mathy à Lesve
+- [Contact](https://lebambois.be/contact/): adresse, horaires, itinéraire, questions fréquentes
+- [Le journal](https://lebambois.be/articles/): nouvelles de la maison
 
 ## Histoire
-Ouvert en 1967 par Georgette, repris en 2007 par sa petite-fille Laurence, le Bambois entame en 2026 un nouveau chapitre avec une nouvelle équipe, dans le même esprit familial.
+Ouvert en 1967 par Georgette, repris en 2007 par sa petite-fille Laurence, le Bambois a rouvert le 22 mai 2026 avec Manu et une nouvelle équipe, dans le même esprit familial.
 
 ## À proximité
 Le Domaine du Pré Mathy (Rue Pré Mathy 39, 5170 Lesve), maison sœur du Bambois : Tiny Houses avec jacuzzi ou bain nordique, gîtes, chambres d'hôte et centre équestre.

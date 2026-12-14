@@ -59,7 +59,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));}));
 
 // ---------- Explorateur des salons ----------
-const IMG='img/lg/',IMGS='img/sm/';
+const IMG='/img/lg/',IMGS='/img/sm/';
 const SALONS={
   principale:['salle_principale5','salle_principale','salle_principale2','salle_principale3','salle_principale4','salle_principale6'],
   grande:['grande_salle2','grande_salle','grande_salle3','grande_salle4','grande_salle5'],
