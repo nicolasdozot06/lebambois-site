@@ -4,9 +4,9 @@
   --ivoire:#f7f3ec;
   --lin:#ede6da;
   --or:#c59d5f;
-  --or-fonce:#9c7a45;
+  --or-fonce:#7f6135;
   --texte:#2a2622;
-  --gris:#776e65;
+  --gris:#6b625a;
   --filet:rgba(197,157,95,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,10 +28,10 @@ strong,b{font-weight:500}
 .orn span{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;text-decoration:none;padding:1.05em 2.1em;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;transition:all .25s;border:1px solid var(--or);cursor:pointer;font-family:inherit}
-.btn-or{background:var(--or);color:#fff}
-.btn-or:hover{background:var(--or-fonce);border-color:var(--or-fonce)}
+.btn-or{background:var(--or-fonce);border-color:var(--or-fonce);color:#fff}
+.btn-or:hover{background:#654c29;border-color:#654c29}
 .btn-ligne{background:transparent;color:inherit}
-.btn-ligne:hover{background:var(--or);color:#fff}
+.btn-ligne:hover{background:var(--or-fonce);border-color:var(--or-fonce);color:#fff}
 .lien{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:.35em;font-weight:400}
 .lien:hover{color:var(--or-fonce)}
 
@@ -383,3 +383,20 @@ button.btn{font-family:inherit}
 }
 .infos2 .hours td{white-space:nowrap}
 @media (max-width:1250px){.infos2 .cols{grid-template-columns:1fr;gap:1.6rem}.infos2 .card{padding:3rem}}
+
+/* =========== Accessibilité & FAQ =========== */
+.skip{position:absolute;left:1rem;top:-60px;z-index:300;background:var(--nuit);color:#fff;padding:.7rem 1.2rem;text-decoration:none;transition:top .2s}
+.skip:focus{top:1rem}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.dots-wrap{display:flex;align-items:center;gap:1rem}
+.pause{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.pause[aria-pressed="true"] svg{opacity:.4}
+.faq{padding:2rem 0 8rem}
+.faq details{border-bottom:1px solid var(--filet)}
+.faq details:first-of-type{border-top:1px solid var(--filet)}
+.faq summary{list-style:none;cursor:pointer;padding:1.4rem 2.6rem 1.4rem 0;position:relative;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-family:Jost,sans-serif;font-weight:300;font-size:1.6rem;color:var(--or-fonce);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 0 1.5rem;color:#4a433d;max-width:64ch}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}

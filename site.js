@@ -42,7 +42,12 @@ const HORAIRES={0:[[11,23]],1:[],2:[[11,15],[18,23]],3:[[11,23]],4:[[11,15],[18,
 
 // ---------- Diaporama d'accueil ----------
 const slides=[...document.querySelectorAll('.hero .slides img')],dots=[...document.querySelectorAll('.hero .dots i')];
-if(slides.length>1){let s=0;setInterval(()=>{slides[s].classList.remove('on');dots[s]?.classList.remove('on');s=(s+1)%slides.length;slides[s].classList.add('on');dots[s]?.classList.add('on');},6000);}
+if(slides.length>1){let s=0,timer=null;
+  const step=()=>{slides[s].classList.remove('on');dots[s]?.classList.remove('on');s=(s+1)%slides.length;slides[s].classList.add('on');dots[s]?.classList.add('on');};
+  const play=()=>{timer=setInterval(step,6000);},stop=()=>{clearInterval(timer);timer=null;};
+  const pb=document.querySelector('.hero .pause');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();else pb?.setAttribute('aria-pressed','true');
+  pb?.addEventListener('click',()=>{if(timer){stop();pb.setAttribute('aria-pressed','true');pb.setAttribute('aria-label','Relancer le diaporama');}else{play();pb.setAttribute('aria-pressed','false');pb.setAttribute('aria-label','Mettre le diaporama en pause');}});}
 
 // ---------- Panneaux « esprit de la maison » ----------
 const panels=document.querySelectorAll('.panel');
@@ -54,7 +59,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));}));
 
 // ---------- Explorateur des salons ----------
-const IMG='https://lebambois.be/images/lebambois/';
+const IMG='img/lg/',IMGS='img/sm/';
 const SALONS={
   principale:['salle_principale5','salle_principale','salle_principale2','salle_principale3','salle_principale4','salle_principale6'],
   grande:['grande_salle2','grande_salle','grande_salle3','grande_salle4','grande_salle5'],
@@ -66,14 +71,14 @@ if(stage){
   const thumbs=document.querySelector('.thumbs'),count=document.querySelector('.rv-count');let room='principale',i=0;
   const render=()=>{
     const f=SALONS[room];
-    const img=new Image();img.src=IMG+f[i]+'.webp';img.alt='';img.className='in';
+    const img=new Image();img.src=IMG+f[i]+'.webp';img.alt=document.querySelector('.room-item.on .serif')?.textContent+' — photo '+(i+1);img.className='in';
     stage.querySelectorAll('img').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),700);});
     stage.appendChild(img);
     count.textContent=`${i+1} / ${f.length}`;
     thumbs.querySelectorAll('button').forEach((t,k)=>t.classList.toggle('on',k===i));
   };
   const loadRoom=r=>{room=r;i=0;
-    thumbs.innerHTML=SALONS[r].map((f,k)=>`<button aria-label="Photo ${k+1}"><img src="${IMG+f}.webp" alt="" loading="lazy"></button>`).join('');
+    thumbs.innerHTML=SALONS[r].map((f,k)=>`<button aria-label="Voir la photo ${k+1}"><img src="${IMGS+f}.webp" alt="" loading="lazy" width="640" height="427"></button>`).join('');
     thumbs.querySelectorAll('button').forEach((t,k)=>t.addEventListener('click',()=>{i=k;render();}));
     document.querySelectorAll('.room-item').forEach(b=>b.classList.toggle('on',b.dataset.room===r));render();};
   document.querySelectorAll('.room-item').forEach(b=>b.addEventListener('click',()=>loadRoom(b.dataset.room)));
