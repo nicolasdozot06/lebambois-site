@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Bambois – Chez Georgette · Bistronomie de terroir à Fosses-la-Ville</title>
-<meta name="description" content="Le Bambois – Chez Georgette : bistronomie de terroir au bord du lac de Bambois, à Fosses-la-Ville, depuis 1967. Salons privés et salle de réception jusqu'à 30 personnes.">
+<title>Le Bambois – Chez Georgette · Restaurant au bord du lac à Fosses-la-Ville</title>
+<meta name="description" content="Le Bambois – Chez Georgette : cuisine de terroir et art de recevoir au bord du lac de Bambois, à Fosses-la-Ville, depuis 1967. Salons privés et salle de réception jusqu'à 30 personnes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://lebambois.be/images/logo-noir.webp">
 </head>
@@ -17,14 +17,14 @@
   <div class="wrap bar">
     <nav>
       <a href="carte.html">La carte</a>
-      <a href="#salles">Les salons</a>
+      <a href="#salons">Les salons</a>
       <a href="#histoire">Notre histoire</a>
     </nav>
     <a href="index.html" class="logo" aria-label="Le Bambois – Chez Georgette"><img src="https://lebambois.be/images/logo-noir.webp" alt="Le Bambois – Chez Georgette"></a>
     <nav class="right">
       <a href="#sejour">Séjourner</a>
-      <a href="#infos">Contact</a>
-      <a href="tel:+3271186982" class="btn btn-or">Réserver</a>
+      <a href="#infos">Nous trouver</a>
+      <button class="btn btn-or" data-resa>Réserver</button>
     </nav>
     <button class="burger" aria-label="Ouvrir le menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
@@ -32,97 +32,157 @@
 <div class="mobile-nav">
   <button class="x" aria-label="Fermer le menu">×</button>
   <a href="carte.html">La carte</a>
-  <a href="#salles">Les salons</a>
+  <a href="#salons">Les salons</a>
   <a href="#histoire">Notre histoire</a>
   <a href="#sejour">Séjourner</a>
-  <a href="#infos">Contact</a>
-  <a href="tel:+3271186982" class="btn btn-or">Réserver une table</a>
+  <a href="#infos">Nous trouver</a>
+  <button class="btn btn-or" data-resa>Réserver une table</button>
 </div>
 
 <section class="hero">
-  <img src="https://lebambois.be/images/lebambois/bambois_hero.webp" alt="La salle du Bambois dressée pour le service">
+  <div class="slides" aria-hidden="true">
+    <img src="https://lebambois.be/images/lebambois/bambois_hero.webp" alt="" class="on">
+    <img src="https://lebambois.be/images/lebambois/salle_principale4.webp" alt="">
+    <img src="https://lebambois.be/images/lebambois/grande_salle2.webp" alt="">
+    <img src="https://lebambois.be/images/lebambois/salle_principale.webp" alt="">
+  </div>
   <div class="inner">
+    <p class="since">Depuis 1967</p>
     <h1>Le Bambois</h1>
     <p class="sub">Chez Georgette</p>
     <div class="orn"><span></span></div>
-    <p class="tag">Bistronomie de terroir au bord du lac, depuis 1967</p>
+    <p class="tag">Cuisine de terroir et art de recevoir,<br>au bord du lac de Bambois</p>
     <div class="ctas">
-      <a href="tel:+3271186982" class="btn btn-or">Réserver une table</a>
+      <button class="btn btn-or" data-resa>Réserver une table</button>
       <a href="carte.html" class="btn btn-ligne">Découvrir la carte</a>
     </div>
   </div>
-  <div class="hero-info"><span>Fosses-la-Ville</span><span>071 18 69 82</span></div>
-</section>
-
-<section class="intro">
-  <div class="wrap-s reveal">
-    <p class="label">La maison</p>
-    <div class="orn"><span></span></div>
-    <p class="big">Une maison de pierres au bord du lac, une cuisine de saison <em>généreuse et précise</em>, et cette façon de recevoir qui prend le temps.</p>
-    <br>
-    <p class="txt">Au Bambois, on cuisine les classiques du terroir belge avec l'exigence d'une table d'aujourd'hui : des produits choisis chez nos producteurs, des sauces montées à la minute, des desserts faits maison. Pas de chichis, mais rien n'est laissé au hasard.</p>
-  </div>
-  <div class="wrap duo">
-    <figure class="a reveal"><img src="https://lebambois.be/images/lebambois/salle_principale4.webp" alt="Le coin cheminée de la salle principale"><figcaption>Le coin cheminée, l'hiver venu.</figcaption></figure>
-    <figure class="b reveal"><img src="https://lebambois.be/images/lebambois/cuisine.webp" alt="La brigade en cuisine"><figcaption>En cuisine, avant le service.</figcaption></figure>
+  <div class="hero-foot">
+    <span>Fosses-la-Ville</span>
+    <span class="dots"><i class="on"></i><i></i><i></i><i></i></span>
+    <span class="statut-mini"></span>
   </div>
 </section>
 
-<section class="carte on-dark">
+<section class="intro2">
+  <div class="wrap grid">
+    <div class="txt reveal">
+      <p class="label">Bienvenue chez Georgette</p>
+      <h2>Le raffinement d'une belle table, <em>la chaleur d'une maison de famille</em></h2>
+      <p>Au Bambois, on vient pour bien manger, mais surtout pour se sentir bien. Une vieille maison de pierres au bord du lac, des assiettes généreuses et soignées, des produits choisis chez nos producteurs, et ce service attentif qui ne se presse jamais.</p>
+      <p>Que ce soit pour un déjeuner entre amis, un dîner à deux au coin du feu ou une grande tablée du dimanche, la maison vous reçoit comme on reçoit ses proches.</p>
+      <a href="#histoire" class="lien">Notre histoire</a>
+    </div>
+    <div class="pics reveal">
+      <img class="p1" src="https://lebambois.be/images/lebambois/salle_principale4.webp" alt="Le coin cheminée de la salle principale">
+      <img class="p2" src="https://lebambois.be/images/lebambois/cuisine.webp" alt="La brigade en cuisine">
+      <p class="sign">« Ici, on est toujours un peu chez Georgette. »</p>
+    </div>
+  </div>
+</section>
+
+<section class="esprit">
+  <div class="wrap">
+    <div class="head-c reveal">
+      <p class="label">L'esprit de la maison</p>
+      <h2>Ce qui fait <em>le Bambois</em></h2>
+    </div>
+    <div class="panels reveal">
+      <article class="panel open" tabindex="0">
+        <img src="https://lebambois.be/images/lebambois/cuisine.webp" alt="">
+        <div class="pc"><span class="serif">Le terroir</span><p>Une cuisine de saison qui fait la part belle aux producteurs de la région : le saumon fumé de chez Dawagne, la pêcherie d'Annevoie, les fromages fermiers belges.</p></div>
+      </article>
+      <article class="panel" tabindex="0">
+        <img src="https://lebambois.be/images/lebambois/grande_salle3.webp" alt="">
+        <div class="pc"><span class="serif">Le partage</span><p>Des tablées qui durent, des planches à partager, des fêtes de famille qui se transmettent d'une génération à l'autre.</p></div>
+      </article>
+      <article class="panel" tabindex="0">
+        <img src="https://lebambois.be/images/lebambois/salle_principale6.webp" alt="">
+        <div class="pc"><span class="serif">Le temps</span><p>Ici, personne ne vous presse. On prend le temps de cuisiner, de servir et de profiter, comme chez sa grand-mère.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="carte2 on-dark" id="carte">
   <div class="wrap grid">
     <div class="photo reveal"><img src="https://lebambois.be/images/lebambois/deuxieme_petite_salle2.webp" alt="Table dressée au Bambois"></div>
     <div class="reveal">
       <p class="label">À table</p>
-      <h2>La carte <em>du moment</em></h2>
-      <p class="desc">Elle change au fil des saisons et des arrivages. Voici quelques assiettes qui font la réputation de la maison. Cliquez sur le crayon pour découvrir le croquis du chef.</p>
-      <div class="sig">
-        <div class="plat" data-croquis="homard"><span class="nom">Ravioles de homard<span class="crayon"></span></span><span class="d">Sauce bisquée et gambas</span><span class="prix">29</span></div>
-        <div class="plat"><span class="nom">Tartare de bœuf Périgourdin</span><span class="d">Foie gras poêlé</span><span class="prix">27</span></div>
-        <div class="plat" data-croquis="entrecote"><span class="nom">Entrecôte sélection du jour<span class="crayon"></span></span><span class="d">350 g, salade et frites</span><span class="prix">39</span></div>
-        <div class="plat"><span class="nom">Souris d'agneau, jus au thym</span><span class="d">Ratatouille niçoise, gratin dauphinois</span><span class="prix">35</span></div>
-        <div class="plat" data-croquis="brioche"><span class="nom">Brioche perdue à l'ananas confit<span class="crayon"></span></span><span class="d">Caramel beurre salé, la glace préférée de Laure</span><span class="prix">12</span></div>
+      <h2>Un avant-goût <em>de la carte</em></h2>
+      <p class="desc">Des classiques de la cuisine belge préparés avec soin, qui évoluent au fil des saisons.</p>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="t-entrees">Pour commencer</button>
+        <button data-tab="t-plats">Les plats</button>
+        <button data-tab="t-desserts">Pour finir</button>
+      </div>
+      <div class="tabp on" id="t-entrees">
+        <div class="ligne"><span>Bruschetta de Mamy au jambon de Parme</span><b>18</b></div>
+        <div class="ligne"><span>Croquettes de crevettes de la mer du Nord</span><b>24</b></div>
+        <div class="ligne"><span>Foie gras maison, confit d'échalotes, brioche</span><b>21</b></div>
+        <div class="ligne"><span>Planche de chinoiseries frites et croquettes maison, à partager</span><b>20</b></div>
+      </div>
+      <div class="tabp" id="t-plats">
+        <div class="ligne"><span>Vol-au-vent, frites</span><b>23</b></div>
+        <div class="ligne"><span>Lapin aux pruneaux, purée gratinée</span><b>23</b></div>
+        <div class="ligne"><span>Joues de bœuf confites au pain d'épices</span><b>27</b></div>
+        <div class="ligne"><span>Pavé de thon rouge, piperade basquaise</span><b>28</b></div>
+      </div>
+      <div class="tabp" id="t-desserts">
+        <div class="ligne"><span>Dame blanche, chocolat chaud, chantilly maison</span><b>10</b></div>
+        <div class="ligne"><span>Crème brûlée</span><b>12</b></div>
+        <div class="ligne"><span>Brioche perdue à l'ananas confit, la glace préférée de Laure</span><b>12</b></div>
+        <div class="ligne"><span>Café gourmand</span><b>15</b></div>
       </div>
       <a href="carte.html" class="btn btn-ligne">Voir toute la carte</a>
     </div>
   </div>
 </section>
 
-<section class="salles" id="salles">
+<section class="salons" id="salons">
   <div class="wrap">
     <div class="head-c reveal">
       <p class="label">Les salons</p>
       <h2>Recevoir <em>chez Georgette</em></h2>
-      <p>Un dîner à deux près du feu, une fête de famille ou un séminaire d'entreprise : la maison compte quatre espaces, de 10 à 30 convives en privatisation.</p>
+      <p>Quatre espaces, de la table à deux au repas de 30 convives. Choisissez une salle pour la découvrir.</p>
     </div>
-    <div class="mosaic reveal">
-      <button class="tile t1" data-room="principale"><img src="https://lebambois.be/images/lebambois/salle_principale5.webp" alt="La salle principale"><span class="cap"><span class="serif">La salle principale</span><small>Le restaurant · autour de la cheminée</small></span></button>
-      <button class="tile t2" data-room="petite"><img src="https://lebambois.be/images/lebambois/petite_salle2.webp" alt="Le petit salon"><span class="cap"><span class="serif">Le petit salon</span><small>Jusqu'à 10 convives</small></span></button>
-      <button class="tile t3" data-room="deuxieme"><img src="https://lebambois.be/images/lebambois/deuxieme_petite_salle.webp" alt="Le salon de la cheminée"><span class="cap"><span class="serif">Le salon de la cheminée</span><small>Jusqu'à 10 convives</small></span></button>
-      <button class="tile t4" data-room="grande"><img src="https://lebambois.be/images/lebambois/grande_salle2.webp" alt="La grande salle"><span class="cap"><span class="serif">La grande salle</span><small>Jusqu'à 30 convives · écran de projection</small></span></button>
-    </div>
-    <div class="event reveal">
-      <div>
-        <h3>Un événement à organiser ?</h3>
-        <p>Anniversaires, communions, repas d'affaires, réunions avec ou sans service traiteur. Dites-nous ce que vous imaginez, nous revenons vers vous sous 24 heures avec une proposition.</p>
+    <div class="explorer reveal">
+      <div class="rooms-list">
+        <button class="room-item on" data-room="principale"><span class="serif">La salle principale</span><small>Le restaurant · autour de la cheminée</small></button>
+        <button class="room-item" data-room="grande"><span class="serif">La grande salle</span><small>Jusqu'à 30 convives · écran de projection</small></button>
+        <button class="room-item" data-room="petite"><span class="serif">Le petit salon</span><small>Jusqu'à 10 convives · repas intimes</small></button>
+        <button class="room-item" data-room="deuxieme"><span class="serif">Le salon de la cheminée</span><small>Jusqu'à 10 convives · réunions, anniversaires</small></button>
+        <div class="room-cta">
+          <p>Fête de famille, communion, repas d'affaires ou séminaire, avec ou sans service traiteur : nous vous répondons sous 24 heures.</p>
+          <a href="mailto:info@lebambois.be?subject=Demande%20de%20privatisation" class="btn btn-or">Demander une offre</a>
+        </div>
       </div>
-      <a href="mailto:info@lebambois.be?subject=Demande%20de%20privatisation" class="btn btn-or">Demander une offre</a>
+      <div class="room-view">
+        <div class="stage"></div>
+        <div class="room-nav">
+          <button class="rv-prev" aria-label="Photo précédente">←</button>
+          <span class="rv-count"></span>
+          <button class="rv-next" aria-label="Photo suivante">→</button>
+        </div>
+        <div class="thumbs"></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="histoire" id="histoire">
   <div class="wrap grid">
-    <div class="reveal"><img src="https://lebambois.be/images/logo-noir.webp" alt="Georgette et son petit-fils, l'emblème de la maison"></div>
+    <div class="reveal emblem"><img src="https://lebambois.be/images/logo-noir.webp" alt="Georgette et son petit-fils, l'emblème de la maison"></div>
     <div class="reveal">
       <p class="label">Depuis le 13 mai 1967</p>
       <h2>Trois générations, <em>une même âme</em></h2>
       <p>Georgette ouvre sa maison au bord du lac de Bambois en 1967 et la tient pendant quarante ans : le terroir en cuisine, la patience du feu, le plaisir de recevoir. On y venait pour le repas du dimanche, on y restait pour danser.</p>
       <p>En 2007, sa petite-fille Laurence reprend le flambeau et inscrit la cuisine familiale dans son époque. Aujourd'hui, une nouvelle équipe écrit la suite, avec une promesse simple : qu'en passant la porte, chacun se sente comme chez sa grand-mère.</p>
-      <div class="dates">
-        <div><span class="y">1967</span><span>Georgette ouvre la maison</span></div>
-        <div><span class="y">2007</span><span>Laurence prend la suite</span></div>
-        <div><span class="y">2026</span><span>Un nouveau chapitre</span></div>
-      </div>
+      <ol class="timeline">
+        <li><span class="y">1967</span><span>Georgette ouvre la maison</span></li>
+        <li><span class="y">2007</span><span>Laurence prend la suite</span></li>
+        <li><span class="y">Aujourd'hui</span><span>Un nouveau chapitre</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -141,37 +201,55 @@
         <li>Les chambres d'hôte<span>Dans le corps de ferme</span></li>
         <li>Les écuries<span>Venez avec votre cheval</span></li>
       </ul>
-      <a href="https://www.premathy.be" target="_blank" rel="noopener" class="btn btn-or">Découvrir le domaine</a>
+      <a href="#sejour" class="btn btn-or" title="Lien vers le nouveau site du Pré Mathy à ajouter">Découvrir le domaine</a>
       <p class="partner">Rue Pré Mathy 39, 5170 Lesve · +32 471 45 63 08</p>
     </div>
   </div>
 </section>
 
-<section class="infos" id="infos">
-  <div class="wrap grid reveal">
-    <div>
+<section class="infos2" id="infos">
+  <div class="wrap grid">
+    <div class="pic reveal"><img src="https://lebambois.be/images/lebambois/salle_principale2.webp" alt="La salle du Bambois"></div>
+    <div class="card reveal">
       <p class="label">Nous trouver</p>
-      <h3>L'adresse</h3>
-      <p>Rue de la Plage 97<br>5070 Fosses-la-Ville<br>À 8 minutes de la sortie 14 de l'E42</p>
-    </div>
-    <div>
-      <p class="label">Horaires</p>
-      <h3>Six jours sur sept</h3>
-      <table class="hours">
-        <tr data-g="a"><td>Mar, jeu, ven</td><td>11h–15h · 18h–23h</td></tr>
-        <tr data-g="b"><td>Mer, sam, dim</td><td>11h–23h</td></tr>
-        <tr data-g="c"><td>Lundi</td><td>Fermé</td></tr>
-      </table>
-      <span class="statut"></span>
-    </div>
-    <div>
-      <p class="label">Réservations</p>
-      <h3>Contact</h3>
-      <a href="tel:+3271186982" class="tel">071 18 69 82</a>
-      <p><a href="mailto:info@lebambois.be">info@lebambois.be</a><br>Réponse sous 24 heures</p>
+      <h2>À bientôt <em>au bord du lac</em></h2>
+      <div class="cols">
+        <div>
+          <h4>Adresse</h4>
+          <p>Rue de la Plage 97<br>5070 Fosses-la-Ville</p>
+          <p class="small">À 8 minutes de la sortie 14 de l'E42</p>
+          <div class="go">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+de+la+Plage+97,+5070+Fosses-la-Ville" target="_blank" rel="noopener">Itinéraire</a>
+            <a href="https://waze.com/ul?q=Rue%20de%20la%20Plage%2097%20Fosses-la-Ville&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+        <div>
+          <h4>Horaires</h4>
+          <table class="hours">
+            <tr data-g="a"><td>Mar · Jeu · Ven</td><td>11h–15h, 18h–23h</td></tr>
+            <tr data-g="b"><td>Mer · Sam · Dim</td><td>11h–23h</td></tr>
+            <tr data-g="c"><td>Lundi</td><td>Fermé</td></tr>
+          </table>
+          <span class="statut"></span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <button class="btn btn-or" data-resa>Réserver une table</button>
+        <a href="tel:+3271186982" class="lien">071 18 69 82</a>
+        <a href="mailto:info@lebambois.be" class="lien">info@lebambois.be</a>
+      </div>
     </div>
   </div>
-  <div class="map"><iframe title="Plan d'accès au Bambois" loading="lazy" src="https://www.google.com/maps?q=Rue+de+la+Plage+97,+5070+Fosses-la-Ville&output=embed"></iframe></div>
+</section>
+
+<section class="social">
+  <div class="wrap">
+    <a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener" class="fb">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>
+      <span class="t"><span class="serif">Suivez la vie de la maison</span><small>Suggestions du jour, soirées à thème et coulisses sur notre page Facebook</small></span>
+      <em>Facebook · Le Bambois →</em>
+    </a>
+  </div>
 </section>
 
 <footer>
@@ -179,21 +257,12 @@
     <img src="https://lebambois.be/images/logo-noir.webp" alt="Le Bambois – Chez Georgette">
     <p>Rue de la Plage 97, 5070 Fosses-la-Ville · 071 18 69 82 · info@lebambois.be</p>
     <div class="links">
-      <a href="carte.html">La carte</a><a href="#salles">Les salons</a><a href="#histoire">Notre histoire</a><a href="#sejour">Séjourner</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
+      <a href="carte.html">La carte</a><a href="#salons">Les salons</a><a href="#histoire">Notre histoire</a><a href="#sejour">Séjourner</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="legal"><span>© 2026 Le Bambois – Chez Georgette</span><span>Photographies : Lalydosogne Photography</span></div>
   </div>
 </footer>
 
-<div class="lb" role="dialog" aria-modal="true">
-  <button class="close" aria-label="Fermer">×</button>
-  <button class="prev" aria-label="Photo précédente">‹</button>
-  <img alt="">
-  <p class="c"></p>
-  <button class="next" aria-label="Photo suivante">›</button>
-</div>
-
 <script src="site.js"></script>
-<script src="croquis.js"></script>
 </body>
 </html>
