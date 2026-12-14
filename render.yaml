@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: lebambois-ebauche
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
