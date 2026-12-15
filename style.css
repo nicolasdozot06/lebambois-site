@@ -468,3 +468,8 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 @media (max-width:700px){.carnet-box{height:88vh}.carnet-nav{bottom:-2.6rem}.page-head{padding:8rem 0 2.6rem}}
 .item[data-carnet]{cursor:pointer}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
+
+/* Prix : chiffres droits et réguliers, plus sobres */
+.item .p,.ligne b{font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:1rem;letter-spacing:.06em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.item .p{color:var(--or-fonce)}
+.ligne b{color:var(--or)}

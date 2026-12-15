@@ -57,6 +57,7 @@ s = s.replace('function render(p){', SIM + 'function render(p){', 1)
 # --- mode intégré
 embed = '''<style>
 html.embed .scroll{height:auto}
+.price{font-family:Jost,system-ui,sans-serif!important;font-weight:400!important;font-size:20px!important;letter-spacing:.06em;font-variant-numeric:lining-nums tabular-nums}
 html.embed .stage{position:static;height:100svh;padding:10px 14px}
 html.embed header,html.embed .menu,html.embed .hint,html.embed .after{display:none!important}
 html.embed body{background:transparent;overflow:hidden}
