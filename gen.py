@@ -79,7 +79,8 @@ FOOTER = '''<footer>
     <div class="links">
       <a href="/carte/">La carte</a><a href="/carnet/">Le carnet du chef</a><a href="/lieu/">Les salons</a><a href="/histoire/">Notre histoire</a><a href="/logements/">Séjourner</a><a href="/articles/">Le journal</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="legal"><span>© 2026 Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville, province de Namur</span><span>Photographies : Lalydosogne Photography</span></div>
+    <div class="legal"><span>© 2026 Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville, province de Namur</span><span><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · Photographies : Lalydosogne Photography</span></div>
+    <p class="credit">Site conçu et réalisé par <strong>Nicolas Dozot</strong></p>
   </div>
 </footer>
 '''
@@ -111,9 +112,11 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="BE-WNA">
 <meta name="geo.placename" content="Fosses-la-Ville">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://lebamboischezgeorgette.reservation.barestho.com; object-src 'none'; base-uri 'self'; form-action 'self' https://lebamboischezgeorgette.reservation.barestho.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#171513">
 <link rel="icon" type="image/webp" href="/img/logo.webp">
@@ -367,6 +370,34 @@ for a in ARTICLES:
           "author": {"@type": "Organization", "name": "L'équipe du Bambois", "url": SITE + "/"}, "publisher": ORG_REF, "about": ORG_REF}
     pages.append(page(f'/articles/{a["slug"]}/', f'{a["title"]} · Le Bambois', a["desc"], body, "/articles/",
         [bp, crumbs([("Accueil", "/"), ("Le journal", "/articles/"), (a["title"], f'/articles/{a["slug"]}/')])], image=f'/img/lg/{a["img"]}.webp', og_type="article"))
+
+
+# --- mentions légales & confidentialité
+ml = ('<section class="page-head"><div class="wrap-s"><p class="label">Informations légales</p><h1>Mentions légales &amp; confidentialité</h1></div></section>\n'
+ + fil([("Accueil", "/"), ("Mentions légales", None)]) + """<section class="article-body legal-page"><div class="wrap-s">
+<h2>Éditeur du site</h2>
+<p><strong>Le Bambois – Chez Georgette</strong><br>Rue de la Plage 97, 5070 Fosses-la-Ville, Belgique<br>Téléphone : <a href="tel:+3271186982">071 18 69 82</a> · E-mail : <a href="mailto:info@lebambois.be">info@lebambois.be</a><br>Numéro d'entreprise (BCE) : <span class="a-completer">à compléter</span></p>
+<h2>Conception et réalisation</h2>
+<p>Site conçu et réalisé par Nicolas Dozot.</p>
+<h2>Hébergement</h2>
+<p>Render Services, Inc., San Francisco (États-Unis), via le réseau de diffusion Cloudflare.</p>
+<h2>Crédits</h2>
+<p>Photographies : Lalydosogne Photography. Polices de caractères Cormorant Garamond, Jost et Caveat (licence SIL Open Font License), hébergées sur ce site.</p>
+<h2>Données personnelles</h2>
+<p>Ce site ne contient aucun formulaire et ne collecte lui-même aucune donnée personnelle. Lorsque vous nous écrivez par e-mail ou nous appelez, vos coordonnées servent uniquement à vous répondre et à gérer votre demande.</p>
+<p>Les réservations en ligne sont gérées par notre partenaire <strong>Barestho</strong> (Avenue de la Bourgogne 96, 7700 Mouscron, Belgique). Les données que vous saisissez lors d'une réservation (nom, coordonnées, date, nombre de couverts) sont traitées par Barestho pour le compte du restaurant, dans le seul but de gérer votre réservation.</p>
+<p>Conformément au RGPD, vous pouvez demander l'accès, la rectification ou l'effacement de vos données en écrivant à <a href="mailto:info@lebambois.be">info@lebambois.be</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>).</p>
+<h2>Cookies</h2>
+<p><strong>Ce site ne dépose aucun cookie</strong> et n'utilise aucun outil de mesure d'audience ni de publicité.</p>
+<p>Le module de réservation de Barestho, qui ne s'ouvre que si vous cliquez sur « Réserver » et après votre accord, peut déposer ses propres cookies : des cookies techniques et de sécurité des paiements (Stripe) et des cookies de mesure d'audience (Google Analytics). Si vous préférez les éviter, vous pouvez réserver par téléphone au 071 18 69 82.</p>
+<p>Votre choix concernant le module de réservation est mémorisé dans votre navigateur. Vous pouvez le modifier à tout moment :</p>
+<p><button class="btn btn-ligne" data-reset-resa>Réinitialiser mon choix</button></p>
+<p class="meta">Dernière mise à jour : 15 décembre 2026</p>
+</div></section>
+""")
+pages.append(page("/mentions-legales/", "Mentions légales & confidentialité · Le Bambois",
+    "Mentions légales, données personnelles et cookies du site du restaurant Le Bambois – Chez Georgette à Fosses-la-Ville.",
+    ml, None, [crumbs([("Accueil", "/"), ("Mentions légales", "/mentions-legales/")])]))
 
 # --- 404
 page("/404.html", "Page introuvable · Le Bambois – Chez Georgette", "Cette page n'existe pas ou plus.",

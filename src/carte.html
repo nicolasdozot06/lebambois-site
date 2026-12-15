@@ -5,24 +5,24 @@
       <p class="label">À table</p>
       <h2>Un avant-goût <em>de la carte</em></h2>
       <p class="desc">Des classiques de la cuisine belge préparés avec soin, qui évoluent au fil des saisons.</p>
-      <div class="tabs" role="tablist">
-        <button class="on" data-tab="t-entrees">Pour commencer</button>
-        <button data-tab="t-plats">Les plats</button>
-        <button data-tab="t-desserts">Pour finir</button>
+      <div class="tabs" role="tablist" aria-label="Avant-goût de la carte">
+        <button class="on" data-tab="t-entrees" role="tab" id="tab-t-entrees" aria-controls="t-entrees" aria-selected="true">Pour commencer</button>
+        <button data-tab="t-plats" role="tab" id="tab-t-plats" aria-controls="t-plats" aria-selected="false" tabindex="-1">Les plats</button>
+        <button data-tab="t-desserts" role="tab" id="tab-t-desserts" aria-controls="t-desserts" aria-selected="false" tabindex="-1">Pour finir</button>
       </div>
-      <div class="tabp on" id="t-entrees">
+      <div class="tabp on" id="t-entrees" role="tabpanel" aria-labelledby="tab-t-entrees">
         <div class="ligne"><span>Bruschetta de Mamy au jambon de Parme</span><b>18</b></div>
         <div class="ligne"><span>Croquettes de crevettes de la mer du Nord</span><b>24</b></div>
         <div class="ligne"><span>Foie gras maison, confit d'échalotes, brioche</span><b>21</b></div>
         <div class="ligne"><span>Planche de chinoiseries frites et croquettes maison, à partager</span><b>20</b></div>
       </div>
-      <div class="tabp" id="t-plats">
+      <div class="tabp" id="t-plats" role="tabpanel" aria-labelledby="tab-t-plats">
         <div class="ligne"><span>Vol-au-vent, frites</span><b>23</b></div>
         <div class="ligne"><span>Lapin aux pruneaux, purée gratinée</span><b>23</b></div>
         <div class="ligne"><span>Joues de bœuf confites au pain d'épices</span><b>27</b></div>
         <div class="ligne"><span>Pavé de thon rouge, piperade basquaise</span><b>28</b></div>
       </div>
-      <div class="tabp" id="t-desserts">
+      <div class="tabp" id="t-desserts" role="tabpanel" aria-labelledby="tab-t-desserts">
         <div class="ligne"><span>Dame blanche, chocolat chaud, chantilly maison</span><b>10</b></div>
         <div class="ligne"><span>Crème brûlée</span><b>12</b></div>
         <div class="ligne"><span>Brioche perdue à l'ananas confit, la glace préférée de Laure</span><b>12</b></div>

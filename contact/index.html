@@ -17,9 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="BE-WNA">
 <meta name="geo.placename" content="Fosses-la-Ville">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://lebamboischezgeorgette.reservation.barestho.com; object-src 'none'; base-uri 'self'; form-action 'self' https://lebamboischezgeorgette.reservation.barestho.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#171513">
 <link rel="icon" type="image/webp" href="/img/logo.webp">
@@ -73,7 +75,7 @@
       <h2>À bientôt <em>au bord du lac</em></h2>
       <div class="cols">
         <div>
-          <h4>Adresse</h4>
+          <h3 class="h4">Adresse</h3>
           <p>Rue de la Plage 97<br>5070 Fosses-la-Ville</p>
           <p class="small">À 8 minutes de la sortie 14 de l'E42</p>
           <div class="go">
@@ -82,7 +84,7 @@
           </div>
         </div>
         <div>
-          <h4>Horaires</h4>
+          <h3 class="h4">Horaires</h3>
           <table class="hours">
             <tr data-g="a"><td>Mar · Jeu · Ven</td><td>11h–15h, 18h–23h</td></tr>
             <tr data-g="b"><td>Mer · Sam · Dim</td><td>11h–23h</td></tr>
@@ -130,7 +132,8 @@
     <div class="links">
       <a href="/carte/">La carte</a><a href="/carnet/">Le carnet du chef</a><a href="/lieu/">Les salons</a><a href="/histoire/">Notre histoire</a><a href="/logements/">Séjourner</a><a href="/articles/">Le journal</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/lebambois" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="legal"><span>© 2026 Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville, province de Namur</span><span>Photographies : Lalydosogne Photography</span></div>
+    <div class="legal"><span>© 2026 Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville, province de Namur</span><span><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · Photographies : Lalydosogne Photography</span></div>
+    <p class="credit">Site conçu et réalisé par <strong>Nicolas Dozot</strong></p>
   </div>
 </footer>
 

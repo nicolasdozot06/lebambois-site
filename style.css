@@ -162,7 +162,7 @@ footer img{height:110px;margin:0 auto 1.6rem;filter:invert(1);opacity:.92}
 footer .links{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;margin:2rem 0 3rem}
 footer .links a{text-decoration:none;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}
 footer a:hover{color:var(--or)}
-footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;opacity:.6;border-top:1px solid rgba(255,255,255,.1);padding-top:1.6rem}
+footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#a89f93;border-top:1px solid rgba(255,255,255,.1);padding-top:1.6rem}
 
 /* ---------- MENU COMPLET ---------- */
 .cat-nav{position:sticky;top:76px;z-index:40;background:rgba(247,243,236,.97);border-bottom:1px solid var(--filet)}
@@ -471,3 +471,32 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 
 /* Prix : police d'origine, chiffres alignés sur la même ligne */
 .item .p,.ligne b,.sig .prix{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+
+/* =========== Sécurité, cookies, corrections des tests =========== */
+.resa-head h2{font-size:2.1rem;font-style:italic;font-weight:400;margin:.3rem 0 0}
+.resa-consent{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.4rem;gap:1rem;color:#4a433d}
+.resa-consent .serif{font-size:1.9rem;font-style:italic;color:var(--texte)}
+.resa-choix{display:flex;flex-direction:column;gap:.8rem;margin:.6rem 0}
+.resa-choix .btn{width:100%}
+.resa-consent .petit{font-size:.85rem;color:var(--gris)}
+.resa-consent a{color:var(--or-fonce)}
+footer .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer .credit{margin-top:1.4rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#a89f93}
+footer .credit strong{color:var(--or);font-weight:400}
+.infos2 h3.h4{font-family:Jost,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--or-fonce);margin-bottom:.6rem;font-style:normal}
+.legal-page h2{font-size:1.7rem}
+.a-completer{background:#f3e3c4;padding:0 .4em;font-style:italic}
+/* débordements sur téléphone */
+.intro2 .grid>*,.carte2 .grid>*,.infos2 .grid>*,.histoire .grid>*,.explorer>*{min-width:0}
+@media (max-width:700px){
+  .pics::before{right:-6px;top:14px}
+  .infos2 .hours td{white-space:normal}
+  .infos2 .card{margin:-4rem .6rem 0;padding:2.2rem 1.4rem}
+  .cat-nav a{padding:.55rem 0}
+  footer address a,.contact-row .lien,.infos-mini a,.legal a{display:inline-block;padding:.35rem 0}
+  .croquis-btn{font-size:.72rem;padding:.45em .8em}
+  .art-card,.fil a{padding-top:.3rem;padding-bottom:.3rem}
+}
+/* fenêtre des croquis : boutons toujours visibles, même sur écran peu haut */
+.carnet-panel{padding:1.5vh 2vw 4.2rem}
+.carnet-box{height:min(780px,calc(100vh - 6.5rem))}

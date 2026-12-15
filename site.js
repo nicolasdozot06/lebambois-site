@@ -1,3 +1,6 @@
+// ---------- Sécurité : le site ne peut pas être affiché dans une fenêtre d'un autre site ----------
+(function(){if(window.top!==window.self){try{void window.top.location.href}catch(e){window.top.location=window.self.location.href}}})();
+
 // ---------- En-tête ----------
 const header=document.querySelector('header');
 const onScroll=()=>header.classList.toggle('solid',scrollY>80);
@@ -12,21 +15,34 @@ mnav?.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>mna
 // ---------- Réservation en ligne (Barestho, le système déjà utilisé par le restaurant) ----------
 const RESA_URL='https://lebamboischezgeorgette.reservation.barestho.com/?view=popup&primary-color=%23b08a50&secondary-color=%23171513&text-color=%23FFFFFF&barestho-logo=%23252332&barestho-alternate=false';
 const resa=document.createElement('div');resa.className='resa-panel';
-resa.innerHTML=`<div class="resa-box" role="dialog" aria-modal="true" aria-label="Réserver une table">
-  <div class="resa-head"><div><p class="label">Le Bambois – Chez Georgette</p><h3>Réserver une table</h3></div><button class="resa-x" aria-label="Fermer">×</button></div>
-  <div class="resa-frame"><div class="resa-load">Chargement des disponibilités…</div></div>
+resa.innerHTML=`<div class="resa-box" role="dialog" aria-modal="true" aria-labelledby="resa-titre">
+  <div class="resa-head"><div><p class="label">Le Bambois – Chez Georgette</p><h2 id="resa-titre">Réserver une table</h2></div><button class="resa-x" aria-label="Fermer">×</button></div>
+  <div class="resa-frame">
+    <div class="resa-consent">
+      <p class="serif">Réservation en ligne</p>
+      <p>La réservation est assurée par notre partenaire <strong>Barestho</strong>. Son module utilise des cookies, dont des cookies de mesure d'audience Google et de sécurité des paiements.</p>
+      <div class="resa-choix"><button class="btn btn-or" data-ok>Continuer vers la réservation</button><a class="btn btn-ligne" href="tel:+3271186982">Réserver par téléphone</a></div>
+      <p class="petit">Votre choix est mémorisé sur cet appareil. <a href="/mentions-legales/">En savoir plus</a></p>
+    </div>
+  </div>
   <p class="resa-foot">Un groupe de plus de 10 personnes ? Appelez-nous au <a href="tel:+3271186982">071 18 69 82</a></p>
 </div>`;
 document.body.appendChild(resa);
-let resaLoaded=false;
-const openResa=()=>{if(!resaLoaded){const f=document.createElement('iframe');f.src=RESA_URL;f.title='Réservation en ligne';f.onload=()=>resa.querySelector('.resa-load')?.remove();resa.querySelector('.resa-frame').appendChild(f);resaLoaded=true;}
-  resa.classList.add('open');document.body.style.overflow='hidden';};
-const closeResa=()=>{resa.classList.remove('open');document.body.style.overflow='';};
+let resaLoaded=false,lastFocus=null;
+const CLE='bambois-resa-ok';
+const accord=()=>{try{return localStorage.getItem(CLE)==='1'}catch(e){return false}};
+const loadResa=()=>{if(resaLoaded)return;resaLoaded=true;const fr=resa.querySelector('.resa-frame');fr.innerHTML='<div class="resa-load">Chargement des disponibilités…</div>';
+  const f=document.createElement('iframe');f.src=RESA_URL;f.title='Réservation en ligne Barestho';f.onload=()=>fr.querySelector('.resa-load')?.remove();fr.appendChild(f);};
+resa.querySelector('[data-ok]').addEventListener('click',()=>{try{localStorage.setItem(CLE,'1')}catch(e){}loadResa();});
+const openResa=()=>{lastFocus=document.activeElement;if(accord())loadResa();
+  resa.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
+const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');document.body.style.overflow='';lastFocus?.focus?.();};
 document.querySelectorAll('[data-resa]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openResa();}));
 resa.querySelector('.resa-x').onclick=closeResa;
 resa.addEventListener('click',e=>{if(e.target===resa)closeResa();});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeResa();});
 if(location.hash==='#reserver')openResa();
+document.querySelectorAll('[data-reset-resa]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.removeItem(CLE)}catch(e){}b.textContent='Choix réinitialisé';b.disabled=true;}));
 
 // ---------- Horaires du jour ----------
 const HORAIRES={0:[[11,23]],1:[],2:[[11,15],[18,23]],3:[[11,23]],4:[[11,15],[18,23]],5:[[11,15],[18,23]],6:[[11,23]]};
@@ -54,9 +70,10 @@ const panels=document.querySelectorAll('.panel');
 panels.forEach(p=>{const act=()=>{panels.forEach(x=>x.classList.remove('open'));p.classList.add('open');};p.addEventListener('mouseenter',act);p.addEventListener('click',act);p.addEventListener('focus',act);});
 
 // ---------- Onglets de la carte ----------
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));}));
+const tabBtns=[...document.querySelectorAll('.tabs button')];
+const selTab=b=>{tabBtns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
+  document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));};
+tabBtns.forEach((b,k)=>{b.addEventListener('click',()=>selTab(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabBtns[(k+(e.key==='ArrowRight'?1:-1)+tabBtns.length)%tabBtns.length];selTab(n);n.focus();}});});
 
 // ---------- Explorateur des salons ----------
 const IMG='/img/lg/',IMGS='/img/sm/';

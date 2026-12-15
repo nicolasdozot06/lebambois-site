@@ -16,3 +16,7 @@ get "uploads%2F4fe9fae5-098a-4cb3-baed-4c5a5f78c2d9.webp" "article-gourmandise"
 get "uploads%2F6f7f6c09-b2d8-4b0d-b28d-40c79b52ab5d.webp" "article-reprend-vie"
 curl -fsSL -H "Accept: image/webp" "${B}images%2Flogo-noir.webp&w=640&q=75" -o img/logo.webp
 ls img/lg | wc -l
+
+# Ne publier que le site : on retire les fichiers de travail du dossier mis en ligne
+rm -rf src dessins __pycache__ gen.py carnet_build.py README.md render.yaml .gitignore build.sh
+echo "Fichiers de travail retirés de la publication"

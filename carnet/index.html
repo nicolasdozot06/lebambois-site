@@ -2,6 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>(function(){if(top!==self){try{void top.location.href}catch(e){top.location=self.location.href}}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le carnet du chef · Le Bambois – Chez Georgette</title>
 <meta name="description" content="Le carnet du chef du Bambois : chaque plat de la carte dessiné au crayon et à l&#x27;aquarelle, avec ses ingrédients annotés à la main.">
@@ -12,8 +15,10 @@
 <meta property="og:image" content="https://lebambois.be/img/lg/bambois_hero.webp">
 <link rel="icon" type="image/webp" href="/img/logo.webp">
 <meta name="theme-color" content="#171513">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/caveat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#171513;--ink:#f2ead9;--soft:#b9b5a4;--line:rgba(242,234,217,.18);--acc:#c59d5f;--paper:#f4ecda}
 *{box-sizing:border-box;min-width:0}
@@ -23,6 +28,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hw{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;fill:#2d2824}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a.logo,a.logo:visited{color:var(--ink,#f3ede2)}
+@media(max-width:600px){header a.tag{display:inline-block!important;font-size:12px;padding:6px 10px}a.logo small{display:none}a.logo img{width:38px;height:38px}}
 </style>
 <style>
 html.embed .scroll{height:auto}
@@ -71,7 +78,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
 @media(max-width:600px){.tag{display:none}.txt p{font-size:15px}.txt .hint{display:none}.stage{--chrome:452px}}
 @media (prefers-reduced-motion:reduce){.scroll{height:auto}.stage{position:static;height:auto;min-height:100svh}}
 </style>
-<section class="scroll" id="scroll">
+<main id="contenu"><section class="scroll" id="scroll">
  <div class="stage">
   <header>
    <a class="logo serif" href="/" style="text-decoration:none;display:flex;align-items:center;gap:14px"><img src="/img/logo.webp" alt="" width="52" height="52" style="filter:invert(1)"><span>Le carnet du chef<small>Le Bambois – Chez Georgette · chaque plat, dessiné à la main</small></span></a><a class="tag" href="/carte/" style="text-decoration:none">← Retour à la carte</a>
@@ -118,8 +125,9 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
   <div><b>Ce qu'il y a dans l'assiette</b><span>Les annotations vous disent ce qui compose le plat avant de le commander.</span></div>
   <div><b>Une table vous attend</b><span><a href="/carte/" style="color:var(--acc)">Voir la carte complète</a> · <a href="/#reserver" style="color:var(--acc)">Réserver une table</a></span></div>
  </div>
- <p class="note">Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
-</section>
+ <p class="note"><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · Site conçu et réalisé par Nicolas Dozot.<br>Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
+</section></main>
+
 
 <script src="/js/rough.js"></script>
 <script>

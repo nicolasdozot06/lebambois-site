@@ -54,6 +54,27 @@ s = s.replace('/9000', '/(window.__DUR||6500)')
 s = s.replace('d.build(kit());', 'd.build(kit());window.__DUR=simultane(6500);')
 s = s.replace('function render(p){', SIM + 'function render(p){', 1)
 
+
+# --- polices hébergées sur le site, en-têtes de sécurité, repères d'accessibilité
+s = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\s*', '', s)
+s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2[^"]*">', '<link rel="stylesheet" href="/fonts/fonts.css">', s)
+assert 'fonts.googleapis' not in s, 'police Google restante'
+CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<script>(function(){if(top!==self){try{void top.location.href}catch(e){top.location=self.location.href}}})();</script>', 1)
+assert 'Content-Security-Policy' in s
+s = s.replace('<section class="scroll" id="scroll">', '<main id="contenu"><section class="scroll" id="scroll">', 1)
+s = re.sub(r'(<section class="after">.*?</section>)', r'\1</main>', s, count=1, flags=re.S)
+s = s.replace('<p class="note">Croquis d\'illustration', '<p class="note"><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · Site conçu et réalisé par Nicolas Dozot.<br>Croquis d\'illustration', 1)
+s = s.replace('</style>', 'a.logo,a.logo:visited{color:var(--ink,#f3ede2)}\n@media(max-width:600px){header a.tag{display:inline-block!important;font-size:12px;padding:6px 10px}a.logo small{display:none}a.logo img{width:38px;height:38px}}\n</style>', 1)
+
+
+# --- vitesse : rough.js chargé juste avant le script principal (plus en tête de page) + préchargement des polices
+s = s.replace('<script src="/js/rough.js"></script>', '', 1)
+_m = s.index('</main>')
+_k = s.index('<script', _m)
+s = s[:_k] + '<script src="/js/rough.js"></script>\n' + s[_k:]
+s = s.replace('<link rel="stylesheet" href="/fonts/fonts.css">', '<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/caveat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/fonts/fonts.css">', 1)
+
 # --- mode intégré
 embed = '''<style>
 html.embed .scroll{height:auto}
