@@ -376,7 +376,7 @@ for a in ARTICLES:
 ml = ('<section class="page-head"><div class="wrap-s"><p class="label">Informations légales</p><h1>Mentions légales &amp; confidentialité</h1></div></section>\n'
  + fil([("Accueil", "/"), ("Mentions légales", None)]) + """<section class="article-body legal-page"><div class="wrap-s">
 <h2>Éditeur du site</h2>
-<p>Le restaurant <strong>Le Bambois – Chez Georgette</strong> est exploité par la société <strong>Lotren Bambois SRL</strong>.</p>
+<p>Le restaurant <strong>Le Bambois – Chez Georgette</strong> est exploité par la société <strong>Lotren Bambois SRL</strong>, représentée par Emmanuel Nonet, gérant.</p>
 <p>Siège social : Rue Pré Mathy 39, boîte 2, 5170 Profondeville (Belgique)<br>Restaurant : Rue de la Plage 97, 5070 Fosses-la-Ville (Belgique)<br>Numéro d'entreprise (BCE) : 1037.175.666 · TVA : BE 1037.175.666<br>Téléphone : <a href="tel:+3271186982">071 18 69 82</a> · E-mail : <a href="mailto:info@lebambois.be">info@lebambois.be</a></p>
 <h2>Conception et réalisation</h2>
 <p>Site conçu et réalisé par Nicolas Dozot.</p>
