@@ -2324,10 +2324,21 @@ function listCat(c){menu.innerHTML=DISHES.filter(d=>d.cat===c).map(d=>`<button d
 function show(id){
  const d=DISHES.find(x=>x.id===id)||DISHES[0];if(d===D)return;D=d;
  for(const g of[pen,notes,defs,wa,wb,un,wdefs])g.replaceChildren();lines.length=washes.length=texts.length=0;cid=0;wn=0;gid=0;
- d.build(kit());
+ d.build(kit());window.__DUR=simultane(6500);
  $('cat').textContent=d.cat;$('name').textContent=d.name;$('desc').textContent=d.desc;$('price').textContent=d.price;
  $('sk').setAttribute('aria-label','Croquis annoté à la main : '+d.name);listCat(d.cat);
  cur=-1;play=null;held=null;t0=performance.now();if(!reduce)scrollTo(0,0)}
+
+function simultane(target){
+  const all=[...lines,...washes,...texts];if(!all.length)return target;
+  const B=[0,.16,.555,.6,.78,1.0001],K=[1,.12,.25,.15,.35];
+  const ph=B.slice(0,-1).map(()=>({els:[],len:0}));
+  all.forEach(x=>{let j=B.findIndex((b,k)=>x.a>=b&&x.a<B[k+1]);if(j<0)j=4;const o=(x.a-B[j])*K[j],L=x.b-x.a;x._o=o;x._L=L;ph[j].els.push(x);ph[j].len=Math.max(ph[j].len,o+L)});
+  let t=0;ph.forEach(P=>{P.start=t;t+=P.len});
+  if(D&&D.caps)D.caps=D.caps.map(([c,l])=>{if(c>=1)return[c,l];let j=B.findIndex((b,k)=>c>=b&&c<B[k+1]);if(j<0)j=4;return[(ph[j].start+Math.min((c-B[j])*K[j],ph[j].len))/t,l]});
+  ph.forEach(P=>P.els.forEach(x=>{x.a=(P.start+x._o)/t;x.b=(P.start+x._o+x._L)/t}));
+  return Math.max(Math.round(t*9000),target);
+}
 function render(p){
  for(const x of lines){const q=clamp((p-x.a)/(x.b-x.a));x.e.style.strokeDashoffset=(x.len+2)*(1-q);x.e.style.visibility=q>0?'visible':'hidden'}
  for(const w of washes){const v=(w.o*clamp((p-w.a)/(w.b-w.a))).toFixed(3);if(v!==w.v){w.v=v;w.e.setAttribute('opacity',v)}}
@@ -2338,7 +2349,7 @@ function target(now){
  if(reduce)return 1;
  if(window.__hold!=null)return window.__hold;
  const s=sprog();
- if(play!==null){const q=(now-play)/9000;if(q>=1){play=null;held=s}else return q}
+ if(play!==null){const q=(now-play)/(window.__DUR||6500);if(q>=1){play=null;held=s}else return q}
  if(held!==null){if(Math.abs(s-held)>.015)held=null;else return 1}
  return (.16+.84*s)*Math.min(1,(now-t0)/1600)}
 function loop(now){if(D){const t=target(now),n=cur<0?t:(play!==null?t:cur+(t-cur)*.2);if(Math.abs(n-cur)>.0004){cur=n;render(cur)}}requestAnimationFrame(loop)}

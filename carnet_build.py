@@ -35,6 +35,25 @@ s = re.sub(r'<section class="after">.*?</section>', '''<section class="after">
  <p class="note">Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
 </section>''', s, flags=re.S)
 
+
+# --- rythme « simultané lent » (validé sur la maquette) : tous les éléments d'une étape se dessinent ensemble, durée 6,5 s
+SIM = r"""
+function simultane(target){
+  const all=[...lines,...washes,...texts];if(!all.length)return target;
+  const B=[0,.16,.555,.6,.78,1.0001],K=[1,.12,.25,.15,.35];
+  const ph=B.slice(0,-1).map(()=>({els:[],len:0}));
+  all.forEach(x=>{let j=B.findIndex((b,k)=>x.a>=b&&x.a<B[k+1]);if(j<0)j=4;const o=(x.a-B[j])*K[j],L=x.b-x.a;x._o=o;x._L=L;ph[j].els.push(x);ph[j].len=Math.max(ph[j].len,o+L)});
+  let t=0;ph.forEach(P=>{P.start=t;t+=P.len});
+  if(D&&D.caps)D.caps=D.caps.map(([c,l])=>{if(c>=1)return[c,l];let j=B.findIndex((b,k)=>c>=b&&c<B[k+1]);if(j<0)j=4;return[(ph[j].start+Math.min((c-B[j])*K[j],ph[j].len))/t,l]});
+  ph.forEach(P=>P.els.forEach(x=>{x.a=(P.start+x._o)/t;x.b=(P.start+x._o+x._L)/t}));
+  return Math.max(Math.round(t*9000),target);
+}
+"""
+assert '/9000' in s and 'd.build(kit());' in s and 'function render(p){' in s
+s = s.replace('/9000', '/(window.__DUR||6500)')
+s = s.replace('d.build(kit());', 'd.build(kit());window.__DUR=simultane(6500);')
+s = s.replace('function render(p){', SIM + 'function render(p){', 1)
+
 # --- mode intégré
 embed = '''<style>
 html.embed .scroll{height:auto}
