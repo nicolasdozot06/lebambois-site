@@ -469,7 +469,5 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 .item[data-carnet]{cursor:pointer}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
 
-/* Prix : chiffres droits et réguliers, plus sobres */
-.item .p,.ligne b{font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:1rem;letter-spacing:.06em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
-.item .p{color:var(--or-fonce)}
-.ligne b{color:var(--or)}
+/* Prix : police d'origine, chiffres alignés sur la même ligne */
+.item .p,.ligne b,.sig .prix{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
