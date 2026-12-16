@@ -90,6 +90,12 @@ html.mini .stage{--chrome:40px!important}
 var last='';setInterval(function(){var n=document.getElementById('name'),b=document.getElementById('play');if(n&&b&&n.textContent&&n.textContent+location.hash!==last){last=n.textContent+location.hash;setTimeout(function(){b.click()},300)}},250);}})();</script>
 '''
 s = s.replace('</head>', embed + '</head>', 1) if '</head>' in s else s.replace('<body>', embed + '<body>', 1)
+
+# --- écrans d'ordinateur : affichage à 85 % hors mode intégré (hauteurs vh compensées)
+def _zvh(m):
+    return re.sub(r'(?<![\w.])(\d+(?:\.\d+)?)(s?vh)\b', r'calc(\1\2/var(--z))', m.group(0))
+s = re.sub(r'<style>.*?</style>', _zvh, s, flags=re.S)
+s = s.replace('</head>', '<style>:root{--z:1}@media (min-width:1024px){:root:not(.embed){zoom:.85;--z:.85}}</style>\n</head>', 1)
 os.makedirs("carnet", exist_ok=True)
 open("carnet/index.html", "w").write(s)
 print("carnet ok", len(s))
