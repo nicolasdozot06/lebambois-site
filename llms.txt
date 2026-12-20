@@ -10,16 +10,22 @@
 - Terrasse au bord du lac de Bambois
 - Réservation : en ligne sur le site (bouton « Réserver une table ») ou par téléphone
 - Gamme de prix : entrées 15–30 €, plats 20–41 €, desserts 10–15 €, plats enfants 12 €
+- Société exploitante : Lotren Bambois SRL (BCE 1037.175.666)
 
 ## Pages
-- [Accueil](https://lebambois.be/): présentation, salons, histoire, accès, questions fréquentes
-- [La carte](https://lebambois.be/carte/): carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, enfants, desserts)
+- [Accueil](https://lebambois.onrender.com/): présentation, salons, histoire, accès, questions fréquentes
+- [La carte](https://lebambois.onrender.com/carte/): carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, desserts, enfants)
+- [Les salons](https://lebambois.onrender.com/lieu/): privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)
+- [Notre histoire](https://lebambois.onrender.com/histoire/): de Georgette (1967) à Laurence (2007) puis Manu (2026)
+- [Séjourner](https://lebambois.onrender.com/logements/): logements au Domaine du Pré Mathy à Lesve, questions fréquentes
+- [Contact](https://lebambois.onrender.com/contact/): adresse, horaires, itinéraire, questions fréquentes
+- [Le journal](https://lebambois.onrender.com/articles/): nouvelles de la maison
+- [Le carnet du chef](https://lebambois.onrender.com/carnet/): les 55 plats de la carte en croquis animés
 
-- [Les salons](https://lebambois.be/lieu/): privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)
-- [Notre histoire](https://lebambois.be/histoire/): de Georgette (1967) à Laurence (2007) puis Manu (2026)
-- [Séjourner](https://lebambois.be/logements/): logements au Domaine du Pré Mathy à Lesve
-- [Contact](https://lebambois.be/contact/): adresse, horaires, itinéraire, questions fréquentes
-- [Le journal](https://lebambois.be/articles/): nouvelles de la maison
+## Articles du journal
+- [La gourmandise est un très joli défaut](https://lebambois.onrender.com/articles/la-gourmandise-est-tres-joli-defaut/): Une nouvelle carte pleine de saveurs au Bambois, à Fosses-la-Ville : l'équipe vous retrouve avec les nouvelles créations de ses chefs.
+- [Le Bambois, Chez Georgette, reprend vie](https://lebambois.onrender.com/articles/le-bambois-chez-georgette-reprend-vie/): Brocante, ouverture de la terrasse au bord du lac et grande réouverture du restaurant Le Bambois à Fosses-la-Ville au printemps 2026.
+- [Une nouvelle page s'écrit au Bambois](https://lebambois.onrender.com/articles/une-nouvelle-page-s-ecrit-au-bambois/): Depuis 1967, Le Bambois raconte une histoire de famille, de terroir et de passion. Aujourd'hui, une nouvelle génération reprend le flambeau.
 
 ## Histoire
 Ouvert en 1967 par Georgette, repris en 2007 par sa petite-fille Laurence, le Bambois a rouvert le 22 mai 2026 avec Manu et une nouvelle équipe, dans le même esprit familial.
@@ -29,3 +35,8 @@ Le Domaine du Pré Mathy (Rue Pré Mathy 39, 5170 Lesve), maison sœur du Bamboi
 
 ## Réseaux
 - Facebook : https://www.facebook.com/lebambois
+
+## Optional
+- [Tout le contenu du site en un seul fichier texte](https://lebambois.onrender.com/llms-full.txt): carte complète avec prix, questions fréquentes, histoire, articles
+- [Mentions légales](https://lebambois.onrender.com/mentions-legales/): société exploitante, données personnelles, cookies
+- Chaque page existe aussi en version texte : ajouter « index.html.md » à son adresse (exemple : https://lebambois.onrender.com/carte/index.html.md)

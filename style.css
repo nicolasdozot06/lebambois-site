@@ -504,3 +504,6 @@ footer .credit strong{color:var(--or);font-weight:400}
 /* écrans d’ordinateur : affichage à 85 % (les hauteurs en vh sont compensées) */
 :root{--z:1}
 @media (min-width:1024px){:root{zoom:.85;--z:.85}}
+
+/* introduction du journal */
+.page-intro{max-width:46ch;margin:1.2rem auto 0;color:var(--gris);font-size:1.02rem}

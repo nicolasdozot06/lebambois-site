@@ -1,15 +1,32 @@
 #!/usr/bin/env python3
 """Construit /carnet/index.html (le carnet du chef) à partir de src/carnet-src.html,
 aux couleurs du site, avec un mode intégré (?embed et ?embed=mini) pour la carte et l'accueil."""
-import re, os, html
-from gen import SITE, NOINDEX  # réutilise les réglages du site
+import re, os, html, json
+from gen import SITE, NOINDEX, MAJ, PLATS, RESTO_ID, WEBSITE_ID, DIMS  # réutilise les réglages du site
 s = open("src/carnet-src.html").read()
 
 # --- en-tête HTML
 robots = '<meta name="robots" content="noindex, follow">' if NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">'
 desc = "Le carnet du chef du Bambois : chaque plat de la carte dessiné au crayon et à l'aquarelle, avec ses ingrédients annotés à la main."
+URL = SITE + "/carnet/"
+TITRE = "Le carnet du chef · Le Bambois – Chez Georgette"
+IW, IH = DIMS["bambois_hero"]
+ALT = "Le restaurant Le Bambois – Chez Georgette, au bord du lac de Bambois"
+NB = sum(len(i) for _, i in PLATS)
+LD = [
+ {"@context": "https://schema.org", "@type": "CollectionPage", "@id": URL + "#webpage", "url": URL, "name": TITRE, "description": desc, "inLanguage": "fr-BE",
+  "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": RESTO_ID}, "dateModified": MAJ,
+  "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/img/lg/bambois_hero.webp", "width": IW, "height": IH},
+  "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".after h2", ".pts span"]},
+  "mainEntity": {"@type": "ItemList", "name": "Les croquis des plats de la carte", "numberOfItems": NB, "itemListElement": [
+     {"@type": "ListItem", "position": k + 1, "name": n, "url": f"{URL}#{i}"} for k, (i, n, d, p) in enumerate(x for _, its in PLATS for x in its)]}},
+ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+     {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "La carte", "item": SITE + "/carte/"},
+     {"@type": "ListItem", "position": 3, "name": "Le carnet du chef", "item": URL}]}]
+LDS = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in LD)
+E = html.escape
 s = re.sub(r'<title>.*?</title>', '<title>Le carnet du chef · Le Bambois – Chez Georgette</title>', s)
-s = re.sub(r'<meta name="claude:search"[^>]*>', f'<meta name="description" content="{html.escape(desc)}">\n{robots}\n<link rel="canonical" href="{SITE}/carnet/">\n<meta property="og:title" content="Le carnet du chef · Le Bambois">\n<meta property="og:description" content="{html.escape(desc)}">\n<meta property="og:image" content="{SITE}/img/lg/bambois_hero.webp">\n<link rel="icon" type="image/webp" href="/img/logo.webp">\n<meta name="theme-color" content="#171513">', s)
+s = re.sub(r'<meta name="claude:search"[^>]*>', f'<meta name="description" content="{html.escape(desc)}">\n{robots}\n<link rel="canonical" href="{URL}">\n<link rel="alternate" hreflang="fr-BE" href="{URL}">\n<link rel="alternate" hreflang="x-default" href="{URL}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_BE">\n<meta property="og:site_name" content="Le Bambois – Chez Georgette">\n<meta property="og:title" content="{E(TITRE)}">\n<meta property="og:description" content="{E(desc)}">\n<meta property="og:url" content="{URL}">\n<meta property="og:image" content="{SITE}/img/lg/bambois_hero.webp">\n<meta property="og:image:width" content="{IW}">\n<meta property="og:image:height" content="{IH}">\n<meta property="og:image:alt" content="{E(ALT)}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{E(TITRE)}">\n<meta name="twitter:description" content="{E(desc)}">\n<meta name="twitter:image" content="{SITE}/img/lg/bambois_hero.webp">\n<meta name="twitter:image:alt" content="{E(ALT)}">\n<meta name="geo.region" content="BE-WNA">\n<meta name="geo.placename" content="Fosses-la-Ville">\n<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n{LDS}<link rel="icon" type="image/webp" href="/img/logo.webp">\n<meta name="theme-color" content="#171513">', s)
 s = s.replace('family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600',
               'family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500')
 s = s.replace('"Instrument Sans"', 'Jost').replace('Fraunces,', '"Cormorant Garamond",')
@@ -21,7 +38,7 @@ s = s.replace('https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js', '/j
 # --- bandeau : logo du site + retour à la carte
 s = re.sub(r'<div class="logo serif">Le Bambois<small>.*?</small></div>\s*<div class="tag">Démo · le carnet du chef</div>',
   '<a class="logo serif" href="/" style="text-decoration:none;display:flex;align-items:center;gap:14px"><img src="/img/logo.webp" alt="" width="52" height="52" style="filter:invert(1)">'
-  '<span>Le carnet du chef<small>Le Bambois – Chez Georgette · chaque plat, dessiné à la main</small></span></a>'
+  '<h1 class="pg">Le carnet du chef <small>Le Bambois – Chez Georgette · chaque plat, dessiné à la main</small></h1></a>'
   '<a class="tag" href="/carte/" style="text-decoration:none">← Retour à la carte</a>', s, flags=re.S)
 
 # --- texte sous le carnet (version publique, sans « démo »)
@@ -32,8 +49,28 @@ s = re.sub(r'<section class="after">.*?</section>', '''<section class="after">
   <div><b>Ce qu'il y a dans l'assiette</b><span>Les annotations vous disent ce qui compose le plat avant de le commander.</span></div>
   <div><b>Une table vous attend</b><span><a href="/carte/" style="color:var(--acc)">Voir la carte complète</a> · <a href="/#reserver" style="color:var(--acc)">Réserver une table</a></span></div>
  </div>
+ __LISTE__
  <p class="note">Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
 </section>''', s, flags=re.S)
+LISTE = f'<h2 class="tous">Les {NB} croquis du carnet</h2>\n <p class="tous-intro">Tous les plats de <a href="/carte/">la carte du Bambois</a>, restaurant au bord du lac de Bambois à Fosses-la-Ville. Choisissez un plat pour voir son croquis se dessiner.</p>\n <div class="tous-grid">' + "".join(
+    f'<div><h3>{E(sec)}</h3><ul>' + "".join(f'<li><a href="#{i}">{E(n)}</a><span>{p.replace(".", ",")} €</span></li>' for i, n, d, p in its) + '</ul></div>' for sec, its in PLATS) + '</div>\n <p class="tous-liens"><a href="/">Accueil</a> · <a href="/carte/">La carte</a> · <a href="/lieu/">Les salons</a> · <a href="/histoire/">Notre histoire</a> · <a href="/contact/">Contact &amp; accès</a></p>'
+s = s.replace('__LISTE__', LISTE, 1)
+s = s.replace('<html lang="fr">', '<html lang="fr-BE">', 1)
+# un seul h1 (le titre de la page) : le nom du plat devient un h2 de même apparence
+assert '<h1 id="name"></h1>' in s
+s = s.replace('<h1 id="name"></h1>', '<h2 id="name" class="nom"></h2>', 1)
+# place réservée aux menus et au texte avant leur remplissage (évite que la page « saute » au chargement)
+s = s.replace('</style>', '#cats{min-height:50px}#menu{min-height:56px}\n@media(max-width:1039px){html:not(.embed) .txt{min-height:254px}}\n</style>', 1)
+s = s.replace('</style>', 'h1.pg{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0}\n.txt h2.nom{font-size:clamp(26px,3.6vw,42px);margin:4px 0 8px}\n</style>', 1)
+s = s.replace('</style>', '''.after h2.tous{margin-top:56px}
+.tous-intro{color:var(--soft);max-width:70ch;margin-top:10px}.tous-intro a,.tous-liens a{color:var(--acc)}
+.tous-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 40px;margin-top:26px;max-width:1300px}
+.tous-grid h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--acc)}
+.tous-grid ul{list-style:none;margin:0;padding:0}.tous-grid li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tous-grid li a{color:inherit;text-decoration:none}.tous-grid li a:hover,.tous-grid li a:focus-visible{color:var(--acc);text-decoration:underline}
+.tous-grid li span{color:var(--soft);white-space:nowrap;font-variant-numeric:lining-nums}
+.tous-liens{margin-top:30px;font-size:14px;color:var(--soft)}
+</style>''', 1)
 
 
 # --- rythme « simultané lent » (validé sur la maquette) : tous les éléments d'une étape se dessinent ensemble, durée 6,5 s
@@ -89,6 +126,8 @@ html.mini .stage{--chrome:40px!important}
 <script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');
 var last='';setInterval(function(){var n=document.getElementById('name'),b=document.getElementById('play');if(n&&b&&n.textContent&&n.textContent+location.hash!==last){last=n.textContent+location.hash;setTimeout(function(){b.click()},300)}},250);}})();</script>
 '''
+s = s.replace("addEventListener('hashchange',()=>show(location.hash.slice(1)));", "addEventListener('hashchange',()=>show(location.hash.slice(1)));document.addEventListener('click',e=>{const a=e.target.closest('.tous-grid a');if(a)scrollTo({top:0,behavior:reduce?'auto':'smooth'})});", 1)
+assert ".tous-grid a" in s
 s = s.replace('</head>', embed + '</head>', 1) if '</head>' in s else s.replace('<body>', embed + '<body>', 1)
 
 # --- écrans d'ordinateur : affichage à 85 % hors mode intégré (hauteurs vh compensées)
