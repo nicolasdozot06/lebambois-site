@@ -8,11 +8,7 @@ mise à jour: 2026-12-20
 
 Depuis 1967
 
-# Le Bambois
-
-Chez Georgette
-
-Cuisine de terroir et art de recevoir,
+# Le Bambois Chez Georgette Cuisine de terroir et art de recevoir,
 
 au bord du lac de Bambois
 

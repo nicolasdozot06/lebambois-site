@@ -57,7 +57,11 @@ header.solid .logo img{filter:none;height:56px}
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(15,12,10,.35) 0%,rgba(15,12,10,.62) 100%)}
 .hero .inner{position:relative;z-index:2;padding:0 5vw}
-.hero h1{font-size:clamp(4.2rem,12vw,10rem);font-style:italic;font-weight:400;line-height:.95;letter-spacing:-.01em}
+/* le h1 englobe le nom, « Chez Georgette » et la phrase d’accroche (même rendu qu’avant) */
+.hero h1{font:inherit;letter-spacing:normal;margin:0}
+.hero h1>span{display:block}
+.hero h1>.orn{display:flex}
+.hero .nom{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(4.2rem,12vw,10rem);font-style:italic;font-weight:400;line-height:.95;letter-spacing:-.01em}
 .hero .sub{font-size:clamp(.9rem,1.6vw,1.15rem);letter-spacing:.5em;text-transform:uppercase;font-weight:300;margin-top:.6rem;padding-left:.5em}
 .hero .tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;opacity:.9;margin:0 auto 2.4rem;max-width:34ch}
 .hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
