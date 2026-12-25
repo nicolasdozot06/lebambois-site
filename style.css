@@ -155,8 +155,11 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 .item .p{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--or-fonce);white-space:nowrap}
 .menu-note{text-align:center;color:var(--gris);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
 
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+/* apparition douce au défilement ; si le script ne se charge pas, le contenu s’affiche quand même au bout de 3 s */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease;animation:secours .6s ease 3s forwards}
+.js .reveal{animation:none}
 .reveal.in{opacity:1;transform:none}
+@keyframes secours{to{opacity:1;transform:none}}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1000px){
@@ -393,12 +396,12 @@ header .logo img{object-fit:contain}
 .croquis-btn.demo{cursor:default;margin:0 .2rem}
 .carnet-intro{text-align:center;color:var(--gris);margin-bottom:3.5rem}
 .carnet-intro a{color:var(--or-fonce)}
-.carnet-panel{position:fixed;inset:0;z-index:210;background:rgba(14,12,10,.88);display:none;align-items:center;justify-content:center;padding:calc(2.5vh/var(--z)) 2vw}
+.carnet-panel{position:fixed;inset:0;z-index:210;background:rgba(14,12,10,.88);display:none;align-items:center;justify-content:center;padding:.8rem 2vw 4.2rem}
 .carnet-panel.open{display:flex;animation:fade .35s ease}
-.carnet-box{position:relative;width:min(1200px,100%);height:min(780px,calc(95vh/var(--z)));background:var(--nuit);border:1px solid rgba(197,157,95,.3)}
+.carnet-box{position:relative;width:min(1200px,100%);height:100%;max-height:780px;background:var(--nuit);border:1px solid rgba(197,157,95,.3)}
 .carnet-box iframe{width:100%;height:100%;border:0;display:block}
 .carnet-x{position:absolute;top:-.2rem;right:.2rem;z-index:2;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1;padding:.4rem .6rem}
-.carnet-nav{position:absolute;left:0;right:0;bottom:-3rem;display:flex;justify-content:space-between;color:#d8cfc3;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+.carnet-nav{position:absolute;left:0;right:0;bottom:-3.3rem;align-items:center;display:flex;justify-content:space-between;color:#d8cfc3;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
 .carnet-nav button,.carnet-nav a{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:none}
 .carnet-nav button:hover,.carnet-nav a:hover{color:var(--or)}
 .carte2 .photo.sketch{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
@@ -413,7 +416,10 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 .art-fig img{width:100%;height:auto;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
 .art-card{border-top:1px solid var(--or);padding-top:1.6rem}
 .art-card .serif{font-size:1.9rem}
-@media (max-width:700px){.carnet-box{height:calc(88vh/var(--z))}.carnet-nav{bottom:-2.6rem}.page-head{padding:8rem 0 2.6rem}}
+.carnet-nav button,.carnet-nav a{padding:.6rem .2rem;white-space:nowrap}
+/* téléphone et tablette : la croix passe au-dessus de la fenêtre pour ne pas mordre sur le dessin ; libellés courts */
+@media (max-width:1039px){.carnet-panel{padding-top:3.4rem}.carnet-x{top:-3.1rem;right:-.3rem}}
+@media (max-width:700px){.carnet-nav{bottom:-3rem}.carnet-nav span{display:none}.page-head{padding:8rem 0 2.6rem}}
 .item[data-carnet]{cursor:pointer}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
 
@@ -442,13 +448,10 @@ footer .credit strong{color:var(--or);font-weight:400}
   .croquis-btn{font-size:.72rem;padding:.45em .8em}
   .art-card,.fil a{padding-top:.3rem;padding-bottom:.3rem}
 }
-/* fenêtre des croquis : boutons toujours visibles, même sur écran peu haut */
-.carnet-panel{padding:calc(1.5vh/var(--z)) 2vw 4.2rem}
-.carnet-box{height:min(780px,calc(calc(100vh/var(--z)) - 6.5rem))}
 
-/* écrans d’ordinateur : affichage à 85 % (les hauteurs en vh sont compensées) */
+/* écrans d’ordinateur : affichage à 85 % (les hauteurs en vh sont compensées) ; désactivé par js/z.js là où le navigateur le gère mal */
 :root{--z:1}
-@media (min-width:1024px){:root{zoom:.85;--z:.85}}
+@media (min-width:1024px){:root{zoom:.85;--z:.85}:root.sans-zoom{zoom:1;--z:1}}
 
 /* introduction du journal */
 .page-intro{max-width:46ch;margin:1.2rem auto 0;color:var(--gris);font-size:1.02rem}

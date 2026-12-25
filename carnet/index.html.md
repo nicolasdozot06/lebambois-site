@@ -1,7 +1,7 @@
 ---
 titre: Le carnet du chef · Le Bambois – Chez Georgette
 adresse: https://lebambois.onrender.com/carnet/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Chaque plat de la carte du Bambois dessiné au crayon et à l'aquarelle, avec ses ingrédients annotés à la main.

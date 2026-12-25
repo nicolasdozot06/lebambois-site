@@ -1,7 +1,7 @@
 ---
 titre: La carte · Le Bambois, restaurant à Fosses-la-Ville
 adresse: https://lebambois.onrender.com/carte/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > La carte du Bambois à Fosses-la-Ville, avec les prix : croquettes de crevettes, vol-au-vent, ris de veau, poissons, plats végétariens et desserts maison.
@@ -10,7 +10,7 @@ Le Bambois – Chez Georgette
 
 # La carte
 
-Chaque plat a son croquis : touchez Croquis pour le voir se dessiner, ou [ouvrez le carnet du chef](https://lebambois.onrender.com/carnet/).
+Chaque plat a son croquis : touchez : Croquis pour le voir se dessiner, ou [ouvrez le carnet du chef](https://lebambois.onrender.com/carnet/).
 
 ## À partager
 

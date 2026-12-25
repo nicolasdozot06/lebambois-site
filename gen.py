@@ -7,7 +7,7 @@ import json, os, re, html
 EN_LIGNE = False
 SITE = "https://lebambois.be" if EN_LIGNE else "https://lebambois.onrender.com"
 NOINDEX = not EN_LIGNE
-MAJ = "2026-12-20"   # date de dernière mise à jour du contenu (sitemap, données structurées)
+MAJ = "2026-12-25"   # date de dernière mise à jour du contenu (sitemap, données structurées)
 WEBSITE_ID = SITE + "/#website"
 # dimensions réelles des images de partage (og:image)
 DIMS = {"bambois_hero": (1920, 1279), "salle_principale": (1600, 1067), "salle_principale2": (1600, 1067), "salle_principale3": (1600, 1067),
@@ -150,6 +150,8 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
 <link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
+<script src="/js/z.js"></script>
+<noscript><style>.reveal{{opacity:1!important;transform:none!important;animation:none!important}}</style></noscript>
 <meta name="theme-color" content="#171513">
 <link rel="icon" type="image/webp" href="/img/logo.webp">
 <link rel="apple-touch-icon" href="/img/logo.webp">
@@ -457,7 +459,7 @@ assert next(_ids, None) is None
 # --- versions texte pour les moteurs de réponse IA : llms.txt, llms-full.txt et une version .md de chaque page
 from html.parser import HTMLParser
 class _MD(HTMLParser):
-    BLOCS = {"p", "li", "h1", "h2", "h3", "h4", "summary", "figcaption", "blockquote", "address", "dt", "dd", "div", "section", "article", "details", "ol", "ul", "figure", "header", "footer", "tr", "br"}
+    BLOCS = {"p", "li", "h1", "h2", "h3", "h4", "summary", "figcaption", "blockquote", "address", "dt", "dd", "div", "section", "article", "details", "ol", "ul", "figure", "header", "footer", "tr"}
     SKIP = {"script", "style", "svg", "button", "iframe", "nav", "template"}
     def __init__(self):
         super().__init__(); self.out = []; self.buf = []; self.skip = 0; self.pre = ""; self.href = []
@@ -476,8 +478,12 @@ class _MD(HTMLParser):
         elif tag == "div" and ({"item", "ligne"} & set((a.get("class") or "").split())):
             self.pre = "- "; self.ligne = "ligne" in a.get("class", "")
         elif tag == "b" and getattr(self, "ligne", False): self.buf.append(" : ")
+        elif tag == "br": self.buf.append(" ")
+        elif tag in ("span", "td") and (a.get("class") or "") != "p" and "".join(self.buf).strip() and not "".join(self.buf).rstrip().endswith(("(", "[", ":", "·", "–")):
+            self.buf.append(" – " if self.pre.startswith("#") else " : ")
         elif tag == "small": self.buf.append(" (")
-        elif tag == "span" and (a.get("class") or "") == "p": self.buf.append(" : ")
+        elif tag == "span" and (a.get("class") or "") == "p":
+            if not "".join(self.buf).rstrip().endswith(":"): self.buf.append(" : ")
         elif tag == "a":
             h = a.get("href", ""); self.href.append(SITE + h if h.startswith("/") else h); self.buf.append("[")
     def handle_endtag(self, tag):

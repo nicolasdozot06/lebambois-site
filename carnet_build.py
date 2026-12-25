@@ -152,6 +152,11 @@ _swap(".stage{position:sticky;top:0;", ".stage{position:static;")
 s = s.replace('</style>', '.btn:disabled{opacity:.6;cursor:default}\n.btn:disabled:hover{border-color:var(--line)}\n#play{min-width:13.5em}\n</style>', 1)
 assert "sprog" not in s and "held" not in s.split("<script>")[-1], "restes de l'ancien pilotage par défilement"
 
+# Safari : une zone de découpe vide n'y masque rien, donc toutes les annotations s'affichaient d'un coup dès le début.
+# Chaque annotation reste donc cachée tant que son écriture n'a pas commencé ; elle s'écrit ensuite comme ailleurs.
+_swap("texts.push({r,w,a:t0+(t1-t0)*.3+u*i,b:t0+(t1-t0)*.3+u*(i+1)})", "texts.push({r,w,e:t,a:t0+(t1-t0)*.3+u*i,b:t0+(t1-t0)*.3+u*(i+1)})")
+_swap("for(const t of texts)t.r.setAttribute('width',(t.w*clamp((p-t.a)/(t.b-t.a))).toFixed(1));", "for(const t of texts){const q=clamp((p-t.a)/(t.b-t.a));t.r.setAttribute('width',(q>0?Math.max(1,t.w*q):0).toFixed(1));t.e.style.visibility=q>0?'visible':'hidden'}")
+
 _r = "const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;"
 assert _r in s
 s = s.replace(_r, "const reduce=false;", 1)
@@ -161,11 +166,36 @@ s = s.replace("addEventListener('hashchange',()=>show(location.hash.slice(1)));"
 assert ".tous-grid a" in s
 s = s.replace('</head>', embed + '</head>', 1) if '</head>' in s else s.replace('<body>', embed + '<body>', 1)
 
+# --- taille du dessin selon la place réellement disponible
+TAILLES = '''<style>
+/* page complète en une colonne (téléphone, tablette) : le dessin prend la largeur, sans dépasser un écran de haut */
+@media(max-width:1039px){
+html:not(.embed) .stage{height:auto}
+html:not(.embed) .main{align-content:start;padding-top:8px}
+html:not(.embed) .paper{width:min(100%,calc((100svh - 28px)*1.4634))}
+}
+/* fenêtre intégrée (carte) : ni en-tête ni menus, donc toute la place pour le dessin et son texte */
+html.embed:not(.mini) body{overflow:hidden auto;overscroll-behavior:contain}
+html.embed .stage{--chrome:300px}
+html.embed .main{gap:14px}
+@media(min-width:1040px){html.embed .stage{--chrome:44px}}
+@media(max-height:560px){html.embed:not(.mini) #desc{display:none}html.embed:not(.mini) .stage{--chrome:226px}}
+/* fenêtre large mais basse (téléphone tenu en paysage) : dessin à gauche, texte à droite */
+@media(max-height:430px) and (min-width:520px) and (max-width:1039px){
+html.embed:not(.mini) .stage{--chrome:26px}
+html.embed:not(.mini) .main{grid-template-columns:auto minmax(170px,1fr);gap:22px}
+html.embed:not(.mini) .paper{width:min(60vw,calc((100svh - var(--chrome))*1.4634))}
+html.embed:not(.mini) .txt h2.nom{font-size:22px}
+}
+</style>
+'''
+s = s.replace('</head>', TAILLES + '</head>', 1)
+
 # --- écrans d'ordinateur : affichage à 85 % hors mode intégré (hauteurs vh compensées)
 def _zvh(m):
     return re.sub(r'(?<![\w.])(\d+(?:\.\d+)?)(s?vh)\b', r'calc(\1\2/var(--z))', m.group(0))
 s = re.sub(r'<style>.*?</style>', _zvh, s, flags=re.S)
-s = s.replace('</head>', '<style>:root{--z:1}@media (min-width:1024px){:root:not(.embed){zoom:.85;--z:.85}}</style>\n</head>', 1)
+s = s.replace('</head>', '<style>:root{--z:1}@media (min-width:1024px){:root:not(.embed){zoom:.85;--z:.85}:root.sans-zoom{zoom:1;--z:1}}</style>\n<script src="/js/z.js"></script>\n</head>', 1)
 os.makedirs("carnet", exist_ok=True)
 open("carnet/index.html", "w").write(s)
 print("carnet ok", len(s))

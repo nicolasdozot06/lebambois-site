@@ -1,7 +1,7 @@
 ---
 titre: Notre histoire depuis 1967 · Le Bambois – Chez Georgette
 adresse: https://lebambois.onrender.com/histoire/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Ouvert en 1967 par Georgette au bord du lac de Bambois, repris par sa petite-fille Laurence en 2007, le Bambois écrit un nouveau chapitre avec Manu.

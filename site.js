@@ -6,7 +6,8 @@ const TEL=matchMedia('(max-width:700px)');
 
 // ---------- Fenêtres ouvertes (menu, réservation, croquis) : la page derrière ne défile plus ----------
 let verrous=0;
-const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));racine.classList.toggle('verrou',verrous>0);};
+const derriere=[...document.querySelectorAll('.skip,header,main,body>footer')];   // ce qui devient inatteignable (clavier, lecteur d'écran) derrière une fenêtre
+const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));const v=verrous>0;racine.classList.toggle('verrou',v);derriere.forEach(e=>{e.inert=v;});};
 
 // ---------- En-tête, et fond de page accordé à la section affichée ----------
 const header=document.querySelector('header');
@@ -49,6 +50,7 @@ resa.innerHTML=`<div class="resa-box" role="dialog" aria-modal="true" aria-label
   </div>
   <p class="resa-foot">Un groupe de plus de 10 personnes ? Appelez-nous au <a href="tel:+3271186982">071 18 69 82</a></p>
 </div>`;
+resa.inert=true;   // fermée : hors d'atteinte du clavier
 document.body.appendChild(resa);
 let resaLoaded=false,lastFocus=null;
 const CLE='bambois-resa-ok';
@@ -57,8 +59,8 @@ const loadResa=()=>{if(resaLoaded)return;resaLoaded=true;const fr=resa.querySele
   const f=document.createElement('iframe');f.src=RESA_URL;f.title='Réservation en ligne Barestho';f.onload=()=>fr.querySelector('.resa-load')?.remove();fr.appendChild(f);};
 resa.querySelector('[data-ok]').addEventListener('click',()=>{try{localStorage.setItem(CLE,'1')}catch(e){}loadResa();});
 const openResa=()=>{lastFocus=document.activeElement;if(accord())loadResa();
-  resa.classList.add('open');verrou(true);setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
-const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');verrou(false);lastFocus?.focus?.();};
+  if(resa.classList.contains('open'))return;resa.inert=false;resa.classList.add('open');verrou(true);setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
+const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');resa.inert=true;verrou(false);lastFocus?.focus?.();};
 document.querySelectorAll('[data-resa]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openResa();}));
 resa.querySelector('.resa-x').onclick=closeResa;
 resa.addEventListener('click',e=>{if(e.target===resa)closeResa();});
@@ -159,7 +161,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // La croix du module Barestho ferme aussi notre panneau
-addEventListener('message',e=>{if(e.origin.includes('barestho.com')&&e.data&&e.data.type==='popup')closeResa();});
+addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname;}catch(_){}if(e.origin.startsWith('https://')&&h.endsWith('.barestho.com')&&e.data&&e.data.type==='popup')closeResa();});
 
 // ---------- Carnet du chef : le croquis du plat se dessine dans un panneau ----------
 (function(){
@@ -167,12 +169,12 @@ addEventListener('message',e=>{if(e.origin.includes('barestho.com')&&e.data&&e.d
   const ids=btns.map(b=>b.dataset.carnetOpen);
   const p=document.createElement('div');p.className='carnet-panel';
   p.innerHTML=`<div class="carnet-box" role="dialog" aria-modal="true" aria-label="Croquis du plat"><button class="carnet-x" aria-label="Fermer">×</button><iframe title="Croquis du plat"></iframe>
-  <div class="carnet-nav"><button class="cp">← Plat précédent</button><a href="/carnet/">Ouvrir le carnet du chef</a><button class="cn">Plat suivant →</button></div></div>`;
+  <div class="carnet-nav"><button class="cp" aria-label="Plat précédent">← <span>Plat </span>précédent</button><a href="/carnet/" aria-label="Ouvrir le carnet du chef"><span>Ouvrir </span>le carnet<span> du chef</span></a><button class="cn" aria-label="Plat suivant"><span>Plat </span>suivant →</button></div></div>`;
   document.body.appendChild(p);
-  const f=p.querySelector('iframe');let i=0;
+  const f=p.querySelector('iframe');let i=0,retour=null;
   const go=k=>{i=(k+ids.length)%ids.length;f.src='/carnet/?embed#'+ids[i];};
-  const open=id=>{go(ids.indexOf(id));if(!p.classList.contains('open'))verrou(true);p.classList.add('open');p.querySelector('.carnet-x').focus();};
-  const close=()=>{if(!p.classList.contains('open'))return;p.classList.remove('open');verrou(false);f.src='about:blank';};
+  const open=id=>{go(ids.indexOf(id));if(!p.classList.contains('open')){retour=document.activeElement;verrou(true);}p.classList.add('open');p.querySelector('.carnet-x').focus();};
+  const close=()=>{if(!p.classList.contains('open'))return;p.classList.remove('open');verrou(false);f.src='about:blank';if(retour&&retour.focus)retour.focus({preventScroll:true});};
   btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b.dataset.carnetOpen);}));
   document.querySelectorAll('[data-carnet]').forEach(r=>r.addEventListener('click',()=>open(r.dataset.carnet)));
   p.querySelector('.carnet-x').onclick=close;p.querySelector('.cp').onclick=()=>go(i-1);p.querySelector('.cn').onclick=()=>go(i+1);

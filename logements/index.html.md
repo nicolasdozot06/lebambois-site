@@ -1,7 +1,7 @@
 ---
 titre: Dormir près du Bambois : Tiny Houses au Pré Mathy
 adresse: https://lebambois.onrender.com/logements/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > À quelques minutes du Bambois, le Domaine du Pré Mathy à Lesve propose Tiny Houses avec jacuzzi, gîtes jusqu'à 16 personnes, chambres d'hôte et écuries.
@@ -40,13 +40,7 @@ Le domaine abrite un centre équestre pluridisciplinaire : écuries, carrières 
 
 Profondeville, la vallée de la Meuse, les villages de Lesve, Sosoye et Falaën : un terroir wallon à découvrir à pied, à vélo ou à cheval, à quelques minutes du Bambois.
 
-Domaine du Pré Mathy
-
-Rue Pré Mathy 39, 5170 Lesve (Profondeville)
-
-[+32 471 45 63 08](tel:+32471456308) · [logements@premathy.be](mailto:logements@premathy.be)
-
-Arrivée à partir de 16h · Départ avant 11h
+Domaine du Pré Mathy Rue Pré Mathy 39, 5170 Lesve (Profondeville) [+32 471 45 63 08](tel:+32471456308) · [logements@premathy.be](mailto:logements@premathy.be) Arrivée à partir de 16h · Départ avant 11h
 
 Séjourner
 

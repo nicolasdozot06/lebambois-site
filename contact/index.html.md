@@ -1,7 +1,7 @@
 ---
 titre: Contact, horaires et accès · Le Bambois à Fosses-la-Ville
 adresse: https://lebambois.onrender.com/contact/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Adresse, horaires, téléphone et itinéraire du restaurant Le Bambois, Rue de la Plage 97 à Fosses-la-Ville, à 8 minutes de la sortie 14 de l'E42.
@@ -18,9 +18,7 @@ Nous trouver
 
 ### Adresse
 
-Rue de la Plage 97
-
-5070 Fosses-la-Ville
+Rue de la Plage 97 5070 Fosses-la-Ville
 
 À 8 minutes de la sortie 14 de l'E42
 
@@ -28,11 +26,11 @@ Rue de la Plage 97
 
 ### Horaires
 
-Mar · Jeu · Ven11h–15h, 18h–23h
+Mar · Jeu · Ven : 11h–15h, 18h–23h
 
-Mer · Sam · Dim11h–23h
+Mer · Sam · Dim : 11h–23h
 
-LundiFermé
+Lundi : Fermé
 
 [071 18 69 82](tel:+3271186982) [info@lebambois.be](mailto:info@lebambois.be)
 

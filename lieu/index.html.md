@@ -1,7 +1,7 @@
 ---
 titre: Salle de réception à Fosses-la-Ville · Le Bambois
 adresse: https://lebambois.onrender.com/lieu/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Privatisez un salon au Bambois, à Fosses-la-Ville près de Namur : fêtes de famille, communions, repas d'affaires et séminaires, de 10 à 30 personnes.

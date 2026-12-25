@@ -1,7 +1,7 @@
 ---
 titre: Mentions légales & confidentialité · Le Bambois
 adresse: https://lebambois.onrender.com/mentions-legales/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Mentions légales, données personnelles et cookies du site du restaurant Le Bambois – Chez Georgette à Fosses-la-Ville.
@@ -14,13 +14,7 @@ Informations légales
 
 Le restaurant Le Bambois – Chez Georgette est exploité par la société Lotren Bambois SRL, représentée par Emmanuel Nonet, gérant.
 
-Siège social : Rue Pré Mathy 39, boîte 2, 5170 Profondeville (Belgique)
-
-Restaurant : Rue de la Plage 97, 5070 Fosses-la-Ville (Belgique)
-
-Numéro d'entreprise (BCE) : 1037.175.666 · TVA : BE 1037.175.666
-
-Téléphone : [071 18 69 82](tel:+3271186982) · E-mail : [info@lebambois.be](mailto:info@lebambois.be)
+Siège social : Rue Pré Mathy 39, boîte 2, 5170 Profondeville (Belgique) Restaurant : Rue de la Plage 97, 5070 Fosses-la-Ville (Belgique) Numéro d'entreprise (BCE) : 1037.175.666 · TVA : BE 1037.175.666 Téléphone : [071 18 69 82](tel:+3271186982) · E-mail : [info@lebambois.be](mailto:info@lebambois.be)
 
 ## Conception et réalisation
 

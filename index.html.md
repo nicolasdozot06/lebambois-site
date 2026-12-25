@@ -1,20 +1,18 @@
 ---
 titre: Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville
 adresse: https://lebambois.onrender.com/
-mise à jour: 2026-12-20
+mise à jour: 2026-12-25
 ---
 
 > Restaurant de terroir au bord du lac de Bambois, à Fosses-la-Ville près de Namur, depuis 1967. Terrasse, salons privés et réservation en ligne.
 
 Depuis 1967
 
-# Le Bambois Chez Georgette Cuisine de terroir et art de recevoir,
-
-au bord du lac de Bambois
+# Le Bambois – Chez Georgette – Cuisine de terroir et art de recevoir, au bord du lac de Bambois
 
 [Découvrir la carte](https://lebambois.onrender.com/carte/)
 
-Fosses-la-Ville
+Fosses-la-Ville :
 
 Bienvenue chez Georgette
 
@@ -87,9 +85,9 @@ En 2007, sa petite-fille Laurence reprend le flambeau et inscrit la cuisine fami
 
 [Lire toute l'histoire](https://lebambois.onrender.com/histoire/)
 
-- 1967 Georgette ouvre la maison
-- 2007 Laurence prend la suite
-- Aujourd'hui Un nouveau chapitre
+- 1967 : Georgette ouvre la maison
+- 2007 : Laurence prend la suite
+- Aujourd'hui : Un nouveau chapitre
 
 Le Bambois × le Pré Mathy
 
@@ -97,11 +95,11 @@ Le Bambois × le Pré Mathy
 
 À quelques minutes, notre maison sœur le Domaine du Pré Mathy vous accueille sur 150 hectares de campagne namuroise, dans la vallée de la Meuse.
 
-- Les Tiny HousesJacuzzi ou bain nordique privatif
-- Le Relais des AngesGîte jusqu'à 16 personnes
-- La BergerieGîte jusqu'à 6 personnes
-- Les chambres d'hôteDans le corps de ferme
-- Les écuriesVenez avec votre cheval
+- Les Tiny Houses : Jacuzzi ou bain nordique privatif
+- Le Relais des Anges : Gîte jusqu'à 16 personnes
+- La Bergerie : Gîte jusqu'à 6 personnes
+- Les chambres d'hôte : Dans le corps de ferme
+- Les écuries : Venez avec votre cheval
 
 [Voir les logements](https://lebambois.onrender.com/logements/)
 
@@ -145,9 +143,7 @@ Nous trouver
 
 ### Adresse
 
-Rue de la Plage 97
-
-5070 Fosses-la-Ville
+Rue de la Plage 97 5070 Fosses-la-Ville
 
 À 8 minutes de la sortie 14 de l'E42
 
@@ -155,11 +151,11 @@ Rue de la Plage 97
 
 ### Horaires
 
-Mar · Jeu · Ven11h–15h, 18h–23h
+Mar · Jeu · Ven : 11h–15h, 18h–23h
 
-Mer · Sam · Dim11h–23h
+Mer · Sam · Dim : 11h–23h
 
-LundiFermé
+Lundi : Fermé
 
 [071 18 69 82](tel:+3271186982) [info@lebambois.be](mailto:info@lebambois.be)
 
@@ -167,6 +163,6 @@ Le journal
 
 ## Les nouvelles de la maison
 
-[ La carte · 10 juin 2026 La gourmandise est un très joli défaut Une nouvelle carte pleine de saveurs au Bambois, à Fosses-la-Ville : l'équipe vous retrouve avec les nouvelles créations de ses chefs. ](https://lebambois.onrender.com/articles/la-gourmandise-est-tres-joli-defaut/)[ La maison · 5 mai 2026 Le Bambois, Chez Georgette, reprend vie Brocante, ouverture de la terrasse au bord du lac et grande réouverture du restaurant Le Bambois à Fosses-la-Ville au printemps 2026. ](https://lebambois.onrender.com/articles/le-bambois-chez-georgette-reprend-vie/)[ La maison · 4 mai 2026 Une nouvelle page s'écrit au Bambois Depuis 1967, Le Bambois raconte une histoire de famille, de terroir et de passion. Aujourd'hui, une nouvelle génération reprend le flambeau. ](https://lebambois.onrender.com/articles/une-nouvelle-page-s-ecrit-au-bambois/)
+[ La carte · 10 juin 2026 : La gourmandise est un très joli défaut : Une nouvelle carte pleine de saveurs au Bambois, à Fosses-la-Ville : l'équipe vous retrouve avec les nouvelles créations de ses chefs. ](https://lebambois.onrender.com/articles/la-gourmandise-est-tres-joli-defaut/)[ La maison · 5 mai 2026 : Le Bambois, Chez Georgette, reprend vie : Brocante, ouverture de la terrasse au bord du lac et grande réouverture du restaurant Le Bambois à Fosses-la-Ville au printemps 2026. ](https://lebambois.onrender.com/articles/le-bambois-chez-georgette-reprend-vie/)[ La maison · 4 mai 2026 : Une nouvelle page s'écrit au Bambois : Depuis 1967, Le Bambois raconte une histoire de famille, de terroir et de passion. Aujourd'hui, une nouvelle génération reprend le flambeau. ](https://lebambois.onrender.com/articles/une-nouvelle-page-s-ecrit-au-bambois/)
 
 [ Suivez la vie de la maison (Suggestions du jour, soirées à thème et coulisses sur notre page Facebook) Facebook · Le Bambois → ](https://www.facebook.com/lebambois)
