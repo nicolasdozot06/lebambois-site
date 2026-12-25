@@ -67,7 +67,6 @@ header.solid .logo img{filter:none;height:56px}
 .hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .hero .btn-ligne{border-color:rgba(255,255,255,.7)}
 .scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;width:1px;height:56px;background:linear-gradient(rgba(255,255,255,.8),transparent)}
-.hero-info{position:absolute;z-index:2;bottom:2rem;left:5vw;right:5vw;display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;pointer-events:none}
 
 /* ---------- PAGE HERO (carte) ---------- */
 .page-hero{position:relative;height:calc(62vh/var(--z));min-height:440px;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;background:var(--nuit);overflow:hidden}
@@ -76,49 +75,18 @@ header.solid .logo img{filter:none;height:56px}
 .page-hero h1{font-size:clamp(3.4rem,8vw,6.4rem);font-style:italic;font-weight:400}
 
 /* ---------- INTRO ---------- */
-.intro{padding:9rem 0 7rem;text-align:center}
-.intro .big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.7rem,2.9vw,2.4rem);line-height:1.35;color:var(--texte);font-weight:400}
-.intro .big em{color:var(--or-fonce)}
-.intro p.txt{max-width:62ch;margin:0 auto;color:var(--gris)}
-.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem;margin-top:5rem;align-items:end}
-.duo figure{overflow:hidden}
-.duo img{width:100%;object-fit:cover}
-.duo .a img{aspect-ratio:4/3}
-.duo .b img{aspect-ratio:4/5}
+
 figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gris);font-size:1.05rem;margin-top:.7rem;text-align:left}
 
 /* ---------- CARTE TEASER ---------- */
-.carte{background:var(--nuit);color:var(--ivoire);padding:8rem 0}
-.carte .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6rem;align-items:center}
-.carte .photo{position:relative}
-.carte .photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.carte .photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--filet);z-index:0;pointer-events:none}
-.carte .photo img{position:relative;z-index:1}
-.carte p.desc{color:#bdb4a8;max-width:48ch}
-.sig{margin:2.6rem 0 3rem}
-.sig .plat{display:grid;grid-template-columns:1fr auto;gap:.2rem 2rem;padding:1.15rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.sig .plat:first-child{border-top:1px solid rgba(255,255,255,.1)}
-.sig .nom{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:500;line-height:1.25}
-.sig .d{grid-column:1;color:#a39a8f;font-size:.93rem}
-.sig .prix{font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--or);grid-row:1/3;grid-column:2;align-self:center}
+
 .on-dark .btn-ligne{color:var(--ivoire)}
 
 /* ---------- SALLES ---------- */
-.salles{padding:8rem 0}
+
 .head-c{text-align:center;max-width:680px;margin:0 auto 4rem}
 .head-c p{color:var(--gris)}
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:1rem}
-.tile{position:relative;overflow:hidden;cursor:pointer;border:0;background:var(--nuit);color:#fff;text-align:left;font:inherit;padding:0}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease,opacity .4s;opacity:.88}
-.tile:hover img{transform:scale(1.05);opacity:1}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1.6rem 1.4rem;background:linear-gradient(transparent,rgba(10,8,6,.75))}
-.tile .cap .serif{font-size:1.75rem;font-style:italic;font-weight:400;display:block}
-.tile .cap small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
-.t1{grid-column:1/8;grid-row:span 4}
-.t2{grid-column:8/13;grid-row:span 2}
-.t3{grid-column:8/13;grid-row:span 2}
-.t4{grid-column:1/13;grid-row:span 3}
-.t4 img{object-position:center 60%}
+
 .event{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;margin-top:4.5rem;padding:3rem 0;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
 .event h3{font-size:2rem;margin-bottom:.4rem}
 .event p{color:var(--gris);max-width:62ch}
@@ -128,10 +96,6 @@ figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--
 .histoire .grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
 .histoire img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--ivoire);padding:12%}
 .histoire p{color:#4a433d;margin-bottom:1.1em}
-.dates{display:flex;gap:3rem;margin-top:2.4rem}
-.dates div{flex:1}
-.dates .y{font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--or-fonce);line-height:1;font-style:italic}
-.dates span{display:block;font-size:.92rem;color:var(--gris);margin-top:.4rem}
 
 /* ---------- SEJOUR ---------- */
 .sejour{position:relative;color:#fff;padding:10rem 0;overflow:hidden;background:var(--nuit)}
@@ -144,10 +108,7 @@ figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--
 .sejour .partner{font-size:.85rem;color:#a39a8f;margin-top:1.6rem}
 
 /* ---------- INFOS ---------- */
-.infos{padding:8rem 0 0}
-.infos .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4rem;text-align:center;margin-bottom:6rem}
-.infos h3{font-size:1.7rem;font-style:italic;font-weight:400;margin:.8rem 0 1rem}
-.infos p,.infos td{color:#4a433d}
+
 .hours{margin:0 auto;border-collapse:collapse;font-size:.96rem}
 .hours td{padding:.22rem .8rem}
 .hours td:first-child{text-align:right;color:var(--gris)}
@@ -156,9 +117,6 @@ figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--
 .statut{display:inline-block;margin-top:1rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
 .statut i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6b9a6b;margin-right:.6em;vertical-align:middle}
 .statut.ferme i{background:#b46a4c}
-.infos a.tel{font-family:"Cormorant Garamond",serif;font-size:1.9rem;text-decoration:none;display:block;margin-bottom:.3rem}
-.map{height:420px;filter:grayscale(.85) contrast(.95)}
-.map iframe{width:100%;height:100%;border:0}
 
 /* ---------- FOOTER ---------- */
 footer{background:var(--nuit);color:#b9b0a4;padding:5rem 0 2.2rem;font-size:.9rem;text-align:center}
@@ -185,13 +143,6 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 .menu-note{text-align:center;color:var(--gris);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
 
 /* ---------- LIGHTBOX ---------- */
-.lb{position:fixed;inset:0;background:rgba(14,12,10,.96);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;padding:2rem}
-.lb.open{display:flex}
-.lb img{max-height:calc(80vh/var(--z));max-width:90vw}
-.lb .c{color:#d8cfc3;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem}
-.lb button{background:none;border:0;color:#fff;font-size:2.6rem;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);padding:1rem;font-weight:200}
-.lb .prev{left:1rem}.lb .next{right:1rem}
-.lb .close{top:1.5rem;right:1.4rem;transform:none;font-size:2.2rem}
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
@@ -207,25 +158,18 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
   .mobile-nav a{text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:2rem;font-style:italic}
   .mobile-nav .btn{font-family:Jost,sans-serif;font-style:normal;font-size:.8rem;margin-top:1rem}
   .mobile-nav .x{position:absolute;top:1.4rem;right:1.4rem;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
-  .carte .grid,.histoire .grid{grid-template-columns:1fr;gap:4rem}
-  .carte .photo{max-width:520px}
-  .carte .photo::before{inset:-10px 10px 10px -10px}
-  .infos .grid{grid-template-columns:1fr;gap:3.5rem}
+  .histoire .grid{grid-template-columns:1fr;gap:4rem}
+
   .cat-nav{top:80px}
 }
 @media (max-width:700px){
   body{font-size:16px}
-  .intro{padding:6rem 0 5rem}
-  .duo{grid-template-columns:1fr;margin-top:3rem}
-  .mosaic{grid-auto-rows:110px}
-  .t1,.t2,.t3,.t4{grid-column:1/13}
-  .t1{grid-row:span 3}.t2,.t3{grid-row:span 2}.t4{grid-row:span 2}
+
   .event{grid-template-columns:1fr;gap:1.6rem}
   .sejour{padding:0}
   .sejour .box{padding:2.4rem 1.6rem;max-width:none;margin:calc(40vh/var(--z)) 0 0}
-  .dates{gap:1.4rem}
-  .hero-info{display:none}
-  .carte,.salles,.histoire{padding:6rem 0}
+
+  .histoire{padding:6rem 0}
   .item .n{font-size:1.18rem}
 }
 
@@ -326,7 +270,7 @@ button.btn{font-family:inherit}
 .infos2 .card{background:var(--papier,#fbf8f2);background:#fbf8f2;padding:4rem;margin-left:-5rem;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.18)}
 .infos2 h2{font-size:clamp(2.2rem,3.6vw,3.2rem)}
 .infos2 .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:2.4rem;margin:1.6rem 0 2.4rem}
-.infos2 h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--or-fonce);margin-bottom:.6rem}
+
 .infos2 p{color:#4a433d}
 .infos2 .small{font-size:.88rem;color:var(--gris);margin-top:.4rem}
 .go{display:flex;gap:1.2rem;margin-top:1rem}
@@ -474,7 +418,7 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
 
 /* Prix : police d'origine, chiffres alignés sur la même ligne */
-.item .p,.ligne b,.sig .prix{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.item .p,.ligne b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 
 /* =========== Sécurité, cookies, corrections des tests =========== */
 .resa-head h2{font-size:2.1rem;font-style:italic;font-weight:400;margin:.3rem 0 0}
@@ -489,7 +433,7 @@ footer .credit{margin-top:1.4rem;font-size:.8rem;letter-spacing:.16em;text-trans
 footer .credit strong{color:var(--or);font-weight:400}
 .infos2 h3.h4{font-family:Jost,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--or-fonce);margin-bottom:.6rem;font-style:normal}
 .legal-page h2{font-size:1.7rem}
-.a-completer{background:#f3e3c4;padding:0 .4em;font-style:italic}
+
 /* débordements sur téléphone */
 .intro2 .grid>*,.carte2 .grid>*,.infos2 .grid>*,.histoire .grid>*,.explorer>*{min-width:0}
 @media (max-width:700px){
