@@ -12,9 +12,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 /* le fond de la page (visible quand on tire au-delà du haut ou du bas sur téléphone) suit la section affichée : jamais de bande blanche sous le pied de page */
 html{scroll-behavior:smooth;background:var(--nuit);overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html.fond-clair{background:var(--ivoire)}
+html.fond-clair,html.fond-clair body{background:var(--ivoire)}
 html.verrou{overflow:hidden}
-body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--ivoire);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:lining-nums}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--nuit);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;font-variant-numeric:lining-nums}
+main{background:var(--ivoire)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1}
