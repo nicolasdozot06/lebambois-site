@@ -13,10 +13,10 @@
 - Société exploitante : Lotren Bambois SRL (BCE 1037.175.666)
 
 ## Pages
-- [Accueil](https://lebambois.onrender.com/): présentation, salons, histoire, accès, questions fréquentes
+- [Accueil](https://lebambois.onrender.com/): présentation de la maison et accès aux rubriques (carte, salons, histoire, séjour, contact, journal)
 - [La carte](https://lebambois.onrender.com/carte/): carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, desserts, enfants)
 - [Les salons](https://lebambois.onrender.com/lieu/): privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)
-- [Notre histoire](https://lebambois.onrender.com/histoire/): de Georgette (1967) à Laurence (2007) puis Manu (2026)
+- [Notre histoire](https://lebambois.onrender.com/histoire/): de Georgette (1967) à Laurence (2007) puis Manu (2026), l'esprit de la maison (terroir, partage, temps)
 - [Séjourner](https://lebambois.onrender.com/logements/): logements au Domaine du Pré Mathy à Lesve, questions fréquentes
 - [Contact](https://lebambois.onrender.com/contact/): adresse, horaires, itinéraire, questions fréquentes
 - [Le journal](https://lebambois.onrender.com/articles/): nouvelles de la maison

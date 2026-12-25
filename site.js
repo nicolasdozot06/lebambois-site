@@ -11,7 +11,7 @@ const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));const v=verrous>0;racine
 
 // ---------- En-tête, et fond de page accordé à la section affichée ----------
 const header=document.querySelector('header');
-const SOMBRES='.hero,.page-hero,.carte2,.sejour,footer';
+const SOMBRES='.hero,.page-hero,footer';
 const blocs=[...document.querySelectorAll('main>*,body>footer')];
 const fond=()=>{
   const y=scrollY<10?1:innerHeight-2;let sombre=scrollY>=10;
@@ -92,12 +92,6 @@ if(slides.length>1){let s=0,timer=null;
 // ---------- Panneaux « esprit de la maison » ----------
 const panels=document.querySelectorAll('.panel');
 panels.forEach(p=>{const act=()=>{panels.forEach(x=>x.classList.remove('open'));p.classList.add('open');};p.addEventListener('mouseenter',act);p.addEventListener('click',act);p.addEventListener('focus',act);});
-
-// ---------- Onglets de la carte ----------
-const tabBtns=[...document.querySelectorAll('.tabs button')];
-const selTab=b=>{tabBtns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
-  document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));};
-tabBtns.forEach((b,k)=>{b.addEventListener('click',()=>selTab(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabBtns[(k+(e.key==='ArrowRight'?1:-1)+tabBtns.length)%tabBtns.length];selTab(n);n.focus();}});});
 
 // ---------- Explorateur des salons ----------
 const IMG='/img/lg/',IMGS='/img/sm/';

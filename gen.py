@@ -263,26 +263,44 @@ def article_cards(arts):
 
 # ================= PAGES =================
 pages = []
-home_teaser_journal = f'''<section class="journal compact">
+# --- accueil : la page ne montre que les grands thèmes ; chaque thème ouvre sa page
+def _photo(nom, alt):
+    return (f'<img loading="lazy" decoding="async" width="{DIMS.get(nom, (1920, 1280))[0]}" height="{DIMS.get(nom, (1920, 1280))[1]}" src="/img/lg/{nom}.webp" '
+            f'srcset="/img/sm/{nom}.webp 640w, /img/lg/{nom}.webp 1920w" sizes="(max-width: 1252px) 45vw, 30vw" alt="{esc(alt)}">')
+THEMES = [
+    # (adresse, étiquette, titre, phrase, libellé du lien, photo, texte alternatif)
+    ("/carte/", "À table", "La carte", "Les classiques belges au fil des saisons, et le croquis de chaque plat.", "Voir la carte", None, ""),
+    ("/lieu/", "Recevoir", "Les salons", "Quatre espaces à privatiser pour vos fêtes, repas d'affaires et séminaires.", "Découvrir les salons", "grande_salle", "La grande salle du Bambois dressée pour une réception"),
+    ("/histoire/", "Depuis 1967", "Notre histoire", "De Georgette en 1967 à Manu aujourd'hui, la même envie de recevoir.", "Lire l'histoire", "salle_principale6", "La salle du Bambois au coin du feu"),
+    ("/logements/", "Le Pré Mathy", "Séjourner", "Tiny Houses, gîtes et chambres d'hôte au Pré Mathy, à quelques minutes.", "Voir les logements", "domaine-premathy", "Le Domaine du Pré Mathy à Lesve"),
+    ("/contact/", "Fosses-la-Ville", "Contact & accès", "Adresse, horaires, itinéraire et réponses aux questions fréquentes.", "Venir au Bambois", "salle_principale", "Tables dressées près des fenêtres du Bambois"),
+    ("/articles/", "Les nouvelles", "Le journal", "La carte du moment, la vie de la maison, les rendez-vous de la saison.", "Lire le journal", "cuisine", "Les cuisiniers du Bambois au travail"),
+]
+def _theme(href, label, titre, phrase, lien, photo, alt):
+    visuel = (f'<div class="t-img">{_photo(photo, alt)}</div>' if photo else
+              '<div class="t-img"><iframe src="/carnet/?embed=mini#vol-au-vent" title="Croquis animé du vol-au-vent" loading="lazy" tabindex="-1"></iframe></div>')
+    return (f'      <article class="theme{"" if photo else " theme-croquis"} reveal">\n        {visuel}\n'
+            f'        <div class="t-txt"><p class="label">{label}</p><h3><a href="{href}">{titre}</a></h3><p class="t-phrase">{phrase}</p><span class="t-lien" aria-hidden="true">{lien}</span></div>\n      </article>\n')
+home = (src("hero.html").replace('href="carte.html"', 'href="/carte/"') + f'''<section class="themes" id="decouvrir">
   <div class="wrap">
-    <div class="head-c reveal"><p class="label">Le journal</p><h2>Les nouvelles <em>de la maison</em></h2></div>
-    <div class="art-grid">{article_cards(ARTICLES)}</div>
+    <div class="head-c reveal">
+      <p class="label">Bienvenue chez Georgette</p>
+      <h2>Le raffinement d'une belle table, <em>la chaleur d'une maison de famille</em></h2>
+      <p class="accroche">Au Bambois, on vient pour bien manger, mais surtout pour se sentir bien. Une vieille maison de pierres au bord du lac, sa terrasse les pieds presque dans l'eau, des assiettes généreuses et soignées, et ce service attentif qui ne se presse jamais.</p>
+    </div>
+    <div class="themes-grid">
+{"".join(_theme(*t) for t in THEMES)}    </div>
+    <div class="pratique reveal">
+      <p class="serif">Rue de la Plage 97, 5070 Fosses-la-Ville</p>
+      <p class="statut"></p>
+      <div class="pr-btns"><button class="btn btn-or" data-resa>Réserver une table</button><a class="btn btn-ligne" href="tel:+3271186982">071 18 69 82</a><a class="btn btn-ligne" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+de+la+Plage+97,+5070+Fosses-la-Ville" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
   </div>
 </section>
-'''
-home = (src("hero.html") + src("intro.html") + src("esprit.html") + src("carte.html") + src("salons.html") +
-        src("histoire.html") + src("sejour.html") + faq_block(FAQ_GEN) + src("infos.html") + home_teaser_journal + src("social.html"))
-home = (home.replace('href="#histoire" class="lien">Notre histoire', 'href="/histoire/" class="lien">Notre histoire')
-            .replace('href="carte.html"', 'href="/carte/"')
-            .replace('<a href="#sejour" class="btn btn-or" title="Lien vers le nouveau site du Pré Mathy à ajouter">Découvrir le domaine</a>', '<a href="/logements/" class="btn btn-or">Voir les logements</a>')
-            .replace('<a href="mailto:info@lebambois.be?subject=Demande%20de%20privatisation" class="btn btn-or">Demander une offre</a>', '<a href="/lieu/" class="btn btn-or">Organiser un événement</a>'))
-home = re.sub(r'<div class="photo reveal"><img[^>]*deuxieme_petite_salle2[^>]*></div>',
-  '<div class="photo reveal sketch"><iframe src="/carnet/?embed=mini#vol-au-vent" title="Croquis animé du vol-au-vent" loading="lazy"></iframe><a href="/carnet/" class="lien">Ouvrir le carnet du chef</a></div>', home)
-home = home.replace('<ol class="timeline">', '<p><a href="/histoire/" class="lien">Lire toute l\'histoire</a></p>\n      <ol class="timeline">')
-home = home.replace('Une vieille maison de pierres au bord du lac', 'Une vieille maison de pierres au bord du lac, sa terrasse les pieds presque dans l\'eau')
+''')
 pages.append(page("/", "Le Bambois – Chez Georgette · Restaurant à Fosses-la-Ville",
     "Restaurant de terroir au bord du lac de Bambois, à Fosses-la-Ville près de Namur, depuis 1967. Terrasse, salons privés et réservation en ligne.",
-    home, "/", [RESTO, faq_ld(FAQ_GEN)], preload="/img/lg/bambois_hero.webp"))
+    home, "/", [RESTO], preload="/img/lg/bambois_hero.webp", speak=("h1", ".accroche", ".t-phrase")))
 
 # --- carte
 menu = json.loads(src("menu.json")); menu["url"] = SITE + "/carte/"; menu["isPartOf"] = ORG_REF
@@ -343,11 +361,12 @@ hist = (page_hero("salle_principale4", "Depuis le 13 mai 1967", "Notre histoire"
     <h2>2026 · Un nouveau chapitre</h2>
     <p>Aujourd'hui, c'est Manu et sa nouvelle équipe qui reprennent le flambeau, avec le même respect du produit, la même attention portée à chaque assiette et cette envie intacte de recevoir comme on reçoit les siens. Le restaurant a rouvert ses portes le 22 mai 2026.</p>
     <p>Notre souhait le plus profond : que, lorsque vous franchirez la porte, vous ressentiez cette chaleur familière, un peu comme lorsqu'on arrive chez sa grand-mère. Un lieu où l'on prend le temps, où l'on partage, où l'on se sent bien.</p>
+    <p>Que ce soit pour un déjeuner entre amis, un dîner à deux au coin du feu ou une grande tablée du dimanche, la maison vous reçoit comme on reçoit ses proches.</p>
     <p class="big serif">Au Bambois, on est toujours chez Georgette.</p>
     <p><a href="/carte/" class="btn btn-or">Découvrir la carte</a></p>
   </div>
 </section>
-''')
+''' + src("esprit.html"))
 pages.append(page("/histoire/", "Notre histoire depuis 1967 · Le Bambois – Chez Georgette",
     "Ouvert en 1967 par Georgette au bord du lac de Bambois, repris par sa petite-fille Laurence en 2007, le Bambois écrit un nouveau chapitre avec Manu.",
     hist, "/histoire/", [crumbs([("Accueil", "/"), ("Notre histoire", "/histoire/")])], image="/img/lg/salle_principale4.webp", wp_type="AboutPage", img_alt="La salle du Bambois, maison de Georgette depuis 1967", speak=("h1", ".big")))
@@ -388,7 +407,7 @@ contact = (page_hero("salle_principale2", "Le Bambois – Chez Georgette", "Cont
  + fil([("Accueil", "/"), ("Contact", None)]) + src("infos.html") + faq_block(FAQ_GEN) + src("social.html"))
 pages.append(page("/contact/", "Contact, horaires et accès · Le Bambois à Fosses-la-Ville",
     "Adresse, horaires, téléphone et itinéraire du restaurant Le Bambois, Rue de la Plage 97 à Fosses-la-Ville, à 8 minutes de la sortie 14 de l'E42.",
-    contact, "/contact/", [crumbs([("Accueil", "/"), ("Contact", "/contact/")])], image="/img/lg/salle_principale2.webp", wp_type="ContactPage", img_alt="La salle du restaurant Le Bambois"))
+    contact, "/contact/", [faq_ld(FAQ_GEN), crumbs([("Accueil", "/"), ("Contact", "/contact/")])], image="/img/lg/salle_principale2.webp", wp_type="ContactPage", img_alt="La salle du restaurant Le Bambois"))
 
 # --- journal
 jl = ('<section class="page-head"><div class="wrap-s"><p class="label">Récits, saisons &amp; producteurs</p><h1>Le journal</h1><p class="page-intro">Les nouvelles du Bambois – Chez Georgette, restaurant au bord du lac de Bambois à Fosses-la-Ville : la carte du moment, la vie de la maison et les rendez-vous de la saison.</p></div></section>\n'
@@ -523,8 +542,8 @@ PRATIQUE = f"""## Informations pratiques
 - Gamme de prix : entrées 15–30 €, plats 20–41 €, desserts 10–15 €, plats enfants 12 €
 - Société exploitante : Lotren Bambois SRL (BCE 1037.175.666)"""
 RESUME = "Restaurant de cuisine de terroir belge au bord du lac de Bambois, à Fosses-la-Ville (province de Namur, Belgique), fondé le 13 mai 1967 par Georgette. Cuisine de saison, généreuse et soignée, produits de producteurs locaux, ambiance conviviale. Salons privatisables de 10 à 30 personnes."
-_notes = {"/": "présentation, salons, histoire, accès, questions fréquentes", "/carte/": "carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, desserts, enfants)",
-          "/lieu/": "privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)", "/histoire/": "de Georgette (1967) à Laurence (2007) puis Manu (2026)",
+_notes = {"/": "présentation de la maison et accès aux rubriques (carte, salons, histoire, séjour, contact, journal)", "/carte/": "carte complète avec prix (à partager, entrées, plats, pâtes, poissons, végétariens, salades, desserts, enfants)",
+          "/lieu/": "privatisation, fêtes de famille, réunions et séminaires (10 à 30 personnes, écran)", "/histoire/": "de Georgette (1967) à Laurence (2007) puis Manu (2026), l'esprit de la maison (terroir, partage, temps)",
           "/logements/": "logements au Domaine du Pré Mathy à Lesve, questions fréquentes", "/contact/": "adresse, horaires, itinéraire, questions fréquentes",
           "/articles/": "nouvelles de la maison", "/mentions-legales/": "société exploitante, données personnelles, cookies", "/carnet/": "les 55 plats de la carte en croquis animés"}
 _noms = {"/": "Accueil", "/carte/": "La carte", "/lieu/": "Les salons", "/histoire/": "Notre histoire", "/logements/": "Séjourner", "/contact/": "Contact", "/articles/": "Le journal",

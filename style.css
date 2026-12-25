@@ -26,7 +26,7 @@ strong,b{font-weight:500}
 .wrap{width:min(1200px,90vw);margin:0 auto}
 .wrap-s{width:min(780px,90vw);margin:0 auto}
 .label{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:var(--or-fonce)}
-.on-dark .label{color:var(--or)}
+
 .orn{display:flex;align-items:center;justify-content:center;gap:.9rem;color:var(--or);margin:1.4rem 0}
 .orn::before,.orn::after{content:"";width:46px;height:1px;background:currentColor;opacity:.7}
 .orn span{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor}
@@ -97,30 +97,12 @@ header.solid .logo img{filter:none;height:56px}
 
 figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gris);font-size:1.05rem;margin-top:.7rem;text-align:left}
 
-.on-dark .btn-ligne{color:var(--ivoire)}
-
 .head-c{text-align:center;max-width:680px;margin:0 auto 4rem}
 .head-c p{color:var(--gris)}
 
 .event{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;margin-top:4.5rem;padding:3rem 0;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
 .event h3{font-size:2rem;margin-bottom:.4rem}
 .event p{color:var(--gris);max-width:62ch}
-
-/* ---------- HISTOIRE ---------- */
-.histoire{background:var(--lin);padding:8rem 0}
-.histoire .grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
-.histoire img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--ivoire);padding:12%}
-.histoire p{color:#4a433d;margin-bottom:1.1em}
-
-/* ---------- SEJOUR ---------- */
-.sejour{position:relative;color:#fff;padding:10rem 0;overflow:hidden;background:var(--nuit)}
-.sejour>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.sejour .box{position:relative;z-index:2;background:rgba(23,21,19,.86);max-width:560px;padding:3.6rem;backdrop-filter:blur(4px)}
-.sejour .box p{color:#cfc6ba}
-.sejour ul{list-style:none;margin:2rem 0 2.4rem}
-.sejour li{display:flex;justify-content:space-between;gap:1.5rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.95rem}
-.sejour li span{color:#a39a8f;text-align:right}
-.sejour .partner{font-size:.85rem;color:#a39a8f;margin-top:1.6rem}
 
 .hours{margin:0 auto;border-collapse:collapse;font-size:.96rem}
 .hours td{padding:.22rem .8rem}
@@ -161,13 +143,11 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 .reveal.in{opacity:1;transform:none}
 @keyframes secours{to{opacity:1;transform:none}}
 
-/* ---------- RESPONSIVE ---------- */
 @media (max-width:1000px){
   header .bar{grid-template-columns:auto 1fr;height:80px}
   header nav{display:none}
   header .logo{justify-self:start}
   .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-9px}
-  .histoire .grid{grid-template-columns:1fr;gap:4rem}
 
   .cat-nav{top:80px}
 }
@@ -175,12 +155,11 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
   body{font-size:16px}
 
   .event{grid-template-columns:1fr;gap:1.6rem}
-  .sejour{padding:0}
 
   .item .n{font-size:1.18rem}
 }
 
-/* =========== Accueil : sections =========== */
+/* =========== Blocs des pages (esprit, salons, infos, réservation…) =========== */
 button.btn{font-family:inherit}
 .hero .since{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:1rem;padding-left:.4em}
 .hero-foot{position:absolute;z-index:2;bottom:2rem;left:5vw;right:5vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85)}
@@ -190,18 +169,6 @@ button.btn{font-family:inherit}
 .dots{display:flex;gap:.6rem}
 .dots i{width:28px;height:1px;background:rgba(255,255,255,.4);transition:background .4s}
 .dots i.on{background:var(--or)}
-
-/* intro éditoriale */
-.intro2{padding:9rem 0 8rem}
-.intro2 .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:center}
-.intro2 .txt p{color:#4a433d;margin-bottom:1.2em}
-.intro2 .txt .lien{display:inline-block;margin-top:1rem}
-.pics{position:relative;height:620px}
-.pics img{position:absolute;object-fit:cover}
-.pics .p1{top:0;right:0;width:76%;height:80%}
-.pics .p2{left:0;bottom:0;width:46%;height:46%;border:10px solid var(--ivoire)}
-.pics::before{content:"";position:absolute;top:28px;right:-28px;width:76%;height:80%;border:1px solid var(--filet)}
-.pics .sign{position:absolute;right:0;bottom:2%;width:48%;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--or-fonce)}
 
 /* esprit : panneaux qui s'ouvrent */
 .esprit{padding:2rem 0 9rem}
@@ -216,23 +183,7 @@ button.btn{font-family:inherit}
 .pc p{max-width:42ch;color:#e4dccf;font-size:.98rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s,opacity .6s .15s}
 .panel.open .pc p{max-height:200px;opacity:1;margin-top:.6rem}
 
-/* carte : onglets */
-.carte2{background:var(--nuit);color:var(--ivoire);padding:8rem 0}
-.carte2 .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:6rem;align-items:center}
-.carte2 .photo{position:relative}
-.carte2 .photo img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover}
-.carte2 .photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--filet)}
-.carte2 p.desc{color:#bdb4a8}
-.tabs{display:flex;gap:2rem;margin:2.2rem 0 1.4rem;border-bottom:1px solid rgba(255,255,255,.12)}
-.tabs button{background:none;border:0;color:#a39a8f;font-family:inherit;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;padding:0 0 1rem;cursor:pointer;position:relative}
-.tabs button.on{color:var(--or)}
-.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--or)}
-.tabp{display:none;margin-bottom:2.6rem;min-height:240px}
-.tabp.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ligne{display:flex;justify-content:space-between;gap:2rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.ligne span{font-family:"Cormorant Garamond",serif;font-size:1.32rem}
-.ligne b{font-family:"Cormorant Garamond",serif;font-weight:400;color:var(--or);font-size:1.25rem}
 
 /* salons : explorateur */
 .salons{padding:9rem 0}
@@ -260,15 +211,6 @@ button.btn{font-family:inherit}
 .thumbs button{flex:1;max-width:110px;aspect-ratio:3/2;border:0;padding:0;cursor:pointer;opacity:.5;transition:opacity .3s;outline-offset:2px}
 .thumbs button.on{opacity:1;outline:1px solid var(--or)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-
-/* histoire */
-.emblem img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--ivoire);padding:12%}
-.timeline{list-style:none;display:flex;margin-top:2.6rem;position:relative}
-.timeline::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--filet)}
-.timeline li{flex:1;position:relative;padding-top:2rem}
-.timeline li::before{content:"";position:absolute;top:2px;left:0;width:11px;height:11px;transform:rotate(45deg);background:var(--lin);border:1px solid var(--or)}
-.timeline .y{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2rem;color:var(--or-fonce);line-height:1}
-.timeline span:last-child{font-size:.9rem;color:var(--gris)}
 
 /* infos */
 .infos2{padding:9rem 0 7rem}
@@ -312,26 +254,24 @@ button.btn{font-family:inherit}
 .resa-foot{padding:1rem 2rem;font-size:.85rem;color:var(--gris);border-top:1px solid var(--filet)}
 
 @media (max-width:1000px){
-  .intro2 .grid,.carte2 .grid,.explorer{grid-template-columns:1fr;gap:3.5rem}
-  .pics{height:520px}
+  .explorer{grid-template-columns:1fr;gap:3.5rem}
+
   .panels{flex-direction:column;height:auto}
   .panel,.panel.open{flex:none;height:300px}
   .panel .pc p{max-height:200px;opacity:1;margin-top:.6rem}
   .infos2 .grid{grid-template-columns:1fr}
   .infos2 .card{margin:-6rem 1.2rem 0;padding:2.6rem 2rem}
   .infos2 .pic img{aspect-ratio:4/3}
-  .carte2 .photo{max-width:520px}
-  .carte2 .photo::before{inset:-10px 10px 10px -10px}
+
 }
 @media (max-width:700px){
   .infos2 .cols{grid-template-columns:1fr}
   .fb{grid-template-columns:auto 1fr;padding:1.6rem}
   .fb em{grid-column:1/-1}
   .hero-foot{display:none}
-  .timeline .y{font-size:1.5rem}
+
   .resa-head{padding:1.4rem 1.4rem 1rem}
-  .tabs{gap:1.2rem;overflow-x:auto}
-  .tabs button{white-space:nowrap}
+
 }
 .infos2 .hours td{white-space:nowrap}
 @media (max-width:1250px){.infos2 .cols{grid-template-columns:1fr;gap:1.6rem}.infos2 .card{padding:3rem}}
@@ -404,10 +344,7 @@ header .logo img{object-fit:contain}
 .carnet-nav{position:absolute;left:0;right:0;bottom:-3.3rem;align-items:center;display:flex;justify-content:space-between;color:#d8cfc3;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
 .carnet-nav button,.carnet-nav a{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:none}
 .carnet-nav button:hover,.carnet-nav a:hover{color:var(--or)}
-.carte2 .photo.sketch{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
-.carte2 .photo.sketch::before{display:none}
-.carte2 .photo.sketch iframe{width:100%;aspect-ratio:1200/840;border:0;background:transparent}
-.carte2 .photo.sketch .lien{color:var(--ivoire)}
+
 .page-head{padding:11rem 0 3.5rem;text-align:center;border-bottom:1px solid var(--filet)}
 .page-head h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-style:italic;font-weight:400;margin-top:.8rem}
 body:has(.page-head) header:not(.solid){color:var(--texte)}
@@ -422,8 +359,6 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 @media (max-width:700px){.carnet-nav{bottom:-3rem}.carnet-nav span{display:none}.page-head{padding:8rem 0 2.6rem}}
 .item[data-carnet]{cursor:pointer}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
-
-.ligne b{white-space:nowrap}
 
 /* =========== Réservation (accord cookies), pied de page =========== */
 .resa-head h2{font-size:2.1rem;font-style:italic;font-weight:400;margin:.3rem 0 0}
@@ -440,7 +375,7 @@ footer .credit strong{color:var(--or);font-weight:400}
 .legal-page h2{font-size:1.7rem}
 
 /* les colonnes ne dépassent jamais de l’écran */
-.intro2 .grid>*,.carte2 .grid>*,.infos2 .grid>*,.histoire .grid>*,.explorer>*{min-width:0}
+.infos2 .grid>*,.explorer>*{min-width:0}
 @media (max-width:700px){
   .infos2 .hours td{white-space:normal}
   .cat-nav a{padding:.55rem 0}
@@ -456,6 +391,41 @@ footer .credit strong{color:var(--or);font-weight:400}
 /* introduction du journal */
 .page-intro{max-width:46ch;margin:1.2rem auto 0;color:var(--gris);font-size:1.02rem}
 
+/* =========== Accueil : les grands thèmes (chaque carte ouvre sa page) =========== */
+.themes{padding:7rem 0 6.5rem}
+.themes .head-c{max-width:760px;margin-bottom:3.6rem}
+.themes .accroche{max-width:60ch;margin:1.2rem auto 0}
+.themes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.theme{position:relative;isolation:isolate;min-width:0;max-width:100%;aspect-ratio:1/1.12;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--nuit);color:#fff}
+.theme .t-img{position:absolute;inset:0;z-index:-1}
+.theme .t-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.theme .t-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.08) 20%,rgba(14,12,10,.55) 58%,rgba(14,12,10,.9))}
+.theme:hover .t-img img,.theme:focus-within .t-img img{transform:scale(1.06)}
+.theme .t-txt{padding:1.8rem 1.8rem 1.7rem;display:flex;flex-direction:column;gap:.5rem}
+.theme .label{color:var(--or)}
+.theme h3{font-size:2.3rem;font-style:italic;font-weight:400;line-height:1.05}
+.theme h3 a{color:inherit;text-decoration:none}
+.theme h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+/* au clavier : un filet doré à l'intérieur de la vignette (elle rogne ce qui dépasse) */
+.theme h3 a:focus-visible{outline:none}
+.theme h3 a:focus-visible::after{outline:3px solid var(--or);outline-offset:-8px}
+.theme .t-phrase{font-size:.93rem;line-height:1.6;color:#e2dacf;max-width:34ch}
+.t-lien{margin-top:.5rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+.t-lien::after{content:"→";display:inline-block;margin-left:.7em;transition:transform .35s}
+.theme:hover .t-lien::after,.theme:focus-within .t-lien::after{transform:translateX(6px)}
+/* la carte : le croquis du plat se dessine dans la vignette */
+/* le dessin occupe toute la place laissée par le texte : il ne peut jamais passer dessous */
+.theme-croquis .t-img{position:relative;inset:auto;flex:1 1 0;min-height:0;margin:1.2rem 1.2rem 0}
+.theme-croquis .t-img::after{display:none}
+.theme-croquis .t-img iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.theme-croquis .t-txt{flex:none;padding-top:1rem}
+.pratique{margin-top:4.5rem;text-align:center}
+.pratique .serif{font-size:1.75rem;font-style:italic}
+.pratique .statut{margin-top:.5rem}
+.pr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.8rem}
+@media (max-width:1252px){.themes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme{aspect-ratio:1/.85;min-height:380px}}
+@media (max-width:1000px){.themes{padding:5.5rem 0}}
+
 /* =========== Téléphone : pages plus courtes et mieux structurées =========== */
 .faq-plus,.tout-deplier{display:none}
 @media (max-width:700px){
@@ -463,29 +433,37 @@ footer .credit strong{color:var(--or);font-weight:400}
   .head-c{margin-bottom:2rem}
   .page-hero{height:calc(46vh/var(--z));min-height:320px}
   .page-hero .inner{padding-bottom:2.6rem}
-  .intro2,.salons,.carte2,.histoire,.infos2{padding:3.6rem 0}
+  .salons,.infos2{padding:3.6rem 0}
   .esprit{padding:0 0 3.6rem}
   .faq{padding:.4rem 0 3.6rem}
   .journal{padding:.4rem 0 3.2rem}
   .social{padding:0 0 3.2rem}
   .occasions{padding:.4rem 0 3.2rem}
   .article-body{padding:3rem 0 3.6rem}
+  /* accueil : les thèmes en liste, titre et une phrase */
+  .themes{padding:3.6rem 0}
+  .themes .head-c{margin-bottom:2rem}
+  .themes .accroche{font-size:.98rem}
+  .themes-grid{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .theme{aspect-ratio:auto;min-height:150px}
+  .theme .t-txt{padding:1.2rem 1.2rem 1.1rem;gap:.3rem}
+  .theme h3{font-size:1.9rem}
+  .theme .t-phrase{font-size:.86rem;line-height:1.5;max-width:none}
+  .t-lien{display:none}
+  .theme-croquis .t-img{flex:none;aspect-ratio:1200/840;margin:1rem 1rem 0}
+  .theme-croquis .t-txt{padding-top:.8rem}
+  .pratique{margin-top:2.6rem}
+  .pratique .serif{font-size:1.4rem}
+  .pr-btns{flex-direction:column;align-items:stretch;gap:.6rem;margin-top:1.3rem}
   /* bienvenue : une seule photo */
-  .intro2 .grid{gap:2rem}
-  .pics{height:auto}
-  .pics .p1{position:static;width:100%;height:auto;aspect-ratio:4/3}
-  .pics .p2,.pics .sign,.pics::before{display:none}
+
   /* esprit de la maison : trois cartes à faire défiler de côté */
   .panels{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -5vw;padding:0 5vw;scroll-padding:0 5vw;scrollbar-width:none}
   .panels::-webkit-scrollbar{display:none}
   .panel,.panel.open{flex:0 0 82%;height:320px;scroll-snap-align:start}
   .pc{padding:1.5rem}
   /* avant-goût de la carte */
-  .carte2 .grid{gap:2.2rem}
-  .tabs{margin:1.6rem 0 .8rem}
-  .tabp{min-height:0;margin-bottom:1.8rem}
-  .ligne{gap:1rem;padding:.75rem 0}
-  .ligne span{font-size:1.18rem;line-height:1.3}
+
   /* salons : quatre boutons, la photo, puis la demande d'offre */
   .explorer{grid-template-columns:1fr 1fr;gap:.6rem}
   .rooms-list{display:contents}
@@ -500,13 +478,9 @@ footer .credit strong{color:var(--or);font-weight:400}
   .room-nav{margin:.7rem 0 0}
   .thumbs{display:none}
   /* histoire : le texte et la frise */
-  .emblem{display:none}
-  .histoire .grid{gap:0}
-  .timeline{margin-top:1.8rem}
+
   /* séjour */
-  .sejour .box{padding:2rem 1.4rem;max-width:none;margin:8rem 0 0}
-  .sejour ul{margin:1.2rem 0 1.6rem}
-  .sejour li{padding:.55rem 0;font-size:.9rem;gap:1rem}
+
   /* questions : les quatre premières, puis un bouton */
   .faq summary{font-size:1.22rem;padding:1.05rem 2.2rem 1.05rem 0}
   .js .faq:not(.tout) details:nth-of-type(n+5){display:none}
@@ -517,8 +491,7 @@ footer .credit strong{color:var(--or);font-weight:400}
   .infos2 .cols{margin:1.2rem 0 1.6rem}
   .contact-row{gap:1rem 1.6rem;padding-top:1.4rem}
   /* journal (accueil) : les titres */
-  .journal.compact .art-card .ex{display:none}
-  .journal.compact .art-grid{gap:1.2rem}
+
   .art-card{padding-top:1.1rem}
   .art-card .serif{font-size:1.5rem}
   /* pied de page */

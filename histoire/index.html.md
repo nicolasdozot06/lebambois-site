@@ -32,6 +32,24 @@ Aujourd'hui, c'est Manu et sa nouvelle équipe qui reprennent le flambeau, avec 
 
 Notre souhait le plus profond : que, lorsque vous franchirez la porte, vous ressentiez cette chaleur familière, un peu comme lorsqu'on arrive chez sa grand-mère. Un lieu où l'on prend le temps, où l'on partage, où l'on se sent bien.
 
+Que ce soit pour un déjeuner entre amis, un dîner à deux au coin du feu ou une grande tablée du dimanche, la maison vous reçoit comme on reçoit ses proches.
+
 Au Bambois, on est toujours chez Georgette.
 
 [Découvrir la carte](https://lebambois.onrender.com/carte/)
+
+L'esprit de la maison
+
+## Ce qui fait le Bambois
+
+Le terroir
+
+Une cuisine de saison qui fait la part belle aux producteurs de la région : le saumon fumé de chez Dawagne, la pêcherie d'Annevoie, les fromages fermiers belges.
+
+Le partage
+
+Des tablées qui durent, des planches à partager, des fêtes de famille qui se transmettent d'une génération à l'autre.
+
+Le temps
+
+Ici, personne ne vous presse. On prend le temps de cuisiner, de servir et de profiter, comme chez sa grand-mère.
