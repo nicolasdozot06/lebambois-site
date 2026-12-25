@@ -10,9 +10,12 @@
   --filet:rgba(197,157,95,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--ivoire);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+/* le fond de la page (visible quand on tire au-delà du haut ou du bas sur téléphone) suit la section affichée : jamais de bande blanche sous le pied de page */
+html{scroll-behavior:smooth;background:var(--nuit);overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.fond-clair{background:var(--ivoire)}
+html.verrou{overflow:hidden}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--ivoire);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1}
 h2{font-size:clamp(2.4rem,4.6vw,3.8rem);margin-bottom:.5em}
@@ -49,10 +52,27 @@ header.solid{background:rgba(247,243,236,.97);color:var(--texte);box-shadow:0 1p
 header.solid .bar{height:76px}
 header.solid .logo img{filter:none;height:56px}
 .burger{display:none;background:none;border:0;color:inherit;cursor:pointer;justify-self:end}
-.mobile-nav{display:none}
+
+/* ---------- MENU (téléphone et tablette) ---------- */
+.mobile-nav{position:fixed;inset:0;z-index:60;background:var(--nuit);color:var(--ivoire);display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,3.2vh,2rem);padding:5.2rem 1.5rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;visibility:hidden;clip-path:circle(0 at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.mobile-nav.open{visibility:visible;clip-path:circle(150vmax at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mobile-nav nav{display:flex;flex-direction:column;align-items:center;gap:clamp(.1rem,1.1vh,.7rem);margin-top:auto}
+.mobile-nav nav a{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.35rem,4vh,2.1rem);line-height:1.2;padding:.3rem 1.2rem;text-decoration:none;position:relative}
+.mobile-nav nav a.actif{color:var(--or)}
+.mobile-nav nav a,.mobile-nav .btn,.mn-pied{opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .3s ease,color .25s}
+.mobile-nav.open nav a,.mobile-nav.open .btn,.mobile-nav.open .mn-pied{opacity:1;transform:none;transition:opacity .6s ease var(--d,.2s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,.2s),color .25s}
+.mobile-nav nav a:nth-child(2){--d:.25s}.mobile-nav nav a:nth-child(3){--d:.3s}.mobile-nav nav a:nth-child(4){--d:.35s}.mobile-nav nav a:nth-child(5){--d:.4s}
+.mobile-nav nav a:nth-child(6){--d:.45s}.mobile-nav nav a:nth-child(7){--d:.5s}.mobile-nav nav a:nth-child(8){--d:.55s}
+.mobile-nav .btn{--d:.62s;font-size:.8rem;flex:none}
+.mn-pied{--d:.7s;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.84rem;color:#a89f93;margin-bottom:auto;text-align:center}
+.mn-pied a{color:var(--or);text-decoration:none;letter-spacing:.12em;padding:.3rem .6rem}
+.mobile-nav .x{position:absolute;top:16px;right:calc(5vw - 9px);width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;transform:rotate(-90deg) scale(.6);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1) .15s,opacity .4s ease .15s}
+.mobile-nav.open .x{transform:none;opacity:1}
+@supports (height:1svh){.mobile-nav{gap:clamp(1rem,3.2svh,2rem)}.mobile-nav nav{gap:clamp(.1rem,1.1svh,.7rem)}.mobile-nav nav a{font-size:clamp(1.35rem,4svh,2.1rem)}}
+@media (min-width:1001px){.mobile-nav{display:none}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;height:calc(100svh/var(--z));min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:var(--nuit)}
+.hero{position:relative;height:calc(100vh/var(--z));height:calc(100lvh/var(--z));min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:var(--nuit)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s ease-out}
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(15,12,10,.35) 0%,rgba(15,12,10,.62) 100%)}
@@ -74,15 +94,9 @@ header.solid .logo img{filter:none;height:56px}
 .page-hero .inner{position:relative;z-index:2;padding-bottom:4.5rem}
 .page-hero h1{font-size:clamp(3.4rem,8vw,6.4rem);font-style:italic;font-weight:400}
 
-/* ---------- INTRO ---------- */
-
 figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gris);font-size:1.05rem;margin-top:.7rem;text-align:left}
 
-/* ---------- CARTE TEASER ---------- */
-
 .on-dark .btn-ligne{color:var(--ivoire)}
-
-/* ---------- SALLES ---------- */
 
 .head-c{text-align:center;max-width:680px;margin:0 auto 4rem}
 .head-c p{color:var(--gris)}
@@ -106,8 +120,6 @@ figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--
 .sejour li{display:flex;justify-content:space-between;gap:1.5rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.95rem}
 .sejour li span{color:#a39a8f;text-align:right}
 .sejour .partner{font-size:.85rem;color:#a39a8f;margin-top:1.6rem}
-
-/* ---------- INFOS ---------- */
 
 .hours{margin:0 auto;border-collapse:collapse;font-size:.96rem}
 .hours td{padding:.22rem .8rem}
@@ -142,8 +154,6 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 .item .p{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--or-fonce);white-space:nowrap}
 .menu-note{text-align:center;color:var(--gris);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
 
-/* ---------- LIGHTBOX ---------- */
-
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -152,12 +162,7 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
   header .bar{grid-template-columns:auto 1fr;height:80px}
   header nav{display:none}
   header .logo{justify-self:start}
-  .burger{display:block}
-  .mobile-nav{position:fixed;inset:0;background:var(--nuit);color:var(--ivoire);z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;display:none}
-  .mobile-nav.open{display:flex}
-  .mobile-nav a{text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:2rem;font-style:italic}
-  .mobile-nav .btn{font-family:Jost,sans-serif;font-style:normal;font-size:.8rem;margin-top:1rem}
-  .mobile-nav .x{position:absolute;top:1.4rem;right:1.4rem;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+  .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-9px}
   .histoire .grid{grid-template-columns:1fr;gap:4rem}
 
   .cat-nav{top:80px}
@@ -167,13 +172,11 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 
   .event{grid-template-columns:1fr;gap:1.6rem}
   .sejour{padding:0}
-  .sejour .box{padding:2.4rem 1.6rem;max-width:none;margin:calc(40vh/var(--z)) 0 0}
 
-  .histoire{padding:6rem 0}
   .item .n{font-size:1.18rem}
 }
 
-/* =========== V3 =========== */
+/* =========== Accueil : sections =========== */
 button.btn{font-family:inherit}
 .hero .since{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:1rem;padding-left:.4em}
 .hero-foot{position:absolute;z-index:2;bottom:2rem;left:5vw;right:5vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85)}
@@ -317,9 +320,6 @@ button.btn{font-family:inherit}
   .carte2 .photo::before{inset:-10px 10px 10px -10px}
 }
 @media (max-width:700px){
-  .intro2,.salons,.infos2{padding:6rem 0}
-  .pics{height:420px}
-  .pics .sign{display:none}
   .infos2 .cols{grid-template-columns:1fr}
   .fb{grid-template-columns:auto 1fr;padding:1.6rem}
   .fb em{grid-column:1/-1}
@@ -347,7 +347,6 @@ button.btn{font-family:inherit}
 .faq summary::after{content:"+";position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-family:Jost,sans-serif;font-weight:300;font-size:1.6rem;color:var(--or-fonce);transition:transform .3s}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq details p{padding:0 0 1.5rem;color:#4a433d;max-width:64ch}
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
 /* =========== Pages intérieures =========== */
 .page-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;opacity:.9;margin-top:.6rem}
@@ -384,7 +383,7 @@ button.btn{font-family:inherit}
 footer address{font-style:normal}
 @media (max-width:800px){.art-grid,.art-grid.two{grid-template-columns:1fr}}
 
-/* =========== Carnet du chef, journal, correctifs =========== */
+/* =========== Carnet du chef et journal =========== */
 footer img{width:auto;height:110px;object-fit:contain}
 header .logo img{object-fit:contain}
 .croquis-btn{display:inline-flex;align-items:center;gap:.35em;margin-left:.7rem;vertical-align:middle;background:none;border:1px solid var(--filet);color:var(--or-fonce);font-family:Jost,sans-serif;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:.3em .7em;cursor:pointer;transition:all .25s;border-radius:2px}
@@ -417,10 +416,9 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 .item[data-carnet]{cursor:pointer}
 .item[data-carnet]:hover .n{color:var(--or-fonce)}
 
-/* Prix : police d'origine, chiffres alignés sur la même ligne */
-.item .p,.ligne b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.ligne b{white-space:nowrap}
 
-/* =========== Sécurité, cookies, corrections des tests =========== */
+/* =========== Réservation (accord cookies), pied de page =========== */
 .resa-head h2{font-size:2.1rem;font-style:italic;font-weight:400;margin:.3rem 0 0}
 .resa-consent{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.4rem;gap:1rem;color:#4a433d}
 .resa-consent .serif{font-size:1.9rem;font-style:italic;color:var(--texte)}
@@ -434,12 +432,10 @@ footer .credit strong{color:var(--or);font-weight:400}
 .infos2 h3.h4{font-family:Jost,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--or-fonce);margin-bottom:.6rem;font-style:normal}
 .legal-page h2{font-size:1.7rem}
 
-/* débordements sur téléphone */
+/* les colonnes ne dépassent jamais de l’écran */
 .intro2 .grid>*,.carte2 .grid>*,.infos2 .grid>*,.histoire .grid>*,.explorer>*{min-width:0}
 @media (max-width:700px){
-  .pics::before{right:-6px;top:14px}
   .infos2 .hours td{white-space:normal}
-  .infos2 .card{margin:-4rem .6rem 0;padding:2.2rem 1.4rem}
   .cat-nav a{padding:.55rem 0}
   footer address a,.contact-row .lien,.infos-mini a,.legal a{display:inline-block;padding:.35rem 0}
   .croquis-btn{font-size:.72rem;padding:.45em .8em}
@@ -455,3 +451,93 @@ footer .credit strong{color:var(--or);font-weight:400}
 
 /* introduction du journal */
 .page-intro{max-width:46ch;margin:1.2rem auto 0;color:var(--gris);font-size:1.02rem}
+
+/* =========== Téléphone : pages plus courtes et mieux structurées =========== */
+.faq-plus,.tout-deplier{display:none}
+@media (max-width:700px){
+  h2{font-size:2.05rem}
+  .head-c{margin-bottom:2rem}
+  .page-hero{height:calc(46vh/var(--z));min-height:320px}
+  .page-hero .inner{padding-bottom:2.6rem}
+  .intro2,.salons,.carte2,.histoire,.infos2{padding:3.6rem 0}
+  .esprit{padding:0 0 3.6rem}
+  .faq{padding:.4rem 0 3.6rem}
+  .journal{padding:.4rem 0 3.2rem}
+  .social{padding:0 0 3.2rem}
+  .occasions{padding:.4rem 0 3.2rem}
+  .article-body{padding:3rem 0 3.6rem}
+  /* bienvenue : une seule photo */
+  .intro2 .grid{gap:2rem}
+  .pics{height:auto}
+  .pics .p1{position:static;width:100%;height:auto;aspect-ratio:4/3}
+  .pics .p2,.pics .sign,.pics::before{display:none}
+  /* esprit de la maison : trois cartes à faire défiler de côté */
+  .panels{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -5vw;padding:0 5vw;scroll-padding:0 5vw;scrollbar-width:none}
+  .panels::-webkit-scrollbar{display:none}
+  .panel,.panel.open{flex:0 0 82%;height:320px;scroll-snap-align:start}
+  .pc{padding:1.5rem}
+  /* avant-goût de la carte */
+  .carte2 .grid{gap:2.2rem}
+  .tabs{margin:1.6rem 0 .8rem}
+  .tabp{min-height:0;margin-bottom:1.8rem}
+  .ligne{gap:1rem;padding:.75rem 0}
+  .ligne span{font-size:1.18rem;line-height:1.3}
+  /* salons : quatre boutons, la photo, puis la demande d'offre */
+  .explorer{grid-template-columns:1fr 1fr;gap:.6rem}
+  .rooms-list{display:contents}
+  .room-item,.room-item.on{border:1px solid var(--filet);padding:.75rem .6rem;text-align:center}
+  .room-item::before{display:none}
+  .room-item.on{border-color:var(--or-fonce);background:#fbf8f2}
+  .room-item .serif{font-size:1.22rem}
+  .room-item small{display:block;font-size:.62rem;line-height:1.4;margin-top:.2rem}
+  .room-view{grid-column:1/-1;order:2;margin-top:.5rem}
+  .room-cta{grid-column:1/-1;order:3;margin-top:.2rem;text-align:center}
+  .room-cta p{margin-bottom:1rem}
+  .room-nav{margin:.7rem 0 0}
+  .thumbs{display:none}
+  /* histoire : le texte et la frise */
+  .emblem{display:none}
+  .histoire .grid{gap:0}
+  .timeline{margin-top:1.8rem}
+  /* séjour */
+  .sejour .box{padding:2rem 1.4rem;max-width:none;margin:8rem 0 0}
+  .sejour ul{margin:1.2rem 0 1.6rem}
+  .sejour li{padding:.55rem 0;font-size:.9rem;gap:1rem}
+  /* questions : les quatre premières, puis un bouton */
+  .faq summary{font-size:1.22rem;padding:1.05rem 2.2rem 1.05rem 0}
+  .js .faq:not(.tout) details:nth-of-type(n+5){display:none}
+  .js .faq:not(.tout) .faq-plus{display:inline-block;margin-top:1.5rem;background:none;border:0;border-bottom:1px solid var(--or);font-family:inherit;color:inherit;cursor:pointer;padding:.5rem 0 .35em}
+  /* nous trouver : la fiche seule */
+  .infos2 .pic{display:none}
+  .infos2 .card{margin:0;padding:2rem 1.4rem}
+  .infos2 .cols{margin:1.2rem 0 1.6rem}
+  .contact-row{gap:1rem 1.6rem;padding-top:1.4rem}
+  /* journal (accueil) : les titres */
+  .journal.compact .art-card .ex{display:none}
+  .journal.compact .art-grid{gap:1.2rem}
+  .art-card{padding-top:1.1rem}
+  .art-card .serif{font-size:1.5rem}
+  /* pied de page */
+  footer{padding:3rem 0 1.6rem}
+  footer img{height:84px;margin-bottom:1.1rem}
+  footer .links{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin:1.2rem 0 1.8rem}
+  footer .links a{padding:.6rem 0}
+  footer .legal{justify-content:center;text-align:center;padding-top:1.2rem}
+  footer .credit{margin-top:1rem}
+  /* la carte : une catégorie ouverte à la fois, les autres repliées */
+  .menu-full{padding:2.2rem 0 3.4rem}
+  .carnet-intro{margin-bottom:1.6rem;font-size:.95rem}
+  .js .menu-full section{margin-bottom:0;border-bottom:1px solid var(--filet)}
+  .js .menu-full section:first-of-type{border-top:1px solid var(--filet)}
+  .js .menu-full section h2{text-align:left;font-size:1.7rem}
+  .js .menu-full section .orn{display:none}
+  .cat-btn{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;background:none;border:0;color:inherit;font:inherit;font-style:italic;text-align:left;padding:1.05rem .2rem 1.05rem 0;cursor:pointer}
+  .cat-btn small{font-family:Jost,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-left:auto;white-space:nowrap}
+  .cat-btn::after{content:"+";font-family:Jost,sans-serif;font-style:normal;font-weight:300;font-size:1.6rem;line-height:1;color:var(--or-fonce);transition:transform .3s}
+  .cat-btn[aria-expanded="true"]::after{transform:rotate(45deg)}
+  .js .menu-full section.replie>:not(h2){display:none}
+  .js .menu-full section:not(.replie){padding-bottom:1.2rem}
+  .js .menu-full section:not(.replie)>.item{animation:fade .45s ease both}
+  .js .tout-deplier{display:block;margin:0 auto 1.4rem;background:none;border:0;border-bottom:1px solid var(--or);font-family:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:inherit;cursor:pointer;padding:.5rem 0 .35em}
+  .menu-note{margin-top:1.8rem}
+}

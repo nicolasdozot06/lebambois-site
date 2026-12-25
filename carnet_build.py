@@ -52,8 +52,8 @@ s = re.sub(r'<section class="after">.*?</section>', '''<section class="after">
  __LISTE__
  <p class="note">Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
 </section>''', s, flags=re.S)
-LISTE = f'<h2 class="tous">Les {NB} croquis du carnet</h2>\n <p class="tous-intro">Tous les plats de <a href="/carte/">la carte du Bambois</a>, restaurant au bord du lac de Bambois à Fosses-la-Ville. Choisissez un plat pour voir son croquis se dessiner.</p>\n <div class="tous-grid">' + "".join(
-    f'<div><h3>{E(sec)}</h3><ul>' + "".join(f'<li><a href="#{i}">{E(n)}</a><span>{p.replace(".", ",")} €</span></li>' for i, n, d, p in its) + '</ul></div>' for sec, its in PLATS) + '</div>\n <p class="tous-liens"><a href="/">Accueil</a> · <a href="/carte/">La carte</a> · <a href="/lieu/">Les salons</a> · <a href="/histoire/">Notre histoire</a> · <a href="/contact/">Contact &amp; accès</a></p>'
+LISTE = f'<details class="tous-d"><summary><h2 class="tous">Les {NB} croquis du carnet</h2><span>Voir la liste</span></summary>\n <p class="tous-intro">Tous les plats de <a href="/carte/">la carte du Bambois</a>, restaurant au bord du lac de Bambois à Fosses-la-Ville. Choisissez un plat pour voir son croquis se dessiner.</p>\n <div class="tous-grid">' + "".join(
+    f'<div><h3>{E(sec)}</h3><ul>' + "".join(f'<li><a href="#{i}">{E(n)}</a><span>{p.replace(".", ",")} €</span></li>' for i, n, d, p in its) + '</ul></div>' for sec, its in PLATS) + '</div>\n <p class="tous-liens"><a href="/">Accueil</a> · <a href="/carte/">La carte</a> · <a href="/lieu/">Les salons</a> · <a href="/histoire/">Notre histoire</a> · <a href="/contact/">Contact &amp; accès</a></p></details>'
 s = s.replace('__LISTE__', LISTE, 1)
 s = s.replace('<html lang="fr">', '<html lang="fr-BE">', 1)
 # un seul h1 (le titre de la page) : le nom du plat devient un h2 de même apparence
@@ -62,7 +62,15 @@ s = s.replace('<h1 id="name"></h1>', '<h2 id="name" class="nom"></h2>', 1)
 # place réservée aux menus et au texte avant leur remplissage (évite que la page « saute » au chargement)
 s = s.replace('</style>', '#cats{min-height:50px}#menu{min-height:56px}\n@media(max-width:1039px){html:not(.embed) .txt{min-height:254px}}\n</style>', 1)
 s = s.replace('</style>', 'h1.pg{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0}\n.txt h2.nom{font-size:clamp(26px,3.6vw,42px);margin:4px 0 8px}\n</style>', 1)
-s = s.replace('</style>', '''.after h2.tous{margin-top:56px}
+s = s.replace('</style>', '''.tous-d{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tous-d summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.tous-d summary::-webkit-details-marker{display:none}
+.tous-d summary span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.tous-d[open] summary span{display:none}
+.tous-d[open]{padding-bottom:26px}
+.after h2.tous{margin:0;font-size:clamp(22px,3vw,30px)}
+body{font-variant-numeric:lining-nums}
+html:not(.embed){background:var(--bg);overscroll-behavior-y:none}
 .tous-intro{color:var(--soft);max-width:70ch;margin-top:10px}.tous-intro a,.tous-liens a{color:var(--acc)}
 .tous-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 40px;margin-top:26px;max-width:1300px}
 .tous-grid h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--acc)}
@@ -126,6 +134,11 @@ html.mini .stage{--chrome:40px!important}
 <script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');
 var last='';setInterval(function(){var n=document.getElementById('name'),b=document.getElementById('play');if(n&&b&&n.textContent&&n.textContent+location.hash!==last){last=n.textContent+location.hash;setTimeout(function(){b.click()},300)}},250);}})();</script>
 '''
+_r = "const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;"
+assert _r in s
+s = s.replace(_r, "const reduce=false;", 1)
+s, _n = re.subn(r"@media ?\(prefers-reduced-motion: ?reduce\)\{(?:[^{}]*\{[^{}]*\})*\}\n?", "", s)
+assert _n == 2, _n
 s = s.replace("addEventListener('hashchange',()=>show(location.hash.slice(1)));", "addEventListener('hashchange',()=>show(location.hash.slice(1)));document.addEventListener('click',e=>{const a=e.target.closest('.tous-grid a');if(a)scrollTo({top:0,behavior:reduce?'auto':'smooth'})});", 1)
 assert ".tous-grid a" in s
 s = s.replace('</head>', embed + '</head>', 1) if '</head>' in s else s.replace('<body>', embed + '<body>', 1)

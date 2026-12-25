@@ -54,11 +54,12 @@
       <a href="/contact/">Contact</a>
       <button class="btn btn-or" data-resa>Réserver</button>
     </nav>
-    <button class="burger" aria-label="Ouvrir le menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h18M3 16h18"/></svg></button>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
-<div class="mobile-nav">
-  <button class="x" aria-label="Fermer le menu">×</button>
+<div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <button class="x" aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Menu principal">
   <a href="/">Accueil</a>
   <a href="/carte/">La carte</a>
   <a href="/lieu/">Les salons</a>
@@ -67,7 +68,9 @@
   <a href="/contact/">Contact</a>
   <a href="/carnet/">Le carnet du chef</a>
   <a href="/articles/">Le journal</a>
+  </nav>
   <button class="btn btn-or" data-resa>Réserver une table</button>
+  <p class="mn-pied"><a href="tel:+3271186982">071 18 69 82</a><span>Rue de la Plage 97, Fosses-la-Ville</span></p>
 </div>
 
 <main id="contenu">

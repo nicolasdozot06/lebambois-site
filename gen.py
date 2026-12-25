@@ -69,16 +69,19 @@ def header(active):
       {right}
       <button class="btn btn-or" data-resa>Réserver</button>
     </nav>
-    <button class="burger" aria-label="Ouvrir le menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h18M3 16h18"/></svg></button>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
-<div class="mobile-nav">
-  <button class="x" aria-label="Fermer le menu">×</button>
-  <a href="/">Accueil</a>
+<div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <button class="x" aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Menu principal">
+  <a href="/"{' class="actif" aria-current="page"' if active == "/" else ''}>Accueil</a>
   {mob}
   <a href="/carnet/">Le carnet du chef</a>
-  <a href="/articles/">Le journal</a>
+  <a href="/articles/"{' class="actif" aria-current="page"' if active == "/articles/" else ''}>Le journal</a>
+  </nav>
   <button class="btn btn-or" data-resa>Réserver une table</button>
+  <p class="mn-pied"><a href="tel:+3271186982">071 18 69 82</a><span>Rue de la Plage 97, Fosses-la-Ville</span></p>
 </div>
 '''
 
@@ -184,8 +187,9 @@ def fil(items):
     return f'<nav class="fil" aria-label="Fil d\'Ariane"><ol class="wrap">{li}</ol></nav>\n'
 
 def faq_block(items, label="Questions fréquentes", h2="Bon à <em>savoir</em>"):
-    d = "".join(f'    <details class="reveal"><summary>{q}</summary><p>{a}</p></details>\n' for q, a in items)
-    return f'<section class="faq" id="faq">\n  <div class="wrap-s">\n    <div class="head-c reveal"><p class="label">{label}</p><h2>{h2}</h2></div>\n{d}  </div>\n</section>\n'
+    d = "".join(f'    <details class="reveal"><summary>{q.replace(" ?", "\u00a0?")}</summary><p>{a}</p></details>\n' for q, a in items)
+    plus = '    <button class="faq-plus lien" type="button" hidden>Voir toutes les questions</button>\n' if len(items) > 4 else ""
+    return f'<section class="faq" id="faq">\n  <div class="wrap-s">\n    <div class="head-c reveal"><p class="label">{label}</p><h2>{h2}</h2></div>\n{d}{plus}  </div>\n</section>\n'
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -257,7 +261,7 @@ def article_cards(arts):
 
 # ================= PAGES =================
 pages = []
-home_teaser_journal = f'''<section class="journal">
+home_teaser_journal = f'''<section class="journal compact">
   <div class="wrap">
     <div class="head-c reveal"><p class="label">Le journal</p><h2>Les nouvelles <em>de la maison</em></h2></div>
     <div class="art-grid">{article_cards(ARTICLES)}</div>
@@ -480,7 +484,7 @@ class _MD(HTMLParser):
         if tag in self.SKIP: self.skip = max(0, self.skip - 1); return
         if self.skip: return
         if tag == "small": self.buf.append(")")
-        elif tag == "b" and getattr(self, "ligne", False): self.buf.append(" €"); self.ligne = False
+        elif tag == "b" and getattr(self, "ligne", False): self.ligne = False
         elif tag in ("span", "b", "strong", "em", "time"): self.buf.append(" ")
         elif tag == "a" and self.href:
             h = self.href.pop(); self.buf.append(f"]({h})" if h and not h.startswith("#") else "]")

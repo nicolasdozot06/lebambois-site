@@ -57,12 +57,13 @@
       <a href="/contact/">Contact</a>
       <button class="btn btn-or" data-resa>Réserver</button>
     </nav>
-    <button class="burger" aria-label="Ouvrir le menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h18M3 16h18"/></svg></button>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
-<div class="mobile-nav">
-  <button class="x" aria-label="Fermer le menu">×</button>
-  <a href="/">Accueil</a>
+<div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <button class="x" aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Menu principal">
+  <a href="/" class="actif" aria-current="page">Accueil</a>
   <a href="/carte/">La carte</a>
   <a href="/lieu/">Les salons</a>
   <a href="/histoire/">Notre histoire</a>
@@ -70,7 +71,9 @@
   <a href="/contact/">Contact</a>
   <a href="/carnet/">Le carnet du chef</a>
   <a href="/articles/">Le journal</a>
+  </nav>
   <button class="btn btn-or" data-resa>Réserver une table</button>
+  <p class="mn-pied"><a href="tel:+3271186982">071 18 69 82</a><span>Rue de la Plage 97, Fosses-la-Ville</span></p>
 </div>
 
 <main id="contenu">
@@ -146,22 +149,22 @@
         <button data-tab="t-desserts" role="tab" id="tab-t-desserts" aria-controls="t-desserts" aria-selected="false" tabindex="-1">Pour finir</button>
       </div>
       <div class="tabp on" id="t-entrees" role="tabpanel" aria-labelledby="tab-t-entrees">
-        <div class="ligne"><span>Bruschetta de Mamy au jambon de Parme</span><b>18</b></div>
-        <div class="ligne"><span>Croquettes de crevettes de la mer du Nord</span><b>24</b></div>
-        <div class="ligne"><span>Foie gras maison, confit d'échalotes, brioche</span><b>21</b></div>
-        <div class="ligne"><span>Planche de chinoiseries frites et croquettes maison, à partager</span><b>20</b></div>
+        <div class="ligne"><span>Bruschetta de Mamy au jambon de Parme</span><b>18 €</b></div>
+        <div class="ligne"><span>Croquettes de crevettes de la mer du Nord</span><b>24 €</b></div>
+        <div class="ligne"><span>Foie gras maison, confit d'échalotes, brioche</span><b>21 €</b></div>
+        <div class="ligne"><span>Planche de chinoiseries frites et croquettes maison, à partager</span><b>20 €</b></div>
       </div>
       <div class="tabp" id="t-plats" role="tabpanel" aria-labelledby="tab-t-plats">
-        <div class="ligne"><span>Vol-au-vent, frites</span><b>23</b></div>
-        <div class="ligne"><span>Lapin aux pruneaux, purée gratinée</span><b>23</b></div>
-        <div class="ligne"><span>Joues de bœuf confites au pain d'épices</span><b>27</b></div>
-        <div class="ligne"><span>Pavé de thon rouge, piperade basquaise</span><b>28</b></div>
+        <div class="ligne"><span>Vol-au-vent, frites</span><b>23 €</b></div>
+        <div class="ligne"><span>Lapin aux pruneaux, purée gratinée</span><b>23 €</b></div>
+        <div class="ligne"><span>Joues de bœuf confites au pain d'épices</span><b>27 €</b></div>
+        <div class="ligne"><span>Pavé de thon rouge, piperade basquaise</span><b>28 €</b></div>
       </div>
       <div class="tabp" id="t-desserts" role="tabpanel" aria-labelledby="tab-t-desserts">
-        <div class="ligne"><span>Dame blanche, chocolat chaud, chantilly maison</span><b>10</b></div>
-        <div class="ligne"><span>Crème brûlée</span><b>12</b></div>
-        <div class="ligne"><span>Brioche perdue à l'ananas confit, la glace préférée de Laure</span><b>12</b></div>
-        <div class="ligne"><span>Café gourmand</span><b>15</b></div>
+        <div class="ligne"><span>Dame blanche, chocolat chaud, chantilly maison</span><b>10 €</b></div>
+        <div class="ligne"><span>Crème brûlée</span><b>12 €</b></div>
+        <div class="ligne"><span>Brioche perdue à l'ananas confit, la glace préférée de Laure</span><b>12 €</b></div>
+        <div class="ligne"><span>Café gourmand</span><b>15 €</b></div>
       </div>
       <a href="/carte/" class="btn btn-ligne">Voir toute la carte</a>
     </div>
@@ -236,13 +239,14 @@
 <section class="faq" id="faq">
   <div class="wrap-s">
     <div class="head-c reveal"><p class="label">Questions fréquentes</p><h2>Bon à <em>savoir</em></h2></div>
-    <details class="reveal"><summary>Le Bambois est-il ouvert le lundi ?</summary><p>Non, le restaurant est fermé le lundi. Il est ouvert le mardi, jeudi et vendredi de 11h à 15h et de 18h à 23h, et le mercredi, samedi et dimanche de 11h à 23h.</p></details>
-    <details class="reveal"><summary>Comment réserver une table au Bambois ?</summary><p>Vous pouvez réserver en ligne directement sur le site, via le bouton « Réserver une table », ou par téléphone au 071 18 69 82.</p></details>
-    <details class="reveal"><summary>Où se trouve le restaurant ?</summary><p>Le Bambois se trouve Rue de la Plage 97 à 5070 Fosses-la-Ville, au bord du lac de Bambois, dans la province de Namur, à environ 8 minutes de la sortie 14 de l'autoroute E42.</p></details>
-    <details class="reveal"><summary>Y a-t-il une terrasse ?</summary><p>Oui, le Bambois dispose d'une terrasse au bord du lac de Bambois, idéale aux beaux jours pour un repas, un verre ou une planche à partager.</p></details>
-    <details class="reveal"><summary>Y a-t-il des plats végétariens et un menu enfant ?</summary><p>Oui, la carte propose des plats végétariens (croquettes de chou-fleur et basilic, palet de céleri-rave) et des plats enfants à 12 €.</p></details>
-    <details class="reveal"><summary>Peut-on privatiser une salle pour un groupe ou une réunion ?</summary><p>Oui. Deux salons accueillent jusqu'à 10 personnes et la grande salle, équipée d'un écran, jusqu'à 30 personnes, avec ou sans service traiteur. <a href="/lieu/">Découvrir les salons</a>.</p></details>
-    <details class="reveal"><summary>Peut-on dormir à proximité ?</summary><p>Oui, le Domaine du Pré Mathy à Lesve, à quelques minutes, propose des Tiny Houses avec jacuzzi ou bain nordique, des gîtes, des chambres d'hôte et des écuries. <a href="/logements/">Voir les logements</a>.</p></details>
+    <details class="reveal"><summary>Le Bambois est-il ouvert le lundi ?</summary><p>Non, le restaurant est fermé le lundi. Il est ouvert le mardi, jeudi et vendredi de 11h à 15h et de 18h à 23h, et le mercredi, samedi et dimanche de 11h à 23h.</p></details>
+    <details class="reveal"><summary>Comment réserver une table au Bambois ?</summary><p>Vous pouvez réserver en ligne directement sur le site, via le bouton « Réserver une table », ou par téléphone au 071 18 69 82.</p></details>
+    <details class="reveal"><summary>Où se trouve le restaurant ?</summary><p>Le Bambois se trouve Rue de la Plage 97 à 5070 Fosses-la-Ville, au bord du lac de Bambois, dans la province de Namur, à environ 8 minutes de la sortie 14 de l'autoroute E42.</p></details>
+    <details class="reveal"><summary>Y a-t-il une terrasse ?</summary><p>Oui, le Bambois dispose d'une terrasse au bord du lac de Bambois, idéale aux beaux jours pour un repas, un verre ou une planche à partager.</p></details>
+    <details class="reveal"><summary>Y a-t-il des plats végétariens et un menu enfant ?</summary><p>Oui, la carte propose des plats végétariens (croquettes de chou-fleur et basilic, palet de céleri-rave) et des plats enfants à 12 €.</p></details>
+    <details class="reveal"><summary>Peut-on privatiser une salle pour un groupe ou une réunion ?</summary><p>Oui. Deux salons accueillent jusqu'à 10 personnes et la grande salle, équipée d'un écran, jusqu'à 30 personnes, avec ou sans service traiteur. <a href="/lieu/">Découvrir les salons</a>.</p></details>
+    <details class="reveal"><summary>Peut-on dormir à proximité ?</summary><p>Oui, le Domaine du Pré Mathy à Lesve, à quelques minutes, propose des Tiny Houses avec jacuzzi ou bain nordique, des gîtes, des chambres d'hôte et des écuries. <a href="/logements/">Voir les logements</a>.</p></details>
+    <button class="faq-plus lien" type="button" hidden>Voir toutes les questions</button>
   </div>
 </section>
 <section class="infos2" id="infos">
@@ -279,7 +283,7 @@
     </div>
   </div>
 </section>
-<section class="journal">
+<section class="journal compact">
   <div class="wrap">
     <div class="head-c reveal"><p class="label">Le journal</p><h2>Les nouvelles <em>de la maison</em></h2></div>
     <div class="art-grid"><a class="art-card reveal" href="/articles/la-gourmandise-est-tres-joli-defaut/">

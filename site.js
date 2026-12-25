@@ -1,16 +1,38 @@
 // ---------- Sécurité : le site ne peut pas être affiché dans une fenêtre d'un autre site ----------
 (function(){if(window.top!==window.self){try{void window.top.location.href}catch(e){window.top.location=window.self.location.href}}})();
 
-// ---------- En-tête ----------
-const header=document.querySelector('header');
-const onScroll=()=>header.classList.toggle('solid',scrollY>80);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const racine=document.documentElement;racine.classList.add('js');
+const TEL=matchMedia('(max-width:700px)');
 
-// ---------- Menu mobile ----------
-const mnav=document.querySelector('.mobile-nav');
-document.querySelector('.burger')?.addEventListener('click',()=>mnav.classList.add('open'));
-mnav?.querySelector('.x').addEventListener('click',()=>mnav.classList.remove('open'));
-mnav?.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>mnav.classList.remove('open')));
+// ---------- Fenêtres ouvertes (menu, réservation, croquis) : la page derrière ne défile plus ----------
+let verrous=0;
+const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));racine.classList.toggle('verrou',verrous>0);};
+
+// ---------- En-tête, et fond de page accordé à la section affichée ----------
+const header=document.querySelector('header');
+const SOMBRES='.hero,.page-hero,.carte2,.sejour,footer';
+const blocs=[...document.querySelectorAll('main>*,body>footer')];
+const fond=()=>{
+  const y=scrollY<10?1:innerHeight-2;let sombre=scrollY>=10;
+  for(const b of blocs){const r=b.getBoundingClientRect();if(r.top<=y&&r.bottom>y){sombre=b.matches(SOMBRES);break;}}
+  racine.classList.toggle('fond-clair',!sombre);
+};
+let tic=false;
+const onScroll=()=>{header.classList.toggle('solid',scrollY>80);if(!tic){tic=true;requestAnimationFrame(()=>{tic=false;fond();});}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
+
+// ---------- Menu (téléphone et tablette) ----------
+const mnav=document.querySelector('.mobile-nav'),burger=document.querySelector('.burger');
+if(mnav&&burger){
+  const ouvrir=()=>{if(mnav.classList.contains('open'))return;mnav.inert=false;mnav.scrollTop=0;mnav.classList.add('open');burger.setAttribute('aria-expanded','true');verrou(true);setTimeout(()=>mnav.querySelector('.x').focus({preventScroll:true}),80);};
+  const fermer=(retour=true)=>{if(!mnav.classList.contains('open'))return;mnav.classList.remove('open');mnav.inert=true;burger.setAttribute('aria-expanded','false');verrou(false);if(retour)burger.focus({preventScroll:true});};
+  burger.addEventListener('click',ouvrir);
+  mnav.querySelector('.x').addEventListener('click',()=>fermer());
+  mnav.querySelectorAll('a,[data-resa]').forEach(a=>a.addEventListener('click',()=>fermer(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});
+  matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)fermer(false);});
+  addEventListener('pageshow',e=>{if(e.persisted)fermer(false);});
+}
 
 // ---------- Réservation en ligne (Barestho, le système déjà utilisé par le restaurant) ----------
 const RESA_URL='https://lebamboischezgeorgette.reservation.barestho.com/?view=popup&primary-color=%23b08a50&secondary-color=%23171513&text-color=%23FFFFFF&barestho-logo=%23252332&barestho-alternate=false';
@@ -35,8 +57,8 @@ const loadResa=()=>{if(resaLoaded)return;resaLoaded=true;const fr=resa.querySele
   const f=document.createElement('iframe');f.src=RESA_URL;f.title='Réservation en ligne Barestho';f.onload=()=>fr.querySelector('.resa-load')?.remove();fr.appendChild(f);};
 resa.querySelector('[data-ok]').addEventListener('click',()=>{try{localStorage.setItem(CLE,'1')}catch(e){}loadResa();});
 const openResa=()=>{lastFocus=document.activeElement;if(accord())loadResa();
-  resa.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
-const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');document.body.style.overflow='';lastFocus?.focus?.();};
+  resa.classList.add('open');verrou(true);setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
+const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');verrou(false);lastFocus?.focus?.();};
 document.querySelectorAll('[data-resa]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openResa();}));
 resa.querySelector('.resa-x').onclick=closeResa;
 resa.addEventListener('click',e=>{if(e.target===resa)closeResa();});
@@ -62,7 +84,7 @@ if(slides.length>1){let s=0,timer=null;
   const step=()=>{slides[s].classList.remove('on');dots[s]?.classList.remove('on');s=(s+1)%slides.length;slides[s].classList.add('on');dots[s]?.classList.add('on');};
   const play=()=>{timer=setInterval(step,6000);},stop=()=>{clearInterval(timer);timer=null;};
   const pb=document.querySelector('.hero .pause');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();else pb?.setAttribute('aria-pressed','true');
+  play();
   pb?.addEventListener('click',()=>{if(timer){stop();pb.setAttribute('aria-pressed','true');pb.setAttribute('aria-label','Relancer le diaporama');}else{play();pb.setAttribute('aria-pressed','false');pb.setAttribute('aria-label','Mettre le diaporama en pause');}});}
 
 // ---------- Panneaux « esprit de la maison » ----------
@@ -112,6 +134,26 @@ if(catLinks.length){
   document.querySelectorAll('.menu-full section').forEach(s=>so.observe(s));
 }
 
+// ---------- Questions fréquentes : sur téléphone, les quatre premières puis « voir toutes les questions » ----------
+document.querySelectorAll('.faq-plus').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>{const f=b.closest('.faq');f.classList.add('tout');f.querySelectorAll('details')[4]?.querySelector('summary').focus();});});
+
+// ---------- La carte sur téléphone : catégories repliables ----------
+(function(){
+  const secs=[...document.querySelectorAll('.menu-full section')];if(!secs.length||!TEL.matches)return;
+  const regler=(s,ouvert)=>{s.classList.toggle('replie',!ouvert);s.querySelector('.cat-btn').setAttribute('aria-expanded',ouvert);};
+  secs.forEach(s=>{const h=s.querySelector('h2'),n=s.querySelectorAll('.item').length;
+    h.innerHTML=`<button class="cat-btn" type="button" aria-expanded="false">${h.textContent}<small>${n} choix</small></button>`;
+    s.classList.add('replie','in');h.firstChild.addEventListener('click',()=>regler(s,s.classList.contains('replie')));});
+  const cible=()=>secs.find(s=>'#'+s.id===location.hash);
+  regler(cible()||secs[0],true);
+  const aller=s=>{regler(s,true);requestAnimationFrame(()=>s.scrollIntoView({block:'start'}));};
+  addEventListener('hashchange',()=>{const s=cible();if(s)aller(s);});
+  document.querySelectorAll('.cat-nav a').forEach(a=>a.addEventListener('click',e=>{const s=secs.find(x=>'#'+x.id===a.getAttribute('href'));if(s){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));aller(s);}}));
+  const tout=document.createElement('button');tout.type='button';tout.className='tout-deplier';tout.textContent='Tout déplier';
+  tout.addEventListener('click',()=>{const ouvrir=secs.some(s=>s.classList.contains('replie'));secs.forEach(s=>regler(s,ouvrir));tout.textContent=ouvrir?'Tout replier':'Tout déplier';});
+  secs[0].before(tout);
+})();
+
 // ---------- Apparition douce ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -129,8 +171,8 @@ addEventListener('message',e=>{if(e.origin.includes('barestho.com')&&e.data&&e.d
   document.body.appendChild(p);
   const f=p.querySelector('iframe');let i=0;
   const go=k=>{i=(k+ids.length)%ids.length;f.src='/carnet/?embed#'+ids[i];};
-  const open=id=>{go(ids.indexOf(id));p.classList.add('open');document.body.style.overflow='hidden';p.querySelector('.carnet-x').focus();};
-  const close=()=>{p.classList.remove('open');document.body.style.overflow='';f.src='about:blank';};
+  const open=id=>{go(ids.indexOf(id));if(!p.classList.contains('open'))verrou(true);p.classList.add('open');p.querySelector('.carnet-x').focus();};
+  const close=()=>{if(!p.classList.contains('open'))return;p.classList.remove('open');verrou(false);f.src='about:blank';};
   btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b.dataset.carnetOpen);}));
   document.querySelectorAll('[data-carnet]').forEach(r=>r.addEventListener('click',()=>open(r.dataset.carnet)));
   p.querySelector('.carnet-x').onclick=close;p.querySelector('.cp').onclick=()=>go(i-1);p.querySelector('.cn').onclick=()=>go(i+1);

@@ -46,12 +46,19 @@ h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hw{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;fill:#2d2824}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #cats{min-height:50px}#menu{min-height:56px}
 @media(max-width:1039px){html:not(.embed) .txt{min-height:254px}}
 h1.pg{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0}
 .txt h2.nom{font-size:clamp(26px,3.6vw,42px);margin:4px 0 8px}
-.after h2.tous{margin-top:56px}
+.tous-d{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tous-d summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.tous-d summary::-webkit-details-marker{display:none}
+.tous-d summary span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.tous-d[open] summary span{display:none}
+.tous-d[open]{padding-bottom:26px}
+.after h2.tous{margin:0;font-size:clamp(22px,3vw,30px)}
+body{font-variant-numeric:lining-nums}
+html:not(.embed){background:var(--bg);overscroll-behavior-y:none}
 .tous-intro{color:var(--soft);max-width:70ch;margin-top:10px}.tous-intro a,.tous-liens a{color:var(--acc)}
 .tous-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 40px;margin-top:26px;max-width:1300px}
 .tous-grid h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--acc)}
@@ -108,7 +115,6 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
 @media(min-width:1040px){.stage{--chrome:262px}.main{grid-template-columns:minmax(0,1.9fr) minmax(280px,.8fr);gap:40px}}
 @media(max-width:600px){.tag{display:none}.txt p{font-size:15px}.txt .hint{display:none}.stage{--chrome:452px}}
-@media (prefers-reduced-motion:reduce){.scroll{height:auto}.stage{position:static;height:auto;min-height:calc(100svh/var(--z))}}
 </style>
 <main id="contenu"><section class="scroll" id="scroll">
  <div class="stage">
@@ -157,10 +163,10 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
   <div><b>Ce qu'il y a dans l'assiette</b><span>Les annotations vous disent ce qui compose le plat avant de le commander.</span></div>
   <div><b>Une table vous attend</b><span><a href="/carte/" style="color:var(--acc)">Voir la carte complète</a> · <a href="/#reserver" style="color:var(--acc)">Réserver une table</a></span></div>
  </div>
- <h2 class="tous">Les 55 croquis du carnet</h2>
+ <details class="tous-d"><summary><h2 class="tous">Les 55 croquis du carnet</h2><span>Voir la liste</span></summary>
  <p class="tous-intro">Tous les plats de <a href="/carte/">la carte du Bambois</a>, restaurant au bord du lac de Bambois à Fosses-la-Ville. Choisissez un plat pour voir son croquis se dessiner.</p>
  <div class="tous-grid"><div><h3>À partager</h3><ul><li><a href="#planche-mixte">Planche mixte de charcuteries, fromages et mini croquettes de crevettes</a><span>30 €</span></li><li><a href="#crevettes-nobashi">Crevettes Nobashi, sauces surprises</a><span>17 €</span></li><li><a href="#chinoiseries">Planche de chinoiseries frites et croquettes maison</a><span>20 €</span></li><li><a href="#bruschetta">Bruschetta de Mamy au jambon de Parme</a><span>18 €</span></li></ul></div><div><h3>Entrées froides</h3><ul><li><a href="#saumon-fume">Saumon fumé de chez Dawagne</a><span>22 €</span></li><li><a href="#carpaccio-boeuf">Carpaccio de bœuf</a><span>22 €</span></li><li><a href="#carpaccio-holstein">Carpaccio de Holstein maturé, légèrement fumé</a><span>22 €</span></li><li><a href="#foie-gras-maison">Foie gras maison</a><span>21 €</span></li></ul></div><div><h3>Entrées chaudes</h3><ul><li><a href="#fondus-fromage">Fondus au fromage</a><span>17 €</span></li><li><a href="#croquettes-crevettes">Croquettes de crevettes de la mer du Nord</a><span>24 €</span></li><li><a href="#duo-croquettes">Duo de croquettes mixte</a><span>20 €</span></li><li><a href="#scampis-ail-creme">Scampis ail-crème</a><span>21 €</span></li><li><a href="#ravioles-homard">Ravioles de homard</a><span>29 €</span></li><li><a href="#croquette-chou-fleur">Croquette de chou-fleur et basilic</a><span>15 €</span></li></ul></div><div><h3>Plats</h3><ul><li><a href="#tartare">Tartare de bœuf Périgourdin</a><span>27 €</span></li><li><a href="#vol-au-vent">Vol-au-vent</a><span>23 €</span></li><li><a href="#souris-agneau">Souris d&#x27;agneau, jus au thym</a><span>35 €</span></li><li><a href="#lapin-pruneaux">Lapin aux pruneaux</a><span>23 €</span></li><li><a href="#jambonneau">Jambonneau sauce dijonnaise</a><span>29 €</span></li><li><a href="#americain">Américain</a><span>24 €</span></li><li><a href="#joues-boeuf">Joues de bœuf confites au pain d&#x27;épices</a><span>27 €</span></li><li><a href="#hamburger-mer">Hamburger de la mer</a><span>22 €</span></li><li><a href="#hamburger-angus">Hamburger d&#x27;Angus beef</a><span>25 €</span></li><li><a href="#ris-de-veau">Ris de veau</a><span>40 €</span></li><li><a href="#entrecote">Entrecôte sélection du jour, 350 g</a><span>39 €</span></li><li><a href="#filet-rossini">Filet pur de bœuf Rossini, 350 g</a><span>41 €</span></li><li><a href="#piece-angus">Pièce de bœuf d&#x27;Angus irlandais, 250 g</a><span>25 €</span></li><li><a href="#boulettes-tomates">Boulettes tomates</a><span>22 €</span></li></ul></div><div><h3>Pâtes</h3><ul><li><a href="#pate-crudaiola">Pâtes Crudaiola</a><span>22 €</span></li><li><a href="#pate-volaille-wok">Pâtes à la volaille, comme un wok</a><span>22 €</span></li><li><a href="#spaghetti-bolognaise">Spaghetti bolognaise</a><span>20 €</span></li></ul></div><div><h3>Poissons</h3><ul><li><a href="#filet-saumon">Filet de saumon, béarnaise</a><span>27 €</span></li><li><a href="#cassolette-mer">Cassolette de la mer</a><span>32 €</span></li><li><a href="#cabillaud-florentine">Cœur de cabillaud Florentine</a><span>34 €</span></li><li><a href="#thon-rouge">Pavé de thon rouge</a><span>28 €</span></li></ul></div><div><h3>Végétariens</h3><ul><li><a href="#croquettes-chou-fleur-risotto">Croquettes de chou-fleur et basilic</a><span>20 €</span></li><li><a href="#palet-celeri">Palet de céleri-rave</a><span>20 €</span></li></ul></div><div><h3>Salades</h3><ul><li><a href="#salade-mer">Salade de la mer</a><span>27 €</span></li><li><a href="#salade-caesar">Salade César</a><span>24 €</span></li><li><a href="#salade-chevre">Salade de chèvre</a><span>24 €</span></li><li><a href="#salade-butternut">Salade de butternut</a><span>23 €</span></li></ul></div><div><h3>Desserts</h3><ul><li><a href="#dame-blanche">Dame blanche</a><span>10 €</span></li><li><a href="#mousse-chocolat">Mousse au chocolat tradition</a><span>12 €</span></li><li><a href="#brioche-perdue">Brioche perdue à l&#x27;ananas confit</a><span>12 €</span></li><li><a href="#creme-brulee">Crème brûlée</a><span>12 €</span></li><li><a href="#tartelette-pommes">Tartelette fine aux pommes</a><span>13 €</span></li><li><a href="#craquant-meringue">Craquant de meringue</a><span>13 €</span></li><li><a href="#moelleux-chocolat">Moelleux au chocolat</a><span>12 €</span></li><li><a href="#cafe-gourmand">Café gourmand</a><span>15 €</span></li><li><a href="#assiette-fromages">Assiette de fromages fermiers belges et français</a><span>14,50 €</span></li><li><a href="#dessert-du-jour">Dessert du jour de notre pâtissière</a><span>12 €</span></li></ul></div><div><h3>Pour les enfants</h3><ul><li><a href="#enfant-poulet">Filet de poulet</a><span>12 €</span></li><li><a href="#enfant-boulette">Boulettes sauce tomate</a><span>12 €</span></li><li><a href="#enfant-vol-au-vent">Vol-au-vent de volaille maison</a><span>12 €</span></li><li><a href="#enfant-tagliatelle">Tagliatelles jambon-fromage</a><span>12 €</span></li></ul></div></div>
- <p class="tous-liens"><a href="/">Accueil</a> · <a href="/carte/">La carte</a> · <a href="/lieu/">Les salons</a> · <a href="/histoire/">Notre histoire</a> · <a href="/contact/">Contact &amp; accès</a></p>
+ <p class="tous-liens"><a href="/">Accueil</a> · <a href="/carte/">La carte</a> · <a href="/lieu/">Les salons</a> · <a href="/histoire/">Notre histoire</a> · <a href="/contact/">Contact &amp; accès</a></p></details>
  <p class="note"><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · Site conçu et réalisé par Nicolas Dozot.<br>Croquis d'illustration : le dressage réel peut varier selon la saison et l'arrivage. Les prix sont ceux de la carte en vigueur.</p>
 </section></main>
 
@@ -170,7 +176,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
 {
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const E=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=false;
 const INK='#2d2824',PALE='#b9ac97',PI=Math.PI,clamp=x=>x<0?0:x>1?1:x;
 const pen=$('pen'),notes=$('notes'),wa=$('wa'),wb=$('wb'),un=$('un'),defs=$('defs'),wdefs=$('wdefs');
 const lines=[],washes=[],texts=[];let cid=0,wn=0,gid=0;
