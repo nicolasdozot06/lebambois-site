@@ -68,26 +68,27 @@ html:not(.embed){background:var(--bg);overscroll-behavior-y:none}
 .tous-liens{margin-top:30px;font-size:14px;color:var(--soft)}
 a.logo,a.logo:visited{color:var(--ink,#f3ede2)}
 @media(max-width:600px){header a.tag{display:inline-block!important;font-size:12px;padding:6px 10px}a.logo small{display:none}a.logo img{width:38px;height:38px}}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+#play{min-width:13.5em}
 </style>
 <style>
-html.embed .scroll{height:auto}
 .price{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 html.embed .stage{position:static;height:calc(100svh/var(--z));padding:10px 14px}
-html.embed header,html.embed .menu,html.embed .hint,html.embed .after{display:none!important}
+html.embed header,html.embed .menu,html.embed .after{display:none!important}
 html.embed body{background:transparent;overflow:hidden}
 html.mini .txt{display:none}
 html.mini .main{grid-template-columns:1fr!important}
 html.mini .stage{--chrome:40px!important}
 </style>
-<script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');
-var last='';setInterval(function(){var n=document.getElementById('name'),b=document.getElementById('play');if(n&&b&&n.textContent&&n.textContent+location.hash!==last){last=n.textContent+location.hash;setTimeout(function(){b.click()},300)}},250);}})();</script>
+<script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');}})();</script>
 <style>:root{--z:1}@media (min-width:1024px){:root:not(.embed){zoom:.85;--z:.85}}</style>
 </head>
 <body>
 
 <style>
-.scroll{height:calc(440vh/var(--z))}
-.stage{position:sticky;top:0;height:calc(100svh/var(--z));display:flex;flex-direction:column;padding:16px clamp(16px,3vw,40px) 18px;--chrome:470px}
+.scroll{height:auto}
+.stage{position:static;height:calc(100svh/var(--z));display:flex;flex-direction:column;padding:16px clamp(16px,3vw,40px) 18px;--chrome:470px}
 .menu{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;flex:none;scrollbar-width:thin}
 .menu button{flex:none;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;color:var(--soft);text-align:left;line-height:1.2}
 .menu.cats{padding:10px 0 0}.menu.cats button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 10px;min-height:40px;background:none}.menu.cats button[aria-current=true]{border-bottom-color:var(--acc);background:none}
@@ -140,8 +141,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
     <div class="cat" id="cat"></div>
     <h2 id="name" class="nom"></h2>
     <p id="desc"></p>
-    <div class="row"><span class="price" id="price"></span><button class="btn" id="play">Dessiner le plat</button></div>
-    <p class="hint">Faites défiler la page : le croquis se trace sous vos yeux.</p>
+    <div class="row"><span class="price" id="price"></span><button class="btn" id="play" disabled>Le croquis se dessine…</button></div>
     <div class="step"><span id="cap">L'assiette</span><span class="bar"><i id="bar"></i></span></div>
    </div>
   </div>
@@ -2370,7 +2370,8 @@ const DISHES=ORDER.map(x=>typeof x==='string'?{id:x,...HAND[x]}:HF[x.id]?{...x,b
 const CATS=[...new Set(DISHES.map(d=>d.cat))];
 const cap=$('cap'),bar=$('bar'),sec=$('scroll'),menu=$('menu'),cats=$('cats');
 cats.innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join('');
-let D=null,cur=-1,t0=0,play=null,held=null;
+let D=null,cur=-1,play=null,fini=false,vu=!('IntersectionObserver' in window);
+const pb=$('play'),etat=()=>{pb.disabled=!fini;pb.textContent=fini?'Revoir le dessin':'Le croquis se dessine…'};
 function listCat(c){menu.innerHTML=DISHES.filter(d=>d.cat===c).map(d=>`<button data-id="${d.id}">${d.short}</button>`).join('');for(const b of cats.children)b.setAttribute('aria-current',b.dataset.c===c);for(const b of menu.children)b.setAttribute('aria-current',!!D&&b.dataset.id===D.id)}
 function show(id){
  const d=DISHES.find(x=>x.id===id)||DISHES[0];if(d===D)return;D=d;
@@ -2378,7 +2379,7 @@ function show(id){
  d.build(kit());window.__DUR=simultane(6500);
  $('cat').textContent=d.cat;$('name').textContent=d.name;$('desc').textContent=d.desc;$('price').textContent=d.price;
  $('sk').setAttribute('aria-label','Croquis annoté à la main : '+d.name);listCat(d.cat);
- cur=-1;play=null;held=null;t0=performance.now();if(!reduce)scrollTo(0,0)}
+ cur=-1;play=null;fini=false;etat();scrollTo(0,0)}
 
 function simultane(target){
   const all=[...lines,...washes,...texts];if(!all.length)return target;
@@ -2395,16 +2396,15 @@ function render(p){
  for(const w of washes){const v=(w.o*clamp((p-w.a)/(w.b-w.a))).toFixed(3);if(v!==w.v){w.v=v;w.e.setAttribute('opacity',v)}}
  for(const t of texts)t.r.setAttribute('width',(t.w*clamp((p-t.a)/(t.b-t.a))).toFixed(1));
  const c=D.caps.find(c=>p<c[0])[1];if(cap.textContent!==c)cap.textContent=c;bar.style.width=(p*100).toFixed(1)+'%'}
-const sprog=()=>{const r=sec.getBoundingClientRect(),h=r.height-innerHeight;return h>0?clamp(-r.top/h):0};
 function target(now){
- if(reduce)return 1;
- if(window.__hold!=null)return window.__hold;
- const s=sprog();
- if(play!==null){const q=(now-play)/(window.__DUR||6500);if(q>=1){play=null;held=s}else return q}
- if(held!==null){if(Math.abs(s-held)>.015)held=null;else return 1}
- return (.16+.84*s)*Math.min(1,(now-t0)/1600)}
+ if(!vu)return 0;
+ if(play===null)play=now+350;
+ const q=(now-play)/(window.__DUR||6500);
+ if(q>=1){if(!fini){fini=true;etat()}return 1}
+ return q<0?0:q}
 function loop(now){if(D){const t=target(now),n=cur<0?t:(play!==null?t:cur+(t-cur)*.2);if(Math.abs(n-cur)>.0004){cur=n;render(cur)}}requestAnimationFrame(loop)}
-$('play').addEventListener('click',()=>{held=null;play=performance.now()});
+pb.addEventListener('click',()=>{if(fini){fini=false;etat();play=performance.now()+150}});
+if(!vu)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){vu=true;o.disconnect()}},{threshold:.3}).observe(document.querySelector('.paper'));
 const go=id=>{try{location.hash=id}catch(_){}show(id)};
 menu.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
 cats.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(DISHES.find(d=>d.cat===b.dataset.c).id)});

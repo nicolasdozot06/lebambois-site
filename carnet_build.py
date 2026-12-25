@@ -122,18 +122,36 @@ s = s.replace('<link rel="stylesheet" href="/fonts/fonts.css">', '<link rel="pre
 
 # --- mode intégré
 embed = '''<style>
-html.embed .scroll{height:auto}
 .price{font-variant-numeric:lining-nums;font-feature-settings:\"lnum\" 1}
 html.embed .stage{position:static;height:100svh;padding:10px 14px}
-html.embed header,html.embed .menu,html.embed .hint,html.embed .after{display:none!important}
+html.embed header,html.embed .menu,html.embed .after{display:none!important}
 html.embed body{background:transparent;overflow:hidden}
 html.mini .txt{display:none}
 html.mini .main{grid-template-columns:1fr!important}
 html.mini .stage{--chrome:40px!important}
 </style>
-<script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');
-var last='';setInterval(function(){var n=document.getElementById('name'),b=document.getElementById('play');if(n&&b&&n.textContent&&n.textContent+location.hash!==last){last=n.textContent+location.hash;setTimeout(function(){b.click()},300)}},250);}})();</script>
+<script>(function(){var q=new URLSearchParams(location.search).get('embed');if(q!==null){document.documentElement.classList.add('embed');if(q==='mini')document.documentElement.classList.add('mini');}})();</script>
 '''
+# --- Le croquis se dessine tout seul, du début à la fin, dès qu'il est à l'écran (demande du client).
+#     Le défilement de la page ne pilote plus le dessin : on ne peut ni l'arrêter ni le faire reculer.
+#     À la fin, le bouton permet seulement de le revoir.
+def _swap(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:60])
+    s = s.replace(old, new, 1)
+_swap("let D=null,cur=-1,t0=0,play=null,held=null;", "let D=null,cur=-1,play=null,fini=false,vu=!('IntersectionObserver' in window);\nconst pb=$('play'),etat=()=>{pb.disabled=!fini;pb.textContent=fini?'Revoir le dessin':'Le croquis se dessine…'};")
+_swap("cur=-1;play=null;held=null;t0=performance.now();if(!reduce)scrollTo(0,0)}", "cur=-1;play=null;fini=false;etat();scrollTo(0,0)}")
+s, _n = re.subn(r"const sprog=\(\)=>\{.*?\};\nfunction target\(now\)\{.*?\(now-t0\)/1600\)\}",
+    "function target(now){\n if(!vu)return 0;\n if(play===null)play=now+350;\n const q=(now-play)/(window.__DUR||6500);\n if(q>=1){if(!fini){fini=true;etat()}return 1}\n return q<0?0:q}", s, flags=re.S)
+assert _n == 1, _n
+_swap("$('play').addEventListener('click',()=>{held=null;play=performance.now()});", "pb.addEventListener('click',()=>{if(fini){fini=false;etat();play=performance.now()+150}});\nif(!vu)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){vu=true;o.disconnect()}},{threshold:.3}).observe(document.querySelector('.paper'));")
+_swap('<button class="btn" id="play">Dessiner le plat</button>', '<button class="btn" id="play" disabled>Le croquis se dessine…</button>')
+_swap('    <p class="hint">Faites défiler la page : le croquis se trace sous vos yeux.</p>\n', '')
+s, _n = re.subn(r"\.scroll\{height:[^}]*\}", ".scroll{height:auto}", s, count=1); assert _n == 1
+_swap(".stage{position:sticky;top:0;", ".stage{position:static;")
+s = s.replace('</style>', '.btn:disabled{opacity:.6;cursor:default}\n.btn:disabled:hover{border-color:var(--line)}\n#play{min-width:13.5em}\n</style>', 1)
+assert "sprog" not in s and "held" not in s.split("<script>")[-1], "restes de l'ancien pilotage par défilement"
+
 _r = "const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;"
 assert _r in s
 s = s.replace(_r, "const reduce=false;", 1)
