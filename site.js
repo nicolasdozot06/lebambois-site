@@ -9,24 +9,22 @@ let verrous=0;
 const derriere=[...document.querySelectorAll('.skip,header,main,body>footer')];   // ce qui devient inatteignable (clavier, lecteur d'écran) derrière une fenêtre
 const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));const v=verrous>0;racine.classList.toggle('verrou',v);derriere.forEach(e=>{e.inert=v;});};
 
-// ---------- En-tête, et fond de page accordé à la section affichée ----------
+// Une fenêtre fermée est retirée de l'affichage (attribut hidden) : Safari sur iPhone colore ses barres d'après les éléments fixes
+// présents dans la page, même invisibles. On la remet le temps de son animation d'ouverture ou de fermeture.
+const montrer=el=>{clearTimeout(el._fin);el.hidden=false;void el.offsetWidth;el.classList.add('open');};
+const cacher=(el,ms)=>{el.classList.remove('open');clearTimeout(el._fin);el._fin=setTimeout(()=>{if(!el.classList.contains('open'))el.hidden=true;},ms);};
+
+// ---------- En-tête : pleine dès qu'on défile (tout de suite sur téléphone et tablette, après 80 px sur ordinateur) ----------
 const header=document.querySelector('header');
-const SOMBRES='.hero,.page-hero,footer';
-const blocs=[...document.querySelectorAll('main>*,body>footer')];
-const fond=()=>{
-  const y=scrollY<10?1:innerHeight-2;let sombre=scrollY>=10;
-  for(const b of blocs){const r=b.getBoundingClientRect();if(r.top<=y&&r.bottom>y){sombre=b.matches(SOMBRES);break;}}
-  racine.classList.toggle('fond-clair',!sombre);
-};
-let tic=false;
-const onScroll=()=>{header.classList.toggle('solid',scrollY>80);if(!tic){tic=true;requestAnimationFrame(()=>{tic=false;fond();});}};
+const TACTILE=matchMedia('(max-width:1000px)');
+const onScroll=()=>header.classList.toggle('solid',scrollY>(TACTILE.matches?8:80));
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
 
 // ---------- Menu (téléphone et tablette) ----------
 const mnav=document.querySelector('.mobile-nav'),burger=document.querySelector('.burger');
 if(mnav&&burger){
-  const ouvrir=()=>{if(mnav.classList.contains('open'))return;mnav.inert=false;mnav.scrollTop=0;mnav.classList.add('open');burger.setAttribute('aria-expanded','true');verrou(true);setTimeout(()=>mnav.querySelector('.x').focus({preventScroll:true}),80);};
-  const fermer=(retour=true)=>{if(!mnav.classList.contains('open'))return;mnav.classList.remove('open');mnav.inert=true;burger.setAttribute('aria-expanded','false');verrou(false);if(retour)burger.focus({preventScroll:true});};
+  const ouvrir=()=>{if(mnav.classList.contains('open'))return;mnav.inert=false;montrer(mnav);mnav.scrollTop=0;burger.setAttribute('aria-expanded','true');verrou(true);setTimeout(()=>mnav.querySelector('.x').focus({preventScroll:true}),80);};
+  const fermer=(retour=true)=>{if(!mnav.classList.contains('open'))return;cacher(mnav,750);mnav.inert=true;burger.setAttribute('aria-expanded','false');verrou(false);if(retour)burger.focus({preventScroll:true});};
   burger.addEventListener('click',ouvrir);
   mnav.querySelector('.x').addEventListener('click',()=>fermer());
   mnav.querySelectorAll('a,[data-resa]').forEach(a=>a.addEventListener('click',()=>fermer(false)));
@@ -50,7 +48,7 @@ resa.innerHTML=`<div class="resa-box" role="dialog" aria-modal="true" aria-label
   </div>
   <p class="resa-foot">Un groupe de plus de 10 personnes ? Appelez-nous au <a href="tel:+3271186982">071 18 69 82</a></p>
 </div>`;
-resa.inert=true;   // fermée : hors d'atteinte du clavier
+resa.inert=true;resa.hidden=true;   // fermée : hors d'atteinte du clavier et retirée de l'affichage
 document.body.appendChild(resa);
 let resaLoaded=false,lastFocus=null;
 const CLE='bambois-resa-ok';
@@ -59,8 +57,8 @@ const loadResa=()=>{if(resaLoaded)return;resaLoaded=true;const fr=resa.querySele
   const f=document.createElement('iframe');f.src=RESA_URL;f.title='Réservation en ligne Barestho';f.onload=()=>fr.querySelector('.resa-load')?.remove();fr.appendChild(f);};
 resa.querySelector('[data-ok]').addEventListener('click',()=>{try{localStorage.setItem(CLE,'1')}catch(e){}loadResa();});
 const openResa=()=>{lastFocus=document.activeElement;if(accord())loadResa();
-  if(resa.classList.contains('open'))return;resa.inert=false;resa.classList.add('open');verrou(true);setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
-const closeResa=()=>{if(!resa.classList.contains('open'))return;resa.classList.remove('open');resa.inert=true;verrou(false);lastFocus?.focus?.();};
+  if(resa.classList.contains('open'))return;resa.inert=false;montrer(resa);verrou(true);setTimeout(()=>(resa.querySelector('[data-ok]:not([hidden])')||resa.querySelector('.resa-x')).focus(),50);};
+const closeResa=()=>{if(!resa.classList.contains('open'))return;cacher(resa,600);resa.inert=true;verrou(false);lastFocus?.focus?.();};
 document.querySelectorAll('[data-resa]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openResa();}));
 resa.querySelector('.resa-x').onclick=closeResa;
 resa.addEventListener('click',e=>{if(e.target===resa)closeResa();});

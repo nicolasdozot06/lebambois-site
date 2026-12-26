@@ -72,7 +72,7 @@ def header(active):
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
-<div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert>
+<div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert hidden>
   <button class="x" aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <nav aria-label="Menu principal">
   <a href="/"{' class="actif" aria-current="page"' if active == "/" else ''}>Accueil</a>
@@ -117,8 +117,10 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     pre = f'<link rel="preload" as="image" href="{preload}" imagesrcset="{preload.replace("/lg/", "/sm/")} 640w, {preload} 1920w" imagesizes="100vw">\n' if preload else ""
     robots = '<meta name="robots" content="noindex, follow">\n' if NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
+    # pages qui s'ouvrent sur fond clair (titre sans photo) : le fond de page est clair sur ordinateur
+    clair = ' class="clair"' if 'class="page-head"' in body else ""
     doc = f'''<!DOCTYPE html>
-<html lang="fr-BE">
+<html lang="fr-BE"{clair}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -60,7 +60,7 @@ h1.pg{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0}
 body{font-variant-numeric:lining-nums}
 html:not(.embed){background:var(--bg);overscroll-behavior-y:none}
 .tous-intro{color:var(--soft);max-width:70ch;margin-top:10px}.tous-intro a,.tous-liens a{color:var(--acc)}
-.tous-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 40px;margin-top:26px;max-width:1300px}
+.tous-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:26px 40px;margin-top:26px;max-width:1300px}
 .tous-grid h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--acc)}
 .tous-grid ul{list-style:none;margin:0;padding:0}.tous-grid li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
 .tous-grid li a{color:inherit;text-decoration:none}.tous-grid li a:hover,.tous-grid li a:focus-visible{color:var(--acc);text-decoration:underline}
@@ -95,6 +95,8 @@ html.embed .stage{--chrome:300px}
 html.embed .main{gap:14px}
 @media(min-width:1040px){html.embed .stage{--chrome:44px}}
 @media(max-height:560px){html.embed:not(.mini) #desc{display:none}html.embed:not(.mini) .stage{--chrome:226px}}
+/* fenêtre minuscule (très fort zoom) : le dessin garde une taille lisible et la fenêtre défile */
+html.embed:not(.mini) .paper{min-width:min(100%,210px)}
 /* fenêtre large mais basse (téléphone tenu en paysage) : dessin à gauche, texte à droite */
 @media(max-height:430px) and (min-width:520px) and (max-width:1039px){
 html.embed:not(.mini) .stage{--chrome:26px}

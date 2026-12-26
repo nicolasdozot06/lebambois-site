@@ -10,9 +10,10 @@
   --filet:rgba(197,157,95,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* le fond de la page (visible quand on tire au-delà du haut ou du bas sur téléphone) suit la section affichée : jamais de bande blanche sous le pied de page */
+/* Le fond de la page ne change jamais en cours de lecture : Safari (iPhone, iPad) colore sa barre d'état et sa barre d'adresse d'après lui.
+   Sombre partout sur téléphone et tablette ; clair sur ordinateur pour les pages qui s'ouvrent sur fond clair (classe « clair » posée par gen.py). */
 html{scroll-behavior:smooth;background:var(--nuit);overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html.fond-clair,html.fond-clair body{background:var(--ivoire)}
+@media (min-width:1001px){html.clair,html.clair body{background:var(--ivoire)}}
 html.verrou{overflow:hidden}
 body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--nuit);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;font-variant-numeric:lining-nums}
 main{background:var(--ivoire)}
@@ -49,13 +50,16 @@ header nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom
 header nav a:not(.btn):hover::after,header nav a.actif::after{transform:scaleX(1)}
 header nav .btn{padding:.85em 1.5em;font-size:.72rem}
 header .logo img{height:70px;width:auto;filter:invert(1);transition:filter .4s,height .4s}
-header.solid{background:rgba(247,243,236,.97);color:var(--texte);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+/* en haut de page, sur la photo : un léger voile sombre derrière le menu, pour qu'il reste lisible quelle que soit la photo */
+html:not(.clair) header:not(.solid){background-image:linear-gradient(180deg,rgba(14,12,10,.5),rgba(14,12,10,0))}
+header.solid{background:var(--ivoire);color:var(--texte);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 header.solid .bar{height:76px}
 header.solid .logo img{filter:none;height:56px}
 .burger{display:none;background:none;border:0;color:inherit;cursor:pointer;justify-self:end}
 
 /* ---------- MENU (téléphone et tablette) ---------- */
 .mobile-nav{position:fixed;inset:0;z-index:60;background:var(--nuit);color:var(--ivoire);display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,3.2vh,2rem);padding:5.2rem 1.5rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;visibility:hidden;clip-path:circle(0 at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.mobile-nav[hidden],.resa-panel[hidden]{display:none}
 .mobile-nav.open{visibility:visible;clip-path:circle(150vmax at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .mobile-nav nav{display:flex;flex-direction:column;align-items:center;gap:clamp(.1rem,1.1vh,.7rem);margin-top:auto}
 .mobile-nav nav a{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.35rem,4vh,2.1rem);line-height:1.2;padding:.3rem 1.2rem;text-decoration:none;position:relative}
@@ -145,6 +149,10 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 
 @media (max-width:1000px){
   header .bar{grid-template-columns:auto 1fr;height:80px}
+  /* la barre reste sombre (ou transparente sur la photo d'ouverture) : les barres de Safari gardent ainsi une seule teinte, sans bloc clair qui apparaît ou disparaît */
+  header{transition:box-shadow .4s}
+  header.solid,html.clair header{background:var(--nuit);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+  header.solid .logo img,html.clair header .logo img{filter:invert(1)}
   header nav{display:none}
   header .logo{justify-self:start}
   .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-9px}
@@ -245,13 +253,17 @@ button.btn{font-family:inherit}
 .resa-panel.open{background:rgba(14,12,10,.6);pointer-events:auto}
 .resa-box{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--ivoire);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s cubic-bezier(.6,0,.2,1)}
 .resa-panel.open .resa-box{transform:none}
+/* téléphone : le panneau couvre tout l'écran, son fond est donc celui du panneau (Safari s'en sert pour ses barres) */
+@media (max-width:520px){.resa-panel.open{background:var(--ivoire)}}
 .resa-head{display:flex;justify-content:space-between;align-items:flex-start;padding:2rem 2rem 1.4rem;border-bottom:1px solid var(--filet)}
 .resa-head h3{font-size:2.1rem;font-style:italic;font-weight:400;margin-top:.3rem}
 .resa-x{background:none;border:0;font-size:2.2rem;cursor:pointer;color:var(--gris);line-height:1}
-.resa-frame{flex:1;position:relative}
+.resa-frame{flex:1;position:relative;min-height:0;overflow-y:auto}
 .resa-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .resa-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--gris)}
 .resa-foot{padding:1rem 2rem;font-size:.85rem;color:var(--gris);border-top:1px solid var(--filet)}
+/* fenêtre très basse (téléphone couché, fort zoom) : le panneau entier défile, le module garde une hauteur utilisable */
+@media (max-height:520px){.resa-box{overflow-y:auto;overscroll-behavior:contain}.resa-frame{flex:none;min-height:360px;overflow:visible}}
 
 @media (max-width:1000px){
   .explorer{grid-template-columns:1fr;gap:3.5rem}
@@ -269,6 +281,8 @@ button.btn{font-family:inherit}
   .fb{grid-template-columns:auto 1fr;padding:1.6rem}
   .fb em{grid-column:1/-1}
   .hero-foot{display:none}
+  /* Safari (iPhone) dessine encore la page plus bas que 100lvh, sous sa barre d'adresse flottante : la photo descend jusque-là, le texte ne bouge pas */
+  .hero{box-sizing:content-box;padding-bottom:5rem}
 
   .resa-head{padding:1.4rem 1.4rem 1rem}
 
@@ -347,8 +361,10 @@ header .logo img{object-fit:contain}
 
 .page-head{padding:11rem 0 3.5rem;text-align:center;border-bottom:1px solid var(--filet)}
 .page-head h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-style:italic;font-weight:400;margin-top:.8rem}
-body:has(.page-head) header:not(.solid){color:var(--texte)}
-body:has(.page-head) header:not(.solid) .logo img{filter:none}
+@media (min-width:1001px){
+  body:has(.page-head) header:not(.solid){color:var(--texte)}
+  body:has(.page-head) header:not(.solid) .logo img{filter:none}
+}
 .art-fig{margin:2rem auto 2.6rem;max-width:560px}
 .art-fig img{width:100%;height:auto;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
 .art-card{border-top:1px solid var(--or);padding-top:1.6rem}
@@ -362,7 +378,7 @@ body:has(.page-head) header:not(.solid) .logo img{filter:none}
 
 /* =========== Réservation (accord cookies), pied de page =========== */
 .resa-head h2{font-size:2.1rem;font-style:italic;font-weight:400;margin:.3rem 0 0}
-.resa-consent{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.4rem;gap:1rem;color:#4a433d}
+.resa-consent{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.4rem;gap:1rem;color:#4a433d}
 .resa-consent .serif{font-size:1.9rem;font-style:italic;color:var(--texte)}
 .resa-choix{display:flex;flex-direction:column;gap:.8rem;margin:.6rem 0}
 .resa-choix .btn{width:100%}
