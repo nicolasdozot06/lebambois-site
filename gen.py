@@ -117,8 +117,8 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     pre = f'<link rel="preload" as="image" href="{preload}" imagesrcset="{preload.replace("/lg/", "/sm/")} 640w, {preload} 1920w" imagesizes="100vw">\n' if preload else ""
     robots = '<meta name="robots" content="noindex, follow">\n' if NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
-    # pages qui s'ouvrent sur fond clair (titre sans photo) : le fond de page est clair sur ordinateur
-    clair = ' class="clair"' if 'class="page-head"' in body else ""
+    # pages qui s'ouvrent sur fond clair (titre sans photo) : fond de page clair dès le premier affichage ; site.js le règle ensuite
+    clair = ' class="clair fond-clair"' if 'class="page-head"' in body else ""
     doc = f'''<!DOCTYPE html>
 <html lang="fr-BE"{clair}>
 <head>
@@ -166,7 +166,6 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
 </main>
 
 {FOOTER}
-<div class="bord-bas" aria-hidden="true"></div>
 <script src="/site.js"></script>
 </body>
 </html>

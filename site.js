@@ -17,7 +17,33 @@ const cacher=(el,ms)=>{el.classList.remove('open');clearTimeout(el._fin);el._fin
 // ---------- En-tête : pleine dès qu'on défile (tout de suite sur téléphone et tablette, après 80 px sur ordinateur) ----------
 const header=document.querySelector('header');
 const TACTILE=matchMedia('(max-width:1000px)');
-const onScroll=()=>header.classList.toggle('solid',scrollY>(TACTILE.matches?8:80));
+
+// ---------- Fond de page accordé à ce qui passe en bas de l'écran ----------
+// Safari (iPhone) laisse voir la page à travers sa barre d'adresse et la teinte avec le fond de page : pour que cette transparence reste
+// propre, le fond prend la teinte de la section du bas. En haut d'une page qui s'ouvre sur une photo, il reste sombre tant que l'en-tête
+// est transparent, parce que Safari s'en sert alors aussi pour sa barre du haut ; dès que l'en-tête est plein, c'est lui qui la colore.
+const SOMBRES='.hero,.page-hero,footer';
+const blocs=[...document.querySelectorAll('main>*,body>footer')];
+const ouvreSurPhoto=!racine.classList.contains('clair');
+const fond=()=>{
+  let sombre=true;                                   // sous la dernière section : le pied de page, sombre
+  if(!(ouvreSurPhoto&&!header.classList.contains('solid'))){
+    const y=innerHeight+24;                          // un peu sous le bord : la zone que couvre la barre d'adresse
+    for(const b of blocs){const r=b.getBoundingClientRect();if(r.top<=y&&r.bottom>y){sombre=b.matches(SOMBRES);break;}}
+  }
+  racine.classList.toggle('fond-clair',!sombre);
+};
+let tic=false;
+const onScroll=()=>{
+  const plein=scrollY>(TACTILE.matches?8:80);
+  if(plein!==header.classList.contains('solid')){
+    header.classList.toggle('solid',plein);
+    // Safari (iPhone) garde en mémoire la couleur d'un élément fixe pour sa barre du haut : on retire l'en-tête et on le remet
+    // dans le même instant (rien ne s'affiche entre les deux) pour qu'il relise la nouvelle couleur.
+    if(TACTILE.matches&&!header.contains(document.activeElement)){header.style.display='none';void header.offsetHeight;header.style.display='';}
+  }
+  if(!tic){tic=true;requestAnimationFrame(()=>{tic=false;fond();});}
+};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
 
 // ---------- Menu (téléphone et tablette) ----------

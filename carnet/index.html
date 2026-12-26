@@ -105,11 +105,6 @@ html.embed:not(.mini) .paper{width:min(60vw,calc((calc(100svh/var(--z)) - var(--
 html.embed:not(.mini) .txt h2.nom{font-size:22px}
 }
 </style>
-<style>
-.bord{display:none;position:fixed;left:0;right:0;height:14px;z-index:30;background:#171513;pointer-events:none}
-.bord.haut{top:-8px}.bord.bas{bottom:-8px}
-@supports (-webkit-touch-callout:none){@media (max-width:767px){html:not(.embed) .bord{display:block}}}
-</style>
 <style>:root{--z:1}@media (min-width:1024px){:root:not(.embed){zoom:.85;--z:.85}:root.sans-zoom{zoom:1;--z:1}}</style>
 <script src="/js/z.js"></script>
 </head>
@@ -2443,6 +2438,5 @@ const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load
 Promise.race([ready,new Promise(r=>setTimeout(r,2500))]).then(start,start);
 }
 </script>
-<div class="bord haut" aria-hidden="true"></div><div class="bord bas" aria-hidden="true"></div>
 </body>
 </html>

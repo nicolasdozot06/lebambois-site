@@ -192,17 +192,6 @@ html.embed:not(.mini) .txt h2.nom{font-size:22px}
 </style>
 '''
 s = s.replace('</head>', TAILLES + '</head>', 1)
-# Safari sur iPhone : deux fines bandes fixes, sombres, contre le haut et le bas de l'écran ; il y prend la couleur pleine de ses barres
-# (voir le README). Uniquement sur la page complète du carnet, pas dans les fenêtres intégrées.
-BORDS = '''<style>
-.bord{display:none;position:fixed;left:0;right:0;height:14px;z-index:30;background:#171513;pointer-events:none}
-.bord.haut{top:-8px}.bord.bas{bottom:-8px}
-@supports (-webkit-touch-callout:none){@media (max-width:767px){html:not(.embed) .bord{display:block}}}
-</style>
-'''
-s = s.replace('</head>', BORDS + '</head>', 1)
-assert s.count('</body>') == 1
-s = s.replace('</body>', '<div class="bord haut" aria-hidden="true"></div><div class="bord bas" aria-hidden="true"></div>\n</body>', 1)
 
 # --- écrans d'ordinateur : affichage à 85 % hors mode intégré (hauteurs vh compensées)
 def _zvh(m):
