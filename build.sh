@@ -7,8 +7,9 @@ get(){ # $1 chemin encodé  $2 nom de sortie
   curl -fsSL -H "Accept: image/webp" "${B}$1&w=1920&q=75" -o "img/lg/$2.webp"
   curl -fsSL -H "Accept: image/webp" "${B}$1&w=640&q=75"  -o "img/sm/$2.webp"
 }
-for f in bambois_hero cuisine salle_principale salle_principale2 salle_principale3 salle_principale4 salle_principale5 salle_principale6 \
-         grande_salle grande_salle2 grande_salle3 grande_salle4 grande_salle5 petite_salle petite_salle2 deuxieme_petite_salle deuxieme_petite_salle2; do
+# uniquement les photos affichées par le site
+for f in bambois_hero cuisine salle_principale salle_principale2 salle_principale3 salle_principale4 salle_principale6 \
+         grande_salle grande_salle2 grande_salle3; do
   get "images%2Flebambois%2F$f.webp" "$f"
 done
 get "images%2Fpremathy%2Fdomaine-premathy.webp" "domaine-premathy"

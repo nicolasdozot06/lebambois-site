@@ -72,6 +72,7 @@ def header(active):
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
+<div class="bord-haut s" aria-hidden="true"></div><div class="bord-haut c" aria-hidden="true"></div>
 <div class="mobile-nav" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" inert hidden>
   <button class="x" aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <nav aria-label="Menu principal">
@@ -280,7 +281,7 @@ THEMES = [
 ]
 def _theme(href, label, titre, phrase, lien, photo, alt):
     visuel = (f'<div class="t-img">{_photo(photo, alt)}</div>' if photo else
-              '<div class="t-img"><iframe src="/carnet/?embed=mini#vol-au-vent" title="Croquis animé du vol-au-vent" loading="lazy" tabindex="-1"></iframe></div>')
+              '<div class="t-img"><iframe data-src="/carnet/?embed=mini#vol-au-vent" title="Croquis animé du vol-au-vent" loading="lazy" tabindex="-1"></iframe></div>')
     return (f'      <article class="theme{"" if photo else " theme-croquis"} reveal">\n        {visuel}\n'
             f'        <div class="t-txt"><p class="label">{label}</p><h3><a href="{href}">{titre}</a></h3><p class="t-phrase">{phrase}</p><span class="t-lien" aria-hidden="true">{lien}</span></div>\n      </article>\n')
 home = (src("hero.html").replace('href="carte.html"', 'href="/carte/"') + f'''<section class="themes" id="decouvrir">

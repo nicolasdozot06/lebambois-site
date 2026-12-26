@@ -14,14 +14,13 @@ const verrou=on=>{verrous=Math.max(0,verrous+(on?1:-1));const v=verrous>0;racine
 const montrer=el=>{clearTimeout(el._fin);el.hidden=false;void el.offsetWidth;el.classList.add('open');};
 const cacher=(el,ms)=>{el.classList.remove('open');clearTimeout(el._fin);el._fin=setTimeout(()=>{if(!el.classList.contains('open'))el.hidden=true;},ms);};
 
-// ---------- En-tête : pleine dès qu'on défile (tout de suite sur téléphone et tablette, après 80 px sur ordinateur) ----------
+// ---------- En-tête : transparent en haut de page, plein après 80 px de défilement ----------
 const header=document.querySelector('header');
-const TACTILE=matchMedia('(max-width:1000px)');
 
 // ---------- Fond de page accordé à ce qui passe en bas de l'écran ----------
 // Safari (iPhone) laisse voir la page à travers sa barre d'adresse et la teinte avec le fond de page : pour que cette transparence reste
 // propre, le fond prend la teinte de la section du bas. En haut d'une page qui s'ouvre sur une photo, il reste sombre tant que l'en-tête
-// est transparent, parce que Safari s'en sert alors aussi pour sa barre du haut ; dès que l'en-tête est plein, c'est lui qui la colore.
+// est transparent : si Safari ne lisait pas la bande fixe du haut (voir style.css), c'est ce fond qu'il prendrait pour sa barre du haut.
 const SOMBRES='.hero,.page-hero,footer';
 const blocs=[...document.querySelectorAll('main>*,body>footer')];
 const ouvreSurPhoto=!racine.classList.contains('clair');
@@ -34,16 +33,7 @@ const fond=()=>{
   racine.classList.toggle('fond-clair',!sombre);
 };
 let tic=false;
-const onScroll=()=>{
-  const plein=scrollY>(TACTILE.matches?8:80);
-  if(plein!==header.classList.contains('solid')){
-    header.classList.toggle('solid',plein);
-    // Safari (iPhone) garde en mémoire la couleur d'un élément fixe pour sa barre du haut : on retire l'en-tête et on le remet
-    // dans le même instant (rien ne s'affiche entre les deux) pour qu'il relise la nouvelle couleur.
-    if(TACTILE.matches&&!header.contains(document.activeElement)){header.style.display='none';void header.offsetHeight;header.style.display='';}
-  }
-  if(!tic){tic=true;requestAnimationFrame(()=>{tic=false;fond();});}
-};
+const onScroll=()=>{header.classList.toggle('solid',scrollY>80);if(!tic){tic=true;requestAnimationFrame(()=>{tic=false;fond();});}};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
 
 // ---------- Menu (téléphone et tablette) ----------
@@ -103,6 +93,17 @@ const HORAIRES={0:[[11,23]],1:[],2:[[11,15],[18,23]],3:[[11,23]],4:[[11,15],[18,
   else{const nx=slots.find(([a])=>h<a);txt=nx?`Fermé, réouverture à ${nx[0]}h`:'Fermé pour aujourd’hui';}
   document.querySelectorAll('.statut,.statut-mini').forEach(el=>{el.innerHTML='<i></i>'+txt;if(!cur)el.classList.add('ferme');});
 })();
+
+// ---------- Accueil : le croquis de la vignette « La carte » ne se charge qu'à l'approche ----------
+// (le carnet pèse plus lourd que toute la page d'accueil : inutile de le télécharger pour qui ne descend pas jusque-là)
+const croquis=document.querySelector('iframe[data-src]');
+if(croquis){
+  const charger=()=>{croquis.src=croquis.dataset.src;croquis.removeAttribute('data-src');};
+  if('IntersectionObserver' in window){
+    const guet=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){guet.disconnect();charger();}},{rootMargin:'300px 0px'});
+    guet.observe(croquis);
+  }else charger();
+}
 
 // ---------- Diaporama d'accueil ----------
 const slides=[...document.querySelectorAll('.hero .slides img')],dots=[...document.querySelectorAll('.hero .dots i')];

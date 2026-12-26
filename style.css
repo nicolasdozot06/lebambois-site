@@ -1,6 +1,5 @@
 :root{
   --nuit:#171513;
-  --nuit-2:#221f1c;
   --ivoire:#f7f3ec;
   --lin:#ede6da;
   --or:#c59d5f;
@@ -60,6 +59,16 @@ header.solid .logo img{filter:none;height:56px}
 /* ---------- MENU (téléphone et tablette) ---------- */
 .mobile-nav{position:fixed;inset:0;z-index:60;background:var(--nuit);color:var(--ivoire);display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,3.2vh,2rem);padding:5.2rem 1.5rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;visibility:hidden;clip-path:circle(0 at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
 .mobile-nav[hidden],.resa-panel[hidden]{display:none}
+/* iPhone, iPad : Safari colore sa barre du haut d'après l'élément fixe collé au bord, et garde en mémoire la couleur qu'il y a lue.
+   Deux fines bandes fixes, chacune d'une couleur qui ne change jamais, se relaient donc tout en haut : la sombre sur la photo d'ouverture,
+   la claire dès que l'en-tête est plein (ou sur une page claire). Chacune a la couleur de ce qui se trouve juste dessous : on ne les voit pas. */
+.bord-haut{display:none;position:fixed;left:0;right:0;top:-8px;height:14px;z-index:55;pointer-events:none}
+.bord-haut.s{background:var(--nuit)}
+.bord-haut.c{background:var(--ivoire)}
+@supports (-webkit-touch-callout:none){
+  header:not(.solid)~.bord-haut.s,header.solid~.bord-haut.c,html.clair header~.bord-haut.c{display:block}
+  html.clair header~.bord-haut.s{display:none}
+}
 .mobile-nav.open{visibility:visible;clip-path:circle(150vmax at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .mobile-nav nav{display:flex;flex-direction:column;align-items:center;gap:clamp(.1rem,1.1vh,.7rem);margin-top:auto}
 .mobile-nav nav a{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.35rem,4vh,2.1rem);line-height:1.2;padding:.3rem 1.2rem;text-decoration:none;position:relative}
@@ -149,8 +158,6 @@ footer .legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap
 
 @media (max-width:1000px){
   header .bar{grid-template-columns:auto 1fr;height:80px}
-  /* la couleur de la barre change d'un coup, sans fondu : Safari reprend cette couleur pour sa barre d'état et garderait une teinte intermédiaire */
-  header{transition:box-shadow .4s}
   header nav{display:none}
   header .logo{justify-self:start}
   .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-9px}
