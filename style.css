@@ -60,6 +60,10 @@ header.solid .logo img{filter:none;height:56px}
 /* ---------- MENU (téléphone et tablette) ---------- */
 .mobile-nav{position:fixed;inset:0;z-index:60;background:var(--nuit);color:var(--ivoire);display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,3.2vh,2rem);padding:5.2rem 1.5rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;visibility:hidden;clip-path:circle(0 at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
 .mobile-nav[hidden],.resa-panel[hidden]{display:none}
+/* iPhone : une fine bande sombre fixée contre le bas de l'écran. Safari y prend la couleur de sa barre d'adresse et la dessine pleine et nette ;
+   sans élément fixe à cet endroit, il laisse voir la page floutée à travers. Affichée sur iPhone seulement (règle plus bas). */
+.bord-bas{display:none;position:fixed;left:0;right:0;bottom:-8px;height:14px;z-index:45;background:var(--nuit);pointer-events:none}
+@supports (-webkit-touch-callout:none){@media (max-width:767px){.bord-bas{display:block}}}
 .mobile-nav.open{visibility:visible;clip-path:circle(150vmax at calc(95vw - 15px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .mobile-nav nav{display:flex;flex-direction:column;align-items:center;gap:clamp(.1rem,1.1vh,.7rem);margin-top:auto}
 .mobile-nav nav a{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.35rem,4vh,2.1rem);line-height:1.2;padding:.3rem 1.2rem;text-decoration:none;position:relative}

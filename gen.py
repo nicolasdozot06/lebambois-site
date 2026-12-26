@@ -166,6 +166,7 @@ def page(path, title, desc, body, active=None, ld=(), image="/img/lg/bambois_her
 </main>
 
 {FOOTER}
+<div class="bord-bas" aria-hidden="true"></div>
 <script src="/site.js"></script>
 </body>
 </html>
